@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://da841rauxoap2"]
+
+[ext_resource type="Script" uid="uid://c7gixsigm71td" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="SpriteFrames" uid="uid://ds0q1napfkajh" path="res://resources/characters/raka_frames.tres" id="2_lvxji"]
+[ext_resource type="Script" uid="uid://domj1lkc3ke12" path="res://scripts/player/player_visuals.gd" id="2_visuals"]
+[ext_resource type="Script" uid="uid://bpwjlp1bjxois" path="res://scripts/interaction/interactor.gd" id="4_lvxji"]
+[ext_resource type="Script" uid="uid://8ki5s0gpfdkl" path="res://scripts/player/dust_effects.gd" id="5_p47bc"]
+[ext_resource type="Texture2D" uid="uid://c744h0hnl01jd" path="res://assets/effects/ambience/shadow.png" id="6_0owmy"]
+[ext_resource type="Script" uid="uid://dm0n423uxduqg" path="res://scripts/player/shadow.gd" id="7_qek5x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lvxji"]
+size = Vector2(16, 46)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_75vfm"]
+size = Vector2(24, 44)
+
+[node name="Player" type="CharacterBody2D" unique_id=343784584]
+collision_layer = 2
+script = ExtResource("1_player")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1216895087]
+position = Vector2(0, -32)
+sprite_frames = ExtResource("2_lvxji")
+animation = &"idle"
+script = ExtResource("2_visuals")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1795491300]
+position = Vector2(0, -23)
+shape = SubResource("RectangleShape2D_lvxji")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1413879653]
+position = Vector2(0, -16)
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=1723544243]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("4_lvxji")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1685758414]
+position = Vector2(0, -22)
+shape = SubResource("RectangleShape2D_75vfm")
+
+[node name="Dust" type="Node2D" parent="." unique_id=191519746]
+top_level = true
+script = ExtResource("5_p47bc")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1682708323]
+show_behind_parent = true
+position = Vector2(0, -1)
+texture = ExtResource("6_0owmy")
+script = ExtResource("7_qek5x")
+
+[connection signal="facing_changed" from="." to="AnimatedSprite2D" method="_on_player_facing_changed"]
+[connection signal="state_changed" from="." to="AnimatedSprite2D" method="_on_player_state_changed"]
+[connection signal="state_changed" from="." to="Dust" method="_on_player_state_changed"]
+[connection signal="frame_changed" from="AnimatedSprite2D" to="Dust" method="_on_sprite_frame_changed"]
+[connection signal="message_closed" from="InteractionArea" to="AnimatedSprite2D" method="_on_message_closed"]
+[connection signal="message_opened" from="InteractionArea" to="AnimatedSprite2D" method="_on_message_opened"]

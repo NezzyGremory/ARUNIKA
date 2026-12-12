@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://bml8dp5n2pp1y"]
+
+[ext_resource type="Script" uid="uid://vpqkc327217" path="res://scripts/world/room.gd" id="1_room"]
+[ext_resource type="PackedScene" path="res://scenes/objects/examine_point.tscn" id="2_gnexx"]
+
+[sub_resource type="RectangleShape2D" id="Ground"]
+size = Vector2(960, 32)
+
+[sub_resource type="RectangleShape2D" id="LeftWall"]
+size = Vector2(16, 240)
+
+[sub_resource type="RectangleShape2D" id="RightWall"]
+size = Vector2(16, 240)
+
+[sub_resource type="RectangleShape2D" id="LowPlatform"]
+size = Vector2(64, 16)
+
+[sub_resource type="RectangleShape2D" id="HighPlatform"]
+size = Vector2(64, 16)
+
+[sub_resource type="RectangleShape2D" id="Step"]
+size = Vector2(48, 16)
+
+[node name="TestRoom" type="Node2D" unique_id=39529290]
+script = ExtResource("1_room")
+bounds = Rect2(0, 0, 960, 240)
+
+[node name="Sky" type="Polygon2D" parent="." unique_id=446185891]
+z_index = -10
+color = Color(0.12, 0.13, 0.22, 1)
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 240, 0, 240)
+
+[node name="Marker64" type="Polygon2D" parent="." unique_id=1909770971]
+z_index = -5
+position = Vector2(64, 160)
+color = Color(0.18, 0.2, 0.31, 1)
+polygon = PackedVector2Array(0, 0, 16, 0, 16, 48, 0, 48)
+
+[node name="Marker192" type="Polygon2D" parent="." unique_id=1083492037]
+z_index = -5
+position = Vector2(192, 160)
+color = Color(0.18, 0.2, 0.31, 1)
+polygon = PackedVector2Array(0, 0, 16, 0, 16, 48, 0, 48)
+
+[node name="Marker320" type="Polygon2D" parent="." unique_id=330060713]
+z_index = -5
+position = Vector2(320, 160)
+color = Color(0.18, 0.2, 0.31, 1)
+polygon = PackedVector2Array(0, 0, 16, 0, 16, 48, 0, 48)
+
+[node name="Marker448" type="Polygon2D" parent="." unique_id=1139271019]
+z_index = -5
+position = Vector2(448, 160)
+color = Color(0.18, 0.2, 0.31, 1)
+polygon = PackedVector2Array(0, 0, 16, 0, 16, 48, 0, 48)
+
+[node name="Marker576" type="Polygon2D" parent="." unique_id=1551736173]
+z_index = -5
+position = Vector2(576, 160)
+color = Color(0.18, 0.2, 0.31, 1)
+polygon = PackedVector2Array(0, 0, 16, 0, 16, 48, 0, 48)
+
+[node name="Marker704" type="Polygon2D" parent="." unique_id=320892029]
+z_index = -5
+position = Vector2(704, 160)
+color = Color(0.18, 0.2, 0.31, 1)
+polygon = PackedVector2Array(0, 0, 16, 0, 16, 48, 0, 48)
+
+[node name="Marker832" type="Polygon2D" parent="." unique_id=822137001]
+z_index = -5
+position = Vector2(832, 160)
+color = Color(0.18, 0.2, 0.31, 1)
+polygon = PackedVector2Array(0, 0, 16, 0, 16, 48, 0, 48)
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=703661550]
+position = Vector2(0, 208)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1545110052]
+position = Vector2(480, 16)
+shape = SubResource("Ground")
+
+[node name="Visual" type="Polygon2D" parent="Ground" unique_id=374866829]
+color = Color(0.34, 0.36, 0.42, 1)
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 32, 0, 32)
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=1519661017]
+position = Vector2(-16, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=1845134759]
+position = Vector2(8, 120)
+shape = SubResource("LeftWall")
+
+[node name="Visual" type="Polygon2D" parent="LeftWall" unique_id=2040880116]
+color = Color(0.34, 0.36, 0.42, 1)
+polygon = PackedVector2Array(0, 0, 16, 0, 16, 240, 0, 240)
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=1962722014]
+position = Vector2(960, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=1728801390]
+position = Vector2(8, 120)
+shape = SubResource("RightWall")
+
+[node name="Visual" type="Polygon2D" parent="RightWall" unique_id=1431364132]
+color = Color(0.34, 0.36, 0.42, 1)
+polygon = PackedVector2Array(0, 0, 16, 0, 16, 240, 0, 240)
+
+[node name="LowPlatform" type="StaticBody2D" parent="." unique_id=1957817086]
+position = Vector2(224, 176)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LowPlatform" unique_id=1543431651]
+position = Vector2(32, 8)
+shape = SubResource("LowPlatform")
+
+[node name="Visual" type="Polygon2D" parent="LowPlatform" unique_id=1184666706]
+color = Color(0.34, 0.36, 0.42, 1)
+polygon = PackedVector2Array(0, 0, 64, 0, 64, 16, 0, 16)
+
+[node name="HighPlatform" type="StaticBody2D" parent="." unique_id=799164495]
+position = Vector2(320, 144)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HighPlatform" unique_id=1680381063]
+position = Vector2(32, 8)
+shape = SubResource("HighPlatform")
+
+[node name="Visual" type="Polygon2D" parent="HighPlatform" unique_id=1878991340]
+color = Color(0.34, 0.36, 0.42, 1)
+polygon = PackedVector2Array(0, 0, 64, 0, 64, 16, 0, 16)
+
+[node name="Step" type="StaticBody2D" parent="." unique_id=2086752470]
+position = Vector2(640, 192)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step" unique_id=792437211]
+position = Vector2(24, 8)
+shape = SubResource("Step")
+
+[node name="Visual" type="Polygon2D" parent="Step" unique_id=730083606]
+color = Color(0.34, 0.36, 0.42, 1)
+polygon = PackedVector2Array(0, 0, 48, 0, 48, 16, 0, 16)
+
+[node name="ExaminePoint" parent="." unique_id=1708429960 instance=ExtResource("2_gnexx")]
+position = Vector2(176, 208)

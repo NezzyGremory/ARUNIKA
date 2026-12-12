@@ -1,0 +1,30 @@
+{ "frames": [
+   {
+    "filename": "station_props.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 252, "h": 80 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 252, "h": 80 },
+    "sourceSize": { "w": 252, "h": 80 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.14-beta1-x64",
+  "image": "station_props.png",
+  "format": "RGBA8888",
+  "size": { "w": 252, "h": 80 },
+  "scale": "1",
+  "slices": [
+   { "name": "lamp", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 0, "w": 16, "h": 80 } }] },
+   { "name": "bench", "keys": [{ "frame": 0, "bounds": {"x": 18, "y": 0, "w": 48, "h": 24 } }] },
+   { "name": "trash_bin", "keys": [{ "frame": 0, "bounds": {"x": 68, "y": 0, "w": 16, "h": 20 } }] },
+   { "name": "plant", "keys": [{ "frame": 0, "bounds": {"x": 86, "y": 0, "w": 20, "h": 32 } }] },
+   { "name": "display_case", "keys": [{ "frame": 0, "bounds": {"x": 108, "y": 0, "w": 32, "h": 32 } }] },
+   { "name": "table", "keys": [{ "frame": 0, "bounds": {"x": 142, "y": 0, "w": 24, "h": 18 } }] },
+   { "name": "gate", "keys": [{ "frame": 0, "bounds": {"x": 168, "y": 0, "w": 48, "h": 32 } }] },
+   { "name": "crate", "keys": [{ "frame": 0, "bounds": {"x": 218, "y": 0, "w": 32, "h": 24 } }] }
+  ]
+ }
+}

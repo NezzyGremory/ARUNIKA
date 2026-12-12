@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="1_interactable"]
+
+[sub_resource type="RectangleShape2D" id="range_shape"]
+size = Vector2(24, 28)
+
+[node name="ExaminePoint" type="Area2D"]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_interactable")
+message = "Placeholder note. Nothing is written here yet."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -14)
+shape = SubResource("range_shape")
+
+[node name="Post" type="Polygon2D" parent="."]
+color = Color(0.42, 0.33, 0.27, 1)
+polygon = PackedVector2Array(-1, -12, 1, -12, 1, 0, -1, 0)
+
+[node name="Board" type="Polygon2D" parent="."]
+color = Color(0.72, 0.6, 0.42, 1)
+polygon = PackedVector2Array(-7, -22, 7, -22, 7, -12, -7, -12)

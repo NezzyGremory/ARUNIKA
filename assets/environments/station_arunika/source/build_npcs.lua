@@ -1,0 +1,679 @@
+-- The station people, placed pixel by pixel. Same canvas, ink and skin tones as Raka.
+--   Aseprite.exe -b --script-param dir=<this folder> --script build_npcs.lua
+-- 48 x 64, facing right, feet on the bottom row. Twelve frames per person:
+-- idle 4 (breathing, wind, blink), walk 4, sit 4, act 4 (what that person is busy with). Never overwrites an existing file.
+
+local DIR = app.params["dir"]
+assert(DIR, "pass --script-param dir=<source folder>")
+local PATH = DIR .. "/station_npcs.aseprite"
+assert(not app.fs.isFile(PATH), "station_npcs.aseprite already exists")
+
+local function hex(h)
+  return app.pixelColor.rgba(tonumber(h:sub(1, 2), 16), tonumber(h:sub(3, 4), 16), tonumber(h:sub(5, 6), 16), 255)
+end
+
+-- Shared with Raka's sprite.
+local BASE = {
+  K = "0e0e15", S = "f4c69e", s = "c49278", L = "f4dfc6", B = "e09a80",
+  H = "262933", h = "34333b", G = "555153", E = "18161e", W = "f0f4fa", M = "a0685a",
+  X = "ececec", x = "bec0c8", Y = "efbf47", y = "a47a39", O = "34333b", o = "a79281",
+}
+
+---------------------------------------------------------------- heads (18 wide, 18 tall)
+
+local FACE = {
+  "..HhsSSSSSSSSSs...",
+  "..HhsSSSSSSSSSS...",
+  "..HhsSSSSSSSSSS...",
+  "..HhsSSSSSSSSSS...",
+  "...LsSSSSSSSSSS...",
+  "...ssSSSSSSSSSs...",
+  "....sSSSSSSSSs....",
+  ".....ssSSSSSs.....",
+}
+
+-- Ten columns by six rows: brows, two eye rows, nose, mouth, chin.
+-- z stubble, r lips, g spectacle frame, e iris, n laugh line.
+local FACES = {
+  -- 0: stubble, heavy brows, narrow eyes.
+  { "..HHH..HHH", "..EWE..EWE", "..s.....s.", "......ss..", "..zzMMMzz.", "...zzzzz.." },
+  -- 1: long lashes, warm smile, rosy cheeks.
+  { "...hh...hh", "..EEE..EEE", "..We....We", ".BB...s.BB", "...rrrr...", "....rr...." },
+  -- 2: big round eyes and a wide grin.
+  { "..hhh..hhh", "..EWE..EWE", "..EeE..EeE", "......s...", "...MWWWM..", "....MMM..." },
+  -- 3: slanted almond eyes, small red mouth, a mole.
+  { ".hhh....hh", "..EEEE..EE", "...We...We", "......s..K", ".....rr...", ".........." },
+  -- 4: eyes closed in a laugh, open smile.
+  { "..hhh..hhh", "...EE...EE", "..E..E.E.E", ".BBn..snBB", "...MrrrM..", "....MMM..." },
+  -- 5: straight brows, square jaw, set mouth.
+  { ".EEEE.EEEE", "..WE...WE.", "..ss...ss.", "......ss..", "....MMMM..", "..s.....s." },
+  -- 6: spectacles, white brows and moustache, wrinkles.
+  { "..XXX..XXX", ".gggg.gggg", ".gWEgggWEg", "..gg.ss.gg", ".nXXXXXXXn", "...x.MM.x." },
+  -- 7: large bright eyes, tiny mouth.
+  { "...h....h.", "..EEE..EEE", "..WEE..WEE", "..eWe..eWe", ".BB..s..BB", ".....rr..." },
+  -- 8: full moustache, deep-set eyes, lined face.
+  { "..HHHH.HHH", "..ss....ss", "..EW....EW", ".n....ss.n", "..HHHHHHH.", "....nMM..." },
+}
+
+local function head(top)
+  local rows = {}
+  for _, r in ipairs(top) do rows[#rows + 1] = r end
+  for _, r in ipairs(FACE) do rows[#rows + 1] = r end
+  return rows
+end
+
+local HEADS = {
+  cap = head({
+    "..................",
+    "......AAAAAA......",
+    "....AADDDAAAAA....",
+    "...AADDAAAAAAAA...",
+    "...ADAAAAAAAAAaa..",
+    "..aAAAAAAXXAAAAa..",
+    "..aaaaaaaaaaaaaaaa",
+    "..HhhhHHHaaaaaaaa.",
+    "..HhGhHHhhHhhH....",
+    "..HhhhHsSSSHsS....",
+  }),
+  short = head({
+    ".......H..H.......",
+    ".....HHhHHhHH.....",
+    "...HHhhGGhhhhHH...",
+    "..HhhGGhhhhGGhhH..",
+    ".HhhGhhhhhhhhGhH..",
+    ".HhhhhhHhhhhhhhhH.",
+    "..HhhHhhhhHhhhhH..",
+    ".HhhHhhHhhhHhhHh..",
+    "..HhhhHsHhhsHhhH..",
+    "..HhhHsSSHsSSHh...",
+  }),
+  bun = head({
+    "..................",
+    "......HHHHHH......",
+    "....HHhhGGhhHH....",
+    "..hhHhGGhhhhhhH...",
+    ".hGhhhhhhhhGGhhH..",
+    "hGhhHhhhhhhhhhhH..",
+    "hhhHHhhhHhhhhhhhH.",
+    "hhHHhhhHsHhhhhhhH.",
+    ".HHhhhHsSSHHhhhH..",
+    "..HhhHsSSSSSSHhH..",
+  }),
+  bob = head({
+    "..................",
+    "......HHHHHHH.....",
+    "....HHhhhGGhhH....",
+    "...HhhGGGhhhhhH...",
+    "..HhGGhhhhhhhhhH..",
+    "..HhhhhhhhhhAAhhH.",
+    ".HhhhhhhhhhhaahhH.",
+    ".HhhHhhhhHhhhhhhH.",
+    ".HhhhHhhhhhhhhhhH.",
+    ".HhhHsSSSSSSSSHhH.",
+  }),
+  peci = head({
+    "..................",
+    "..................",
+    ".....KKKKKKKK.....",
+    "....KHHHHhhHHK....",
+    "....KHHHHHHHhhK...",
+    "....KHHHHHHHHHK...",
+    "...KKKKKKKKKKKKK..",
+    "..xXxxsSSSSSSSs...",
+    "..XxxsSSSSSSSSS...",
+    "..xXxsSSssSSSss...",
+  }),
+  officer = head({
+    "..................",
+    ".....AAAAAAAA.....",
+    "...AADDDDDAAAAA...",
+    "..ADDAAAAAAAAAAA..",
+    "..aAAAAAAYYAAAAa..",
+    "...aaaaaaYyaaaaa..",
+    "...YyYyYyYyYyYy...",
+    "..HHKKKKKKKKKKKKK.",
+    "..HhHHsSSSSSsKKK..",
+    "..HhhHsSSSSSSSs...",
+  }),
+}
+
+local HIJAB = {
+  "..................",
+  "......AAAAAA......",
+  "....AADDDAAAAA....",
+  "...ADDAAAAAAAAA...",
+  "..ADAAAAAAAAAAAa..",
+  "..AAAaaaaaaaaAAa..",
+  ".AAAaXXsssssssAa..",
+  ".AAaasSSSSSSSSaA..",
+  ".AAaSSSSSSSSSSaa..",
+  ".AAaSSSSSSSSSSaa..",
+  ".AAaSSSSSSSSSSa...",
+  ".AAaSSSSSSSSSSa...",
+  ".AAaLSSSSSSSSSa...",
+  ".AAAaSSSSSSSSa....",
+  ".AAAAaaSSSSSaa....",
+  "..AAAAaassaaAA....",
+  "..AADAAAAAAAAAa...",
+  "..aADAAAAAAAAAaa..",
+}
+
+---------------------------------------------------------------- torsos (16 wide, 18 tall)
+
+local TORSOS = {
+  -- Open work jacket over a light shirt.
+  jacket = {
+    "......ssSs......",
+    "....cCXssXCc....",
+    "..ccCCCXXXCCCc..",
+    ".cCDCCcXXXcCCDc.",
+    ".cCDCCcXxXcCCDc.",
+    ".cCCCCcXXXcCCCc.",
+    ".cCCcccXxXcccCc.",
+    ".cCCCCcXXXcCCCc.",
+    ".cCCCCcXxXcDDCc.",
+    ".cCCCCcXXXcccCc.",
+    ".cCCcCcXxXcCCCc.",
+    ".cCCcCcXXXcCCCc.",
+    ".cCCCCcXXXcCCCc.",
+    ".cccccccccccccc.",
+    "..KyyyyYYyyyyK..",
+    "..PPPPPPPPPPPP..",
+    "................",
+    "................",
+  },
+  -- Buttoned shirt with a pocket.
+  shirt = {
+    "......ssSs......",
+    "....cXXssXXc....",
+    "..cCCCXccXCCCc..",
+    ".cCDCCCcDCCCCDc.",
+    ".cCDCCCcDCCCCDc.",
+    ".cCCCCCxDCCCCCc.",
+    ".cCCCCCcDCcccCc.",
+    ".cCCCCCcDCcDcCc.",
+    ".cCCCCCxDCcccCc.",
+    ".cCCcCCcDCCCCCc.",
+    ".cCCcCCcDCCcCCc.",
+    ".cCCCCCxDCCcCCc.",
+    "..cCCCCcDCCCCc..",
+    "..ccccccccccccc.",
+    "..KOOOOYyOOOOK..",
+    "..PPPPPPPPPPPP..",
+    "................",
+    "................",
+  },
+  -- Long tunic that falls over the legs.
+  tunic = {
+    "......aAAa......",
+    "....cCAAAACc....",
+    "..cCCCCAACCCCc..",
+    ".cCDCCCCCCCCCDc.",
+    ".cCDCCCCDCCCCDc.",
+    ".cCCCCCCDCCCCCc.",
+    ".cCCCcCCDCCcCCc.",
+    ".cCCCcCCDCCcCCc.",
+    "..cCCCCCDCCCCc..",
+    "..cCCCCCDCCCCc..",
+    "..cCCXCCDCCXCCc.",
+    "..cCCCCCDCCCCCc.",
+    ".cCCCCCCDCCCCCc.",
+    ".cCCcCCCDCCCcCCc",
+    ".cCCcCCCDCCCcCCc",
+    ".cCXXCCXXCCXXCCc",
+    ".cccccccccccccc.",
+    "................",
+  },
+  -- Kitchen apron over a blouse.
+  apron = {
+    "......aAAa......",
+    "....cCAAAACc....",
+    "..cCCCACCACCCc..",
+    ".cCDCCACCACCCDc.",
+    ".cCDCXXXXXXCCDc.",
+    ".cCCCXXXXXXCCCc.",
+    ".cCCcXxxxxXcCCc.",
+    ".cCCcXXXXXXcCCc.",
+    "..cxxxxxxxxxxc..",
+    "..cXXXXXXXXXXc..",
+    "..cXXxxxxxXXXc..",
+    "..cXXxXXXxXXXc..",
+    "..cXXxxxxxXXXc..",
+    "..cXXXXXXXXXXc..",
+    "..cXxXXXXXXxXc..",
+    "..cxxxxxxxxxxc..",
+    "................",
+    "................",
+  },
+  -- Station uniform: tie, epaulettes, badge.
+  uniform = {
+    "......ssSs......",
+    "....cXXaaXXc....",
+    ".YYCCCXaaXCCCYY.",
+    ".cCDCCCaaCCCCDc.",
+    ".cCDCCCaaCCCCDc.",
+    ".cCCCCCaaCYYyCc.",
+    ".cCCcccaaCyyyCc.",
+    ".cCCcDcaaCCCCCc.",
+    ".cCCcccaaCcccCc.",
+    ".cCCCCCaYCCCCCc.",
+    ".cCCCCCCYCCCCCc.",
+    ".cCCCCCCYCCCCCc.",
+    "..cCCCCCYCCCCc..",
+    "..ccccccccccccc.",
+    "..KOOOOYYOOOOK..",
+    "..PPPPPPPPPPPP..",
+    "................",
+    "................",
+  },
+  -- Batik shirt: a repeating motif.
+  batik = {
+    "......ssSs......",
+    "....cCCssCCc....",
+    "..cCyCCccCCyCc..",
+    ".cCyDyCcCCCyCyc.",
+    ".cCCyCCcCyCCyCc.",
+    ".cCyCCCxCCyCCCc.",
+    ".cyDyCCcCyDyCyc.",
+    ".cCyCCCcCCyCCCc.",
+    ".cCCCyCxCCCCyCc.",
+    ".cCCyDycCCCyDyc.",
+    ".cCCCyCcCyCCyCc.",
+    ".cyCCCCxyDyCCCc.",
+    "..cCyCCcCyCCyc..",
+    "..ccccccccccccc.",
+    "..KCCyCCCyCCCK..",
+    "..cccccccccccc..",
+    "................",
+    "................",
+  },
+  -- School uniform.
+  school = {
+    "......ssSs......",
+    "....xXXssXXx....",
+    "..xXXXXaaXXXXx..",
+    ".xXXXXXaaXXXXXx.",
+    ".xXXXXXaaXXXXXx.",
+    ".xXXXXxaaXxxxXx.",
+    ".xXXXXxaaXxaxXx.",
+    ".xXXXXXaaXxxxXx.",
+    ".xXXxXXXaXXXXXx.",
+    "..xXXXXXXXXXXx..",
+    "..xxxxxxxxxxxx..",
+    "..CCCCCCCCCCCC..",
+    "..cCCcCCcCCcCC..",
+    ".cCCCcCCcCCcCCc.",
+    ".cCDCcCDcCDcCDc.",
+    ".cccccccccccccc.",
+    "................",
+    "................",
+  },
+}
+
+-- Near arm, drawn over the torso: sleeve, cuff, hand.
+local ARM = {
+  ".kCCk.",
+  "kCDCCk",
+  "kCDCck",
+  "kCDCck",
+  "kCCCck",
+  ".kCCck",
+  ".kCCck",
+  ".kCDck",
+  ".kCCck",
+  ".kccck",
+  ".kSSsk",
+  ".kSLsk",
+  "..kskk",
+}
+
+local ARM_BENT = {
+  ".kCCk.....",
+  "kCDCCk....",
+  "kCDCck....",
+  "kCDCckkkk.",
+  "kCCCCCCSLk",
+  ".kccccsSSk",
+  "..kkkkkkk.",
+}
+
+local ARM_UP = {
+  ".kCCk.....",
+  "kCDCCk.kk.",
+  "kCDCckkSLk",
+  "kCDCcCCSsk",
+  "kCCCCCck..",
+  ".kcccck...",
+  "..kkkk....",
+}
+
+---------------------------------------------------------------- legs (16 wide, 17 tall)
+-- P near leg, p far leg and shading.
+
+local LEGS = {
+  stand = {
+    "..PPPPPPPPPPPP..", "..pPPPPppPPPPP..", "..pPPPp..pPPPP..", "..pPPPp..pPPPP..",
+    "..pPPPp..pPPPP..", "..pPPp....pPPP..", "..pPPp....pPPP..", "..pPPp....pPPP..",
+    "..pPPp....pPPP..", "..pPPp....pPPP..", "..pPPp....pPPP..", "..ppPp....ppPP..",
+    "..pppp....pppp..", "..OOOo....OOOo..", ".OOOOoo...OOOOo.", ".OOOOOoo..OOOOoo",
+    ".XXXXXXX..XXXXXX",
+  },
+  stepA = {
+    "..PPPPPPPPPPPP..", "..pPPPPPPPPPPP..", "..pppPPp.PPPPP..", "..ppppp..pPPPP..",
+    ".pppp.....pPPPP.", ".pppp.....pPPPP.", ".ppp.......pPPP.", "pppp.......pPPP.",
+    "ppp.........pPPP", "ppp.........pPPP", "ppp.........pPPp", "pp..........pPPp",
+    "OO..........pppp", "OOO.........OOOo", "OOOo........OOOO", ".OOo........OOOO",
+    "..XX........XXXX",
+  },
+  pass = {
+    "..PPPPPPPPPPPP..", "..pPPPPPPPPPPP..", "...pPPPPPPPPP...", "...ppPPPPPPp....",
+    "....ppPPPPPp....", "....pppPPPPp....", "...pppp.PPPp....", "..pppp..PPPp....",
+    "..ppp...PPPp....", "..OOp...PPPp....", "..OOO...PPPp....", "...OO...pPPp....",
+    "........pppp....", "........OOOo....", "........OOOOo...", "........OOOOOo..",
+    "........XXXXXX..",
+  },
+  stepB = {
+    "..PPPPPPPPPPPP..", "..PPPPPPPPpppp..", "..PPPPP.pPPppp..", "..PPPPp..ppppp..",
+    ".PPPPp.....pppp.", ".PPPPp.....pppp.", ".PPPp.......ppp.", "PPPp........pppp",
+    "PPPp.........ppp", "PPPp.........ppp", "pPPp.........ppp", "pPPp..........pp",
+    "pppp..........OO", "OOOo.........OOO", "OOOO........oOOO", "OOOO........oOO.",
+    "XXXX........XX..",
+  },
+  -- Hips sit about 11 px up, matching the bench seat.
+  sit = {
+    "..PPPPPPPPPP....", "..pPPPPPPPPPPPP.", "..ppPPPPPPPPPPPp", "..pppppppppPPPPp",
+    "..........ppPPPp", "..........ppPPPp", "..........ppPPPp", "..........ppPPPp",
+    "..........ppPPPp", "..........ppPPPp", "..........ppPPPp", "..........ppPPpp",
+    "..........OOOOOo", "..........OOOOOO", "..........XXXXXX",
+  },
+}
+
+---------------------------------------------------------------- people
+
+local PEOPLE = {
+  -- 0: young man in a cap, work jacket.
+  { head = "cap", torso = "jacket", A = "a85f48", a = "7e4238", D2 = "cf8a5e",
+    C = "3f5f86", c = "2b3f5e", D = "6b8cb0", P = "4d4848", p = "34333b" },
+  -- 1: woman in a long tunic and hijab.
+  { head = "hijab", torso = "tunic", A = "c9a27a", a = "9c7a5c", D2 = "e4c9a2",
+    C = "3f7d78", c = "2c5a5c", D = "68a69a", P = "3c4c67", p = "313e55", skirt = true },
+  -- 2: student traveller with a backpack.
+  { head = "short", torso = "shirt", A = "795b32", a = "4c3926", D2 = "a47a39",
+    C = "6c8a5a", c = "496346", D = "92a96c", P = "64452f", p = "4c3926", pack = true },
+  -- 3: woman with her hair tied up.
+  { head = "bun", torso = "shirt", A = "d9b25a", a = "a47a39", D2 = "efd58a",
+    C = "b56a4a", c = "854639", D = "d8906a", P = "3f4f6e", p = "2b3550" },
+  -- 4: the bread seller.
+  { head = "hijab", torso = "apron", A = "a8485a", a = "7a3146", D2 = "cf7080",
+    C = "d9b25a", c = "a47a39", D = "efd58a", P = "4c3926", p = "34333b", skirt = true },
+  -- 5: station officer.
+  { head = "officer", torso = "uniform", A = "2b3550", a = "1c2238", D2 = "4a5a80",
+    C = "354262", c = "222b45", D = "56688e", P = "273245", p = "1c2238" },
+  -- 6: an older man in a peci and batik.
+  { head = "peci", torso = "batik", A = "8b6440", a = "64452f", D2 = "ad8457",
+    C = "7a4a36", c = "57321f", D = "a06a48", P = "5d6b58", p = "42503f", skirt = true, old = true },
+  -- 7: school girl.
+  { head = "bob", torso = "school", A = "b5544c", a = "7e3a38", D2 = "d8766a",
+    C = "54708f", c = "3a5070", D = "7b96b4", P = "54708f", p = "3a5070", skirt = true },
+  -- 8: the platform sweeper.
+  { head = "cap", torso = "shirt", A = "6c8a5a", a = "496346", D2 = "92a96c",
+    C = "c4763a", c = "8f5128", D = "e2985a", P = "4d4848", p = "34333b" },
+}
+
+-- Skin: base, shade, light.
+local TONES = {
+  { "f4c69e", "c49278", "f4dfc6" }, { "e2ab7c", "b07a58", "f0c59a" },
+  { "c98d62", "9c6646", "dfa87a" }, { "f7d2b0", "d09c80", "fbe8d6" },
+}
+local TRAITS = {
+  { tone = 2, act = "smoke" },
+  { tone = 1, act = "phone", seated = true },
+  { tone = 2, act = "drink" },
+  { tone = 4, act = "read", seated = true },
+  { tone = 1, act = "fan" },
+  { tone = 3, act = "watch" },
+  { tone = 2, act = "newspaper", seated = true },
+  { tone = 4, act = "phone" },
+  { tone = 3, act = "sweep" },
+}
+
+local img, pal
+
+local function px(x, y, c)
+  if x >= 0 and y >= 0 and x < img.width and y < img.height then img:drawPixel(x, y, c) end
+end
+
+local function stamp(rows, ox, oy, map)
+  for j, row in ipairs(rows) do
+    for i = 1, #row do
+      local ch = row:sub(i, i)
+      if ch == "k" then px(ox + i - 1, oy + j - 1, pal.K)
+      elseif ch ~= "." then
+        local key = map and map[ch] or ch
+        local colour = pal[key]
+        assert(colour, "no colour for " .. ch)
+        px(ox + i - 1, oy + j - 1, colour)
+      end
+    end
+  end
+end
+
+local function outline()
+  local edge = {}
+  for y = 0, img.height - 1 do for x = 0, img.width - 1 do
+    if app.pixelColor.rgbaA(img:getPixel(x, y)) == 0 then
+      for _, d in ipairs({ { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }) do
+        local nx, ny = x + d[1], y + d[2]
+        if nx >= 0 and ny >= 0 and nx < img.width and ny < img.height
+            and app.pixelColor.rgbaA(img:getPixel(nx, ny)) > 0 then
+          edge[#edge + 1] = { x, y }
+          break
+        end
+      end
+    end
+  end end
+  for _, e in ipairs(edge) do px(e[1], e[2], pal.K) end
+end
+
+-- Cloth or hair streaming behind, the same wind that moves Raka.
+local function streamer(x, y, length, lift, fill, shade)
+  for n = 1, length do
+    local yy = y + math.floor(lift * n / 4 + 0.5)
+    px(x - n, yy, fill); px(x - n, yy + 1, n < length and shade or fill)
+    if n < length - 1 then px(x - n, yy + 2, shade) end
+  end
+end
+
+local GUST = { 2, 4, 5, 3 }
+
+local function rect(x, y, w, h, c)
+  for j = y, y + h - 1 do for i = x, x + w - 1 do px(i, j, c) end end
+end
+
+local function line(x0, y0, x1, y1, c)
+  local steps = math.max(math.abs(x1 - x0), math.abs(y1 - y0), 1)
+  for i = 0, steps do
+    px(math.floor(x0 + (x1 - x0) * i / steps + 0.5), math.floor(y0 + (y1 - y0) * i / steps + 0.5), c)
+  end
+end
+
+local function features(p, top, blink)
+  local rows = FACES[p.index]
+  local oy = top + (p.head == "hijab" and 9 or 11)
+  if blink then
+    local lid = rows[2]:gsub("[^E]", "."):gsub("E", "E")
+    rows = { rows[1], "..........", lid, rows[4], rows[5], rows[6] }
+  end
+  local extra = { z = hex("8a6a62"), r = hex("b5544c"), g = hex("5a5560"), e = hex("6a4a34"), n = pal.s }
+  for k, v in pairs(extra) do pal[k] = v end
+  stamp(rows, 20, oy)
+end
+
+-- What the near arm is doing while the person is busy. Returns false if it just hangs.
+local function activity(p, top, step)
+  local kind = p.act
+  local ink, white, pale = pal.K, hex("f3ead7"), hex("c9c1ae")
+  if kind == "smoke" then
+    if step == 1 or step == 2 then
+      stamp(ARM_UP, 18, top + 17)
+      local mx = step == 2 and 29 or 30
+      line(mx, top + 18, mx + 3, top + 18, white)
+      px(mx + 4, top + 18, step == 2 and hex("ff9a3c") or hex("b5544c"))
+    else
+      stamp(ARM, 17, top + 19)
+      line(21, top + 31, 25, top + 31, white); px(26, top + 31, hex("b5544c"))
+    end
+  elseif kind == "drink" then
+    if step == 1 or step == 2 then
+      stamp(ARM_UP, 18, top + 17)
+      local tip = step == 2 and 3 or 0
+      rect(29, top + 15 - tip, 4, 7, hex("8fc6d6")); rect(29, top + 15 - tip, 4, 2, hex("36626a"))
+    else
+      stamp(ARM, 17, top + 19)
+      rect(19, top + 30, 4, 7, hex("8fc6d6")); rect(19, top + 29, 4, 2, hex("36626a"))
+    end
+  elseif kind == "phone" then
+    stamp(ARM_BENT, 18, top + 19)
+    rect(27, top + 19, 5, 8, ink); rect(28, top + 20, 3, 5, hex("a8e0e0"))
+    px(28 + step % 3, top + 21 + step % 2, hex("f3ead7"))
+  elseif kind == "read" then
+    stamp(ARM_BENT, 18, top + 20)
+    local open = step == 2
+    rect(25, top + 20, 11, 8, pal.A); rect(26, top + 21, 9, 6, white)
+    line(30, top + 21, 30, top + 26, pale)
+    for j = 22, 25, 2 do line(27, top + j, 29, top + j, pale); line(31, top + j, 33, top + j, pale) end
+    if open then line(30, top + 21, 34, top + 17, white); line(31, top + 21, 34, top + 19, pale) end
+  elseif kind == "newspaper" then
+    local lift = step == 1 and 1 or 0
+    local oy = top + 17 - lift
+    rect(23, oy, 17, 15, ink); rect(24, oy + 1, 15, 13, white)
+    rect(25, oy + 2, 13, 2, hex("4d4848")); rect(25, oy + 5, 6, 4, pale)
+    for j = 5, 12, 2 do line(32, oy + j, 37, oy + j, pale) end
+    for j = 10, 12, 2 do line(25, oy + j, 30, oy + j, pale) end
+    if step == 2 then line(31, oy + 1, 36, oy - 3, white); line(31, oy + 2, 36, oy - 1, pale) end
+    stamp(ARM_BENT, 16, top + 23)
+  elseif kind == "fan" then
+    stamp(ARM_BENT, 18, top + 19)
+    local tilt = ({ -4, -1, 2, -1 })[step + 1]
+    local cx, cy = 29, top + 23
+    for i = -5, 5 do
+      line(cx, cy, cx + i + 4, cy - 8 + tilt + math.abs(i) // 2, (i % 2 == 0) and hex("d9b25a") or hex("a47a39"))
+    end
+  elseif kind == "watch" then
+    if step == 0 then stamp(ARM, 17, top + 19)
+    else
+      stamp(ARM_BENT, 18, top + 18)
+      rect(24, top + 21, 2, 3, hex("e9b95a")); px(24, top + 22, white)
+      if step == 2 then px(25, top + 20, white) end
+    end
+  elseif kind == "sweep" then
+    local reach = ({ 0, 4, 7, 3 })[step + 1]
+    line(24, top + 22, 33 + reach, 57, hex("64452f")); line(25, top + 22, 34 + reach, 57, hex("8b6440"))
+    for i = -4, 4 do line(34 + reach, 57, 34 + reach + i, 63, (i % 2 == 0) and hex("c9a25a") or hex("8f7038")) end
+    line(31 + reach, 58, 37 + reach, 58, hex("b5544c"))
+    stamp(ARM_BENT, 18, top + 19)
+    if step == 2 then px(40 + reach, 61, pale); px(42 + reach, 59, pale) end
+  else
+    return false
+  end
+  return true
+end
+
+local function draw(p, pose, step)
+  local acting = pose == "act"
+  local sit = pose == "sit" or (acting and p.seated)
+  local breathe = (pose == "walk") and (step % 2) or ((step == 2 or step == 3) and 1 or 0)
+  local drop = sit and 6 or 0
+  if p.old and not sit then drop = 2 end
+  local top = 13 + drop + breathe
+  local gust = GUST[step + 1]
+
+  if p.pack and not sit then
+    stamp({ ".AAAa", "AD2AAa", "AAAAAa", "AAaaAa", "AAAAAa", "AaAAaa", "AAAAaa", "AAAAaa", ".aaaa" }, 12, top + 19, { ["2"] = "A" })
+  end
+  if p.head == "bun" or p.head == "bob" then streamer(18, top + 11, gust, 1, pal.h, pal.H) end
+  if p.head == "hijab" then streamer(18, top + 17, gust + 2, 2, pal.A, pal.a) end
+
+  -- Far arm, peeking out behind the chest.
+  local swing = pose == "walk" and ({ 3, 0, -3, 0 })[step + 1] or 0
+  stamp(ARM, 24 - swing, top + 19, { C = "c", D = "c", c = "c", S = "s", L = "s" })
+
+  local hips = sit and 49 or 47
+  if sit then
+    stamp(LEGS.sit, 17, 49)
+  else
+    local name = pose == "walk" and ({ "stepA", "pass", "stepB", "pass" })[step + 1] or "stand"
+    local rows = LEGS[name]
+    stamp(rows, 16, hips)
+    if p.skirt then
+      -- Long skirt or sarong, swaying with each step and the wind.
+      local sway = pose == "walk" and ({ 1, 0, -1, 0 })[step + 1] or (gust > 3 and -1 or 0)
+      for j = 0, 12 do
+        local half = 6 + j // 4
+        local cx = 23 + (j > 6 and sway or 0)
+        for i = -half, half do
+          local c = pal.P
+          if i == -half or i == half - 3 or i == 1 then c = pal.p end
+          if p.old and (j % 4 == 1 or (i + 16) % 5 == 0) then c = pal.p end
+          if j == 12 then c = pal.p end
+          px(cx + i, hips + j, c)
+        end
+      end
+    end
+  end
+
+  stamp(TORSOS[p.torso], 16, top + 16)
+  local busy = acting
+  if not busy then stamp(ARM, 17 + swing, top + 19) end
+  local headRows = p.head == "hijab" and HIJAB or HEADS[p.head]
+  stamp(headRows, 15, top)
+
+  local blink = pose ~= "walk" and step == 3
+  features(p, top, blink)
+  if p.head == "short" or p.head == "cap" then
+    for n = 0, gust - 2 do px(16 - n, top + 7, pal.H); px(16 - n, top + 8, pal.h) end
+  end
+  if p.torso == "jacket" or p.torso == "shirt" or p.torso == "batik" then
+    if not sit and gust > 2 then streamer(18, top + 28, gust - 1, -1, pal.C, pal.c) end
+  end
+  if busy then activity(p, top, step) end
+  outline()
+end
+
+local s = Sprite(48, 64)
+s.layers[1].name = "people"
+local frame = 0
+for n, p in ipairs(PEOPLE) do
+  pal = {}
+  for k, v in pairs(BASE) do pal[k] = hex(v) end
+  local trait = TRAITS[n]
+  p.index, p.act, p.seated = n, trait.act, trait.seated
+  local tone = TONES[trait.tone]
+  pal.S, pal.s, pal.L = hex(tone[1]), hex(tone[2]), hex(tone[3])
+  for _, k in ipairs({ "A", "a", "C", "c", "D", "P", "p" }) do pal[k] = hex(p[k]) end
+  pal.D2 = hex(p.D2)
+  -- Highlights on caps and hijabs use the accessory's own light tone.
+  local accessoryLight = pal.D2
+  for _, spec in ipairs({ { "idle", 500 }, { "walk", 160 }, { "sit", 650 }, { "act", 420 } }) do
+    local first = frame + 1
+    for step = 0, 3 do
+      frame = frame + 1
+      if frame > 1 then s:newEmptyFrame(frame) end
+      img = Image(48, 64)
+      local clothLight = pal.D
+      draw(p, spec[1], step)
+      -- D inside a head grid means the accessory, not the shirt.
+      if p.head == "cap" or p.head == "officer" or p.head == "hijab" then
+        local top = 13 + ((spec[1] == "sit" or (spec[1] == "act" and p.seated)) and 6 or 0)
+        for y = 0, top + 6 do for x = 0, 47 do
+          if img:getPixel(x, y) == clothLight then img:drawPixel(x, y, accessoryLight) end
+        end end
+      end
+      s:newCel(s.layers[1], frame, img, Point(0, 0))
+      s.frames[frame].duration = spec[2] / 1000
+    end
+    s:newTag(first, frame).name = "person" .. (n - 1) .. "_" .. spec[1]
+  end
+end
+s:saveAs(PATH)
+print("made station_npcs.aseprite with " .. frame .. " frames")

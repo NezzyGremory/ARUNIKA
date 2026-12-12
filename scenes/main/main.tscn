@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bf6hkwwc22rgt"]
+
+[ext_resource type="Script" uid="uid://dqes121216j74" path="res://scripts/systems/main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://bml8dp5n2pp1y" path="res://scenes/locations/test_room.tscn" id="2_room"]
+[ext_resource type="PackedScene" uid="uid://da841rauxoap2" path="res://scenes/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/dialogue/interaction_ui.tscn" id="4_l3cfh"]
+
+[node name="Main" type="Node2D" unique_id=1772537171]
+script = ExtResource("1_main")
+
+[node name="Room" parent="." unique_id=1431945906 instance=ExtResource("2_room")]
+
+[node name="Player" parent="." unique_id=1363604167 instance=ExtResource("3_player")]
+position = Vector2(96, 208)
+
+[node name="InteractionUI" parent="." unique_id=782156006 instance=ExtResource("4_l3cfh")]

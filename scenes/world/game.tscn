@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/world_manager.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/areas/station_arunika/station_arunika.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/dialogue/interaction_ui.tscn" id="4"]
+[ext_resource type="Script" path="res://scripts/ui/tutorial_ui.gd" id="5"]
+
+[ext_resource type="Shader" path="res://assets/effects/ambience/evening.gdshader" id="6"]
+
+[sub_resource type="ShaderMaterial" id="grade"]
+shader = ExtResource("6")
+
+[sub_resource type="StyleBoxFlat" id="hint_box"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+bg_color = Color(0.11, 0.12, 0.17, 0.82)
+border_width_bottom = 1
+border_color = Color(0.94, 0.75, 0.28, 1)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1")
+first_area = ExtResource("2")
+
+[node name="Player" parent="." instance=ExtResource("3")]
+
+[node name="Atmosphere" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="Grade" type="ColorRect" parent="Atmosphere"]
+material = SubResource("grade")
+offset_right = 426.0
+offset_bottom = 240.0
+mouse_filter = 2
+
+[node name="InteractionUI" parent="." instance=ExtResource("4")]
+layer = 2
+
+[node name="TutorialUI" type="CanvasLayer" parent="."]
+layer = 2
+script = ExtResource("5")
+
+[node name="Panel" type="PanelContainer" parent="TutorialUI"]
+offset_left = 93.0
+offset_top = 8.0
+offset_right = 333.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("hint_box")
+
+[node name="Text" type="Label" parent="TutorialUI/Panel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1
+
+[node name="Fade" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Black" type="ColorRect" parent="Fade"]
+offset_right = 426.0
+offset_bottom = 240.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
