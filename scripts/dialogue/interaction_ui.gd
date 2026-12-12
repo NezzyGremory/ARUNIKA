@@ -1,12 +1,37 @@
 extends CanvasLayer
-## Shows the interaction prompt and the message box. Holds no game logic.
+## Shows the interaction prompt and the dialogue box. Holds no game logic.
+
+## Characters revealed per second.
+const TYPE_SPEED := 70.0
 
 var _target: Interactable
 var _reading: bool = false
+var _shown: float = 0.0
+var _clock: float = 0.0
+
+var _portrait: TextureRect
+var _name_plate: PanelContainer
+var _name: Label
+var _arrow: TextureRect
 
 @onready var _prompt: Label = $Prompt
-@onready var _panel: PanelContainer = $MessagePanel
+@onready var _panel: Panel = $MessagePanel
 @onready var _text: Label = $MessagePanel/Text
+
+
+func _ready() -> void:
+	_style_prompt()
+	_build_box()
+
+
+func _process(delta: float) -> void:
+	if not _reading:
+		return
+	_clock += delta
+	_shown += delta * TYPE_SPEED
+	_text.visible_characters = int(_shown)
+	_arrow.visible = int(_shown) >= _text.text.length()
+	_arrow.position.y = 32.0 + float(int(_clock * 3.0) % 2)
 
 
 func set_target(target: Interactable) -> void:
@@ -14,9 +39,15 @@ func set_target(target: Interactable) -> void:
 	_refresh_prompt()
 
 
-func show_message(speaker: String, text: String) -> void:
+## With no speaker the line is Raka's own thought, and his face is shown.
+func show_message(speaker: String, text: String, portrait: Texture2D = null) -> void:
 	_reading = true
-	_text.text = "%s: %s" % [speaker, text] if speaker else text
+	_shown = 0.0
+	_text.visible_characters = 0
+	_text.text = text
+	_name.text = speaker if speaker else "Raka"
+	_portrait.texture = portrait if portrait else PixelStyle.raka_portrait()
+	_name_plate.reset_size()
 	_panel.show()
 	_refresh_prompt()
 
@@ -36,3 +67,45 @@ func _refresh_prompt() -> void:
 func _interact_key() -> String:
 	var event := InputMap.action_get_events("interact")[0] as InputEventKey
 	return event.as_text_physical_keycode()
+
+
+func _style_prompt() -> void:
+	PixelStyle.text(_prompt)
+	_prompt.add_theme_stylebox_override("normal", PixelStyle.box("panel", 5, Vector4(5, 1, 5, 2)))
+	_prompt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	# Grow from the middle so the frame hugs the words.
+	_prompt.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_prompt.offset_left = 213.0
+	_prompt.offset_right = 213.0
+
+
+func _build_box() -> void:
+	_panel.add_theme_stylebox_override("panel", PixelStyle.box("panel", 5))
+	var frame := PixelStyle.picture(load(PixelStyle.DIR + "portrait_frame.png") as Texture2D, Rect2(4, 5, 32, 32))
+	_panel.add_child(frame)
+	_portrait = PixelStyle.picture(null, Rect2(8, 9, 24, 24))
+	_portrait.name = "Portrait"
+	_panel.add_child(_portrait)
+
+	_name_plate = PanelContainer.new()
+	_name_plate.add_theme_stylebox_override("panel", PixelStyle.box("plate", 3, Vector4(4, 0, 4, 1)))
+	_name_plate.position = Vector2(40, -6)
+	_name_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_panel.add_child(_name_plate)
+	_name = PixelStyle.text(Label.new(), PixelStyle.INK, false)
+	_name.name = "Name"
+	_name_plate.add_child(_name)
+
+	PixelStyle.text(_text)
+	_text.position = Vector2(41, 7)
+	_text.size = Vector2(271, 34)
+	_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_text.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
+	_arrow = PixelStyle.picture(null, Rect2(309, 32, 7, 7))
+	var tip := AtlasTexture.new()
+	tip.atlas = load(PixelStyle.DIR + "arrow.png") as Texture2D
+	tip.region = Rect2(0, 0, 7, 7)
+	_arrow.texture = tip
+	_panel.add_child(_arrow)

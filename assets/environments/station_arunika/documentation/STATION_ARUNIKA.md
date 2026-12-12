@@ -34,7 +34,7 @@ Perintah ini **menimpa** empat scene stasiun, termasuk editan tangan di editor. 
 ## Art (Aseprite)
 
 Sumber di `../source/*.aseprite`: satu layer dan satu slice per objek; NPC berupa frame dengan tag
-`personN_idle/walk/sit` (canvas 48 x 64 seperti Raka, 4 frame per animasi). NPC digambar oleh
+`personN_idle/walk/sit` (canvas 48 x 64 seperti Raka, 4 frame per animasi: `idle`, `walk`, `sit`, `act`; 9 desain dengan wajah sendiri). NPC digambar oleh
 `build_npcs.lua`; versi lama ada di `station_npcs_v1.aseprite`. Lainnya digambar oleh `build_station_art.lua`
 (scripting Aseprite, bukan lukisan tangan lewat GUI). Skrip itu tidak menimpa file yang sudah ada.
 
@@ -64,3 +64,47 @@ ukuran slice berubah, jalankan ulang builder.
 | Gradasi warna sore dan vignette | `assets/effects/ambience/evening.gdshader` (node `Atmosphere` di `game.tscn`) |
 
 Kekuatan efek diatur di `tools/build_station.gd` (`_effects`) dan parameter shader `glow` / `shade`.
+
+## Latar kota dan kegiatan warga
+
+- Latar: `station_city.aseprite` (1024 px, layer `far` dan `mid`), kota pesisir rendah bergaya
+  Pekalongan: ruko, toko batik, rumah peranakan, gedung lawas, masjid. Nama toko fiktif.
+  Dibuat oleh `build_city.lua`, yang juga membuat `station_extras.aseprite` (becak, sepeda,
+  koper, lapak koran, kain batik) dan layer `detail` pada `station_buildings.aseprite`.
+  Layer `far`/`mid` di `station_background.aseprite` tidak dipakai lagi.
+- Kegiatan (kolom `activity` pada `PEOPLE`): smoke, phone, drink, read, fan, watch,
+  newspaper, sweep. Satu desain punya satu kegiatan (lihat `TRAITS` di `build_npcs.lua`).
+- Kucing: `cat.aseprite` (sleep, sit, lick, stretch), urutannya di `scripts/world/station_cat.gd`.
+- Burung dara (`pigeon.gd`) terbang saat Raka mendekat.
+
+## Gaya jalanan (versi sekarang)
+
+- Langit dan awan: `build_sky.lua` (versi lama: `station_background_v1.aseprite`).
+- Rumah beratap genteng, pagar, toko, tiang dan kabel: layer `mid` di `station_city.aseprite`.
+- Pohon (`station_trees.aseprite`), bayangan daun (`tree_shade.aseprite`), semak latar depan
+  (`station_front.aseprite`). Posisi pohon: `TREES` di `tools/build_station.gd`;
+  penggelapan karakter di bawah pohon: `scripts/world/tree_shade.gd`.
+- Sinar sore datar (`SunBeams`) dihapus.
+
+## Keramaian, adegan, dan obrolan
+
+- Warga peron diam di tempat (berdiri atau duduk), satu desain per orang (baris 0-13, 15-17).
+  Tidak ada yang mondar-mandir atau lewat menembus warung dan orang.
+- Yang berjalan hanya pengelus kucing (`crowd.gd`, baris 14), di ruas yang kosong.
+- Pasangan yang mengobrol berdiri sekitar 26 px dan saling berhadapan. `chatter.gd`
+  menampilkan satu balon pada satu waktu; teksnya ada di `PAIRS`, `ALONE`, `HAGGLE`.
+- Kejadian: pengumuman, burung, angin, balon, kucing, tawar-menawar. Cuaca cerah: gerimis
+  dikeluarkan dari `EVENTS` di `station_events.gd`; masukkan `&"rain"` lagi untuk memakainya.
+- Shader layar: `assets/effects/ambience/evening.gdshader` (bloom, cahaya matahari, vignette).
+
+## Kereta dan UI
+
+- Kereta datang satu kali saat game mulai, lalu pergi dan tidak kembali.
+- HUD: kartu Raka kiri atas; petunjuk dan pengumuman di sisi kanan; tombol pintas di kanan
+  bawah (menyala saat ditekan); ajakan "E - ..." di tengah, tepat di atas tombol.
+
+## Pembuka, misi, dan kejar-kejaran
+
+- Game mulai dengan `scenes/cinematic/intro.tscn`: tidur di kereta, mimpi, pengumuman, turun.
+- Kartu misi "Pulang ke rumah" tampil di bawah kartu Raka.
+- Kejadian `chase`: kucing mengejar wirog melewati Raka, yang kaget dan berkomentar.

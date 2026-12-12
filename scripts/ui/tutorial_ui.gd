@@ -3,13 +3,15 @@ extends CanvasLayer
 
 const STEPS: Array[StringName] = [&"walk", &"run", &"interact", &"talk", &"schedule", &"exit"]
 const HINTS := {
-	&"walk": "A / D atau tombol panah: berjalan",
-	&"run": "Tahan Shift: berlari.  Spasi: melompat",
+	&"walk": "Coba berjalan-jalan.",
+	&"run": "Coba lari atau lompat.",
 	&"interact": "Dekati sebuah benda, lalu tekan E",
 	&"talk": "Tekan E di dekat orang untuk berbicara",
 	&"schedule": "Periksa papan jadwal di ruang tunggu",
 	&"exit": "Cari pintu keluar di ujung timur",
 }
+## Where the hint sits: at the right edge, under the sky.
+const SIDE := Rect2(307, 42, 116, 0)
 ## Pixels walked before the first hint counts as learnt.
 const WALK_DISTANCE := 48.0
 
@@ -23,6 +25,12 @@ var _walked: float = 0.0
 
 
 func setup(world: Node, player: Player, interactor: Interactor) -> void:
+	_panel.add_theme_stylebox_override("panel", PixelStyle.box("panel", 5, Vector4(4, 2, 4, 3)))
+	PixelStyle.text(_text)
+	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_text.custom_minimum_size.x = SIDE.size.x - 8.0
+	_panel.position = SIDE.position
+	_panel.size = SIDE.size
 	_world = world
 	_player = player
 	_interactor = interactor

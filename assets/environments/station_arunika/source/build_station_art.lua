@@ -193,7 +193,7 @@ buildings[4] = { "drink_stall", 72, 72, function(x, y)
     rect(bx, y + 34, 5, 12, i % 2 == 0 and C.sun or C.glassL); rect(bx + 1, y + 31, 3, 3, C.creamS)
   end
   roof(x, y + 14, 72, 8, 8)
-  board(x + 14, y, 44, 12, C.cream, "ES TEDUH", C.tealS)
+  board(x + 8, y, 56, 12, C.cream, "ES TEH JUMBO", C.tealS)
 end }
 
 buildings[5] = { "ticket_booth", 128, 104, function(x, y)

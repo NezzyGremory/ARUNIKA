@@ -26,9 +26,9 @@ size = Vector2(24, 28)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_67kyw"]
 size = Vector2(24, 28)
 
-[node name="Interactables" type="Node2D" unique_id=1001481825]
+[node name="Interactables" type="Node2D" unique_id=269184597]
 
-[node name="Train" type="Area2D" parent="." unique_id=1087444772]
+[node name="Train" type="Area2D" parent="." unique_id=664694771]
 position = Vector2(164, 192)
 collision_layer = 4
 collision_mask = 0
@@ -38,11 +38,11 @@ prompt_text = "Lihat kereta"
 message = "Kereta yang membawaku pulang. Sebentar lagi ia berangkat lagi."
 extra_lines = PackedStringArray()
 
-[node name="Range" type="CollisionShape2D" parent="Train" unique_id=1606265788]
+[node name="Range" type="CollisionShape2D" parent="Train" unique_id=61164414]
 position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_4sq1v")
 
-[node name="InfoBoard" type="Area2D" parent="." unique_id=1952080331]
+[node name="InfoBoard" type="Area2D" parent="." unique_id=1218932749]
 position = Vector2(392, 192)
 collision_layer = 4
 collision_mask = 0
@@ -52,11 +52,11 @@ prompt_text = "Baca papan"
 message = "Papan informasi: Selamat datang di Stasiun Arunika."
 extra_lines = PackedStringArray()
 
-[node name="Range" type="CollisionShape2D" parent="InfoBoard" unique_id=426228973]
+[node name="Range" type="CollisionShape2D" parent="InfoBoard" unique_id=2051430877]
 position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_edpri")
 
-[node name="ScheduleBoard" type="Area2D" parent="." unique_id=1703374695]
+[node name="ScheduleBoard" type="Area2D" parent="." unique_id=43066159]
 position = Vector2(560, 192)
 collision_layer = 4
 collision_mask = 0
@@ -66,11 +66,11 @@ prompt_text = "Periksa jadwal"
 message = "Jadwal kereta. Hanya beberapa perjalanan sehari; yang terakhir berangkat sebelum malam."
 extra_lines = PackedStringArray()
 
-[node name="Range" type="CollisionShape2D" parent="ScheduleBoard" unique_id=1235328537]
+[node name="Range" type="CollisionShape2D" parent="ScheduleBoard" unique_id=44984403]
 position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_txe5u")
 
-[node name="Clock" type="Area2D" parent="." unique_id=1800990065]
+[node name="Clock" type="Area2D" parent="." unique_id=1228866790]
 position = Vector2(640, 192)
 collision_layer = 4
 collision_mask = 0
@@ -80,11 +80,11 @@ prompt_text = "Lihat jam"
 message = "Jam stasiun menunjukkan pukul empat lebih sedikit. Sore yang hangat."
 extra_lines = PackedStringArray()
 
-[node name="Range" type="CollisionShape2D" parent="Clock" unique_id=1452783537]
+[node name="Range" type="CollisionShape2D" parent="Clock" unique_id=227356595]
 position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_5p8iy")
 
-[node name="TrashBin" type="Area2D" parent="." unique_id=1489398656]
+[node name="TrashBin" type="Area2D" parent="." unique_id=462231659]
 position = Vector2(752, 192)
 collision_layer = 4
 collision_mask = 0
@@ -94,11 +94,11 @@ prompt_text = "Periksa"
 message = "Tempat sampah. Ada bungkus Roti Senja di dalamnya."
 extra_lines = PackedStringArray()
 
-[node name="Range" type="CollisionShape2D" parent="TrashBin" unique_id=985486960]
+[node name="Range" type="CollisionShape2D" parent="TrashBin" unique_id=620914320]
 position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_carcb")
 
-[node name="DisplayCase" type="Area2D" parent="." unique_id=1948599461]
+[node name="DisplayCase" type="Area2D" parent="." unique_id=219900643]
 position = Vector2(944, 192)
 collision_layer = 4
 collision_mask = 0
@@ -108,11 +108,11 @@ prompt_text = "Lihat etalase"
 message = "Etalase Roti Senja. Rotinya masih mengepul."
 extra_lines = PackedStringArray()
 
-[node name="Range" type="CollisionShape2D" parent="DisplayCase" unique_id=1793889977]
+[node name="Range" type="CollisionShape2D" parent="DisplayCase" unique_id=918482788]
 position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_g2xpr")
 
-[node name="TicketInfo" type="Area2D" parent="." unique_id=1067586822]
+[node name="TicketInfo" type="Area2D" parent="." unique_id=212510705]
 position = Vector2(1112, 192)
 collision_layer = 4
 collision_mask = 0
@@ -122,11 +122,11 @@ prompt_text = "Baca informasi"
 message = "Informasi tiket: antre di loket dan siapkan uang pas."
 extra_lines = PackedStringArray()
 
-[node name="Range" type="CollisionShape2D" parent="TicketInfo" unique_id=1830967492]
+[node name="Range" type="CollisionShape2D" parent="TicketInfo" unique_id=1096537838]
 position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_12rij")
 
-[node name="DirectionSign" type="Area2D" parent="." unique_id=1149394726]
+[node name="DirectionSign" type="Area2D" parent="." unique_id=1379491051]
 position = Vector2(1400, 192)
 collision_layer = 4
 collision_mask = 0
@@ -136,6 +136,6 @@ prompt_text = "Baca petunjuk"
 message = "Pintu keluar ke arah timur: angkutan kota dan jalan menuju kampung."
 extra_lines = PackedStringArray()
 
-[node name="Range" type="CollisionShape2D" parent="DirectionSign" unique_id=706711020]
+[node name="Range" type="CollisionShape2D" parent="DirectionSign" unique_id=2009596252]
 position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_67kyw")

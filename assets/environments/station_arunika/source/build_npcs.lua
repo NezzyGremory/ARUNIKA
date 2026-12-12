@@ -53,6 +53,13 @@ local FACES = {
   { "...h....h.", "..EEE..EEE", "..WEE..WEE", "..eWe..eWe", ".BB..s..BB", ".....rr..." },
   -- 8: full moustache, deep-set eyes, lined face.
   { "..HHHH.HHH", "..ss....ss", "..EW....EW", ".n....ss.n", "..HHHHHHH.", "....nMM..." },
+  -- 10 to 15: more faces.
+  { "...HH...HH", "..EE....EE", "..EWE..EWE", "......s...", "....MM....", ".........." },
+  { "..hh....hh", ".hEEE.hEEE", "..eWe..eWe", ".BB..ss.BB", "...MrrM...", ".........." },
+  { "..HHH..HHH", "..........", "..EEE..EEE", "......ss..", "..nMMMMn..", "....zz...." },
+  { "...h....h.", "..We....We", "..Ee....Ee", "......s...", "...MWWM...", ".........." },
+  { ".gggg.gggg", ".gWEggWEg.", ".gggg.gggg", "......ss..", "....rrr...", ".........." },
+  { "..HH....HH", "..EE....EE", "...E.....E", ".z....ss.z", "..zMMMMz..", "..zzzzzz.." },
 }
 
 local function head(top)
@@ -157,6 +164,22 @@ local HIJAB = {
   "..AADAAAAAAAAAa...",
   "..aADAAAAAAAAAaa..",
 }
+
+HEADS.bald = head({
+  "..................", "..................", "..................", "......SSSSSS......",
+  "....SSSLLLSSSS....", "...SSSSLSSSSSSs...", "..sSSSSSSSSSSSSs..", "..HSSSSSSSSSSSs...",
+  "..HHSSSSSSSSSSs...", "..HHsSSSSSSSSSs...",
+})
+HEADS.caping = head({
+  "..................", "........yy........", "......yyYYyy......", "....yyYYYYYYyy....",
+  "..yyYYyYYYyYYYyy..", "yyYYYYyYYYyYYYYYYy", "yyyyyyyyyyyyyyyyyy", "..HhsssssssssSs...",
+  "..HhsSSSSSSSSSS...", "..HhsSSSSSSSSSS...",
+})
+HEADS.pony = head({
+  "..................", "......HHHHHH......", "....HHhhGGhhHH....", "...HhhGGhhhhhhH...",
+  "..AAhhhhhhhGhhhH..", ".HAAhhhhhhhhhhhH..", "HHHhhHhhhhHhhhhH..", "HH.HhhhHsHhhhhhH..",
+  "H..HhhHsSSHhhhhH..", "...HhHsSSSSSSHhH..",
+})
 
 ---------------------------------------------------------------- torsos (16 wide, 18 tall)
 
@@ -418,6 +441,30 @@ local PEOPLE = {
   -- 8: the platform sweeper.
   { head = "cap", torso = "shirt", A = "6c8a5a", a = "496346", D2 = "92a96c",
     C = "c4763a", c = "8f5128", D = "e2985a", P = "4d4848", p = "34333b" },
+  -- 9: a lanky office worker.
+  { head = "bald", torso = "shirt", A = "5a6a8a", a = "3f4f6e", D2 = "8090b0",
+    C = "b9c4d6", c = "8d9ab2", D = "e4eaf4", P = "3c3a44", p = "2b2a33" },
+  -- 10: a mother out shopping.
+  { head = "hijab", torso = "batik", A = "5a4a80", a = "40355e", D2 = "8674ae",
+    C = "8f4a78", c = "6a3459", D = "b56c9c", P = "7a4a36", p = "57321f", skirt = true },
+  -- 11: the drink seller.
+  { head = "caping", torso = "apron", A = "3f7d78", a = "2c5a5c", D2 = "68a69a",
+    C = "6c8a5a", c = "496346", D = "92a96c", P = "4c3926", p = "34333b" },
+  -- 12: the gate officer.
+  { head = "officer", torso = "uniform", A = "3f5a3c", a = "2c402a", D2 = "66885e",
+    C = "6b6e54", c = "4a4d38", D = "8c9070", P = "3c3a2c", p = "2b2a20" },
+  -- 13: a woman heading home.
+  { head = "pony", torso = "tunic", A = "e9b95a", a = "bd8a3f", D2 = "ffdc8a",
+    C = "c4586a", c = "933f52", D = "e88090", P = "34333b", p = "272630" },
+  -- 14 to 17: passers-by.
+  { head = "pony", torso = "shirt", A = "4f8a86", a = "36626a", D2 = "79aca0",
+    C = "e6e2d4", c = "bdb8a8", D = "fffbee", P = "54708f", p = "3a5070" },
+  { head = "caping", torso = "batik", A = "8b6440", a = "64452f", D2 = "ad8457",
+    C = "3f5f86", c = "2b3f5e", D = "6b8cb0", P = "64452f", p = "4c3926", old = true },
+  { head = "bald", torso = "jacket", A = "4d4848", a = "34333b", D2 = "756e68",
+    C = "8f4a3c", c = "66332c", D = "bb6a56", P = "3f4f6e", p = "2b3550" },
+  { head = "hijab", torso = "shirt", A = "d8d0bc", a = "aca48e", D2 = "f6f0de",
+    C = "4f7a72", c = "385a54", D = "7aa89c", P = "4d4848", p = "34333b", skirt = true },
 }
 
 -- Skin: base, shade, light.
@@ -435,6 +482,9 @@ local TRAITS = {
   { tone = 2, act = "newspaper", seated = true },
   { tone = 4, act = "phone" },
   { tone = 3, act = "sweep" },
+  { tone = 4, face = 10 }, { tone = 2, act = "haggle", face = 11 }, { tone = 3, face = 12 },
+  { tone = 1, act = "watch", face = 9 }, { tone = 4, face = 13 },
+  { tone = 2, act = "pet", face = 2 }, { tone = 3, face = 15 }, { tone = 1, face = 14 }, { tone = 2, face = 8 },
 }
 
 local img, pal
@@ -498,7 +548,7 @@ local function line(x0, y0, x1, y1, c)
 end
 
 local function features(p, top, blink)
-  local rows = FACES[p.index]
+  local rows = FACES[p.face]
   local oy = top + (p.head == "hijab" and 9 or 11)
   if blink then
     local lid = rows[2]:gsub("[^E]", "."):gsub("E", "E")
@@ -566,6 +616,18 @@ local function activity(p, top, step)
       rect(24, top + 21, 2, 3, hex("e9b95a")); px(24, top + 22, white)
       if step == 2 then px(25, top + 20, white) end
     end
+  elseif kind == "haggle" then
+    if step == 0 or step == 2 then
+      stamp(ARM_BENT, 18, top + 19)
+    else
+      stamp(ARM_UP, 19, top + 17)
+      px(30, top + 15, pale); px(32, top + 17, pale)
+    end
+  elseif kind == "pet" then
+    local dip = ({ 0, 1, 2, 1 })[step + 1]
+    for k = -1, 1 do line(22, top + 21 + k, 34, top + 20 + dip + k, pal.C) end
+    line(22, top + 23, 34, top + 22 + dip, pal.c)
+    rect(35, top + 19 + dip, 4, 3, pal.S); px(39, top + 20 + dip, pal.S); line(35, top + 22 + dip, 38, top + 22 + dip, pal.s)
   elseif kind == "sweep" then
     local reach = ({ 0, 4, 7, 3 })[step + 1]
     line(24, top + 22, 33 + reach, 57, hex("64452f")); line(25, top + 22, 34 + reach, 57, hex("8b6440"))
@@ -647,7 +709,7 @@ for n, p in ipairs(PEOPLE) do
   pal = {}
   for k, v in pairs(BASE) do pal[k] = hex(v) end
   local trait = TRAITS[n]
-  p.index, p.act, p.seated = n, trait.act, trait.seated
+  p.face, p.act, p.seated = trait.face or n, trait.act, trait.seated
   local tone = TONES[trait.tone]
   pal.S, pal.s, pal.L = hex(tone[1]), hex(tone[2]), hex(tone[3])
   for _, k in ipairs({ "A", "a", "C", "c", "D", "P", "p" }) do pal[k] = hex(p[k]) end

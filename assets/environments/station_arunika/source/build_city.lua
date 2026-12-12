@@ -196,10 +196,10 @@ local function peranakan(x, w, top, label)
 end
 
 -- Batik workshop with cloth hung out to dry.
-local function batikShop(x, w, top)
+local function batikShop(x, w, top, label)
   wall(x, top, w, hex("c98d68"), hex("a86f52"))
   gable(x, w, top, 9, hex("7a5a58"), hex("604448"))
-  sign(x + w // 2, top + 5, "BATIK SEKAR", hex("3f4f6e"), hex("f6d989"))
+  sign(x + w // 2, top + 5, label, hex("3f4f6e"), hex("f6d989"))
   line(x + 3, top + 18, x + w - 4, top + 18, INK)
   local cloths = { { "3f4f6e", "d8a866" }, { "8f4a3c", "e8dcc0" }, { "4f7a72", "f0c878" }, { "6a4a78", "e0b0a0" }, { "8a6a34", "2f2a3f" } }
   local n = 0
@@ -234,76 +234,274 @@ local function mosque(cx, base, scale)
   for y = base - 56, base - 10, 12 do rect(mx - 1, y, 2, 4, LIT) end
 end
 
+-- Curved clay tiles (genteng) in columns. Used by the houses and the station roofs.
+local function tilePixel(x, y, t)
+  local col, row = x % 5, y % 6
+  local lip = (col == 0 or col == 4) and 4 or 5
+  if row >= lip then return t[1] end
+  if col == 0 then return t[1] end
+  if col == 1 then return row < 2 and t[4] or t[3] end
+  if col == 2 then return row == 0 and t[4] or t[3] end
+  return t[2]
+end
+
+local TILES = {
+  brick = { hex("5a2f33"), hex("8a4438"), hex("b25e43"), hex("d5855a") },
+  rust = { hex("5c3a2c"), hex("93572f"), hex("bd783c"), hex("e3a35a") },
+  old = { hex("43333d"), hex("6a4a4c"), hex("8d625a"), hex("ac8270") },
+}
+
+-- A wide roof sloping down to the eaves at y = eave.
+local function genteng(x, w, top, eave, t, slope)
+  for y = top, eave - 1 do
+    local cut = math.max(0, slope - (y - top) * slope // math.max(1, eave - top - 1))
+    for i = x + cut, x + w - 1 - cut do
+      px(i, y, tilePixel(i, y, (i * 7 + y // 6 * 13) % 23 == 0 and { t[1], t[1], t[2], t[3] } or t))
+    end
+    px(x + cut, y, INK); px(x + w - 1 - cut, y, INK)
+  end
+  rect(x + slope, top - 2, w - slope * 2, 3, t[2]); line(x + slope, top - 3, x + w - slope - 1, top - 3, INK)
+  for i = x + slope, x + w - slope - 6, 8 do rect(i, top - 2, 6, 1, t[4]) end
+  rect(x, eave, w, 2, hex("46333a")); rect(x + 2, eave + 2, w - 4, 3, hex("2f2a3a", 110))
+end
+
+-- A small front gable with a plastered triangle.
+local function pediment(cx, half, top, base, t, fill)
+  for y = top, base do
+    local r = (y - top) * half // (base - top)
+    rect(cx - r, y, r * 2 + 1, 1, fill)
+    for k = 0, 6 do
+      px(cx - r - k, y, tilePixel(cx - r - k, y, t)); px(cx + r + k, y, tilePixel(cx + r + k, y, t))
+    end
+    px(cx - r - 7, y, INK); px(cx + r + 7, y, INK); px(cx - r, y, INK); px(cx + r, y, INK)
+  end
+  rect(cx - 1, top + 10, 3, 6, hex("55606e"))
+end
+
+local function plaster(x, y, w, h, fill, shade)
+  rect(x, y, w, h, fill)
+  rect(x, y, w, 3, shade)
+  rect(x + w - 3, y, 3, h, shade)
+  for i = 0, w // 6 do
+    local sx, sy = x + 2 + (i * 41) % (w - 5), y + 4 + (i * 29) % math.max(1, h - 6)
+    px(sx, sy, shade); px(sx + 1, sy, shade)
+  end
+  line(x, y, x, y + h - 1, INK); line(x + w - 1, y, x + w - 1, y + h - 1, INK)
+end
+
+local function shrub(x, y, w)
+  for i = 0, w // 5 do
+    local cx, cy = x + i * 5 + 2, y - (i * 7) % 5
+    disc(cx, cy, 5, hex("2f5146")); disc(cx - 1, cy - 1, 3, hex("47775a"))
+    px(cx - 2, cy - 3, hex("7cab6e")); px(cx + 1, cy - 2, hex("7cab6e")); px(cx - 3, cy, hex("7cab6e"))
+  end
+end
+
+-- Iron fence on a low wall, with a plastered pillar at each end.
+local function fence(x, w, top)
+  shrub(x + 6, 176, w - 14)
+  rect(x, 180, w, 12, hex("c9cbb4")); rect(x, 180, w, 2, hex("e8e6cf")); rect(x, 190, w, 2, hex("8f9684"))
+  for i = x + 3, x + w - 4, 5 do line(i, top + 2, i, 179, hex("2b3548")); px(i, top + 1, hex("2b3548")); px(i, top, hex("55647e")) end
+  rect(x, top + 5, w, 2, hex("2b3548")); rect(x, 172, w, 2, hex("2b3548"))
+  for _, p in ipairs({ x, x + w // 2 - 4, x + w - 8 }) do
+    rect(p, top - 4, 8, 196 - top, hex("dcdcc4")); rect(p + 5, top - 4, 3, 196 - top, hex("aeb29c"))
+    rect(p - 1, top - 6, 10, 3, hex("eeeeda")); line(p - 1, top - 3, p + 8, top - 3, INK); line(p, top - 4, p, 191, INK)
+  end
+end
+
+local function door(x, y, w)
+  box(x, y, w, 192 - y, hex("6b4a3c"), INK)
+  line(x + w // 2, y + 2, x + w // 2, 190, hex("46302a"))
+  for j = y + 4, 186, 6 do line(x + 2, j, x + w - 3, j, hex("83604a")) end
+end
+
+local function grille(x, y, w, h)
+  box(x, y, w, h, hex("28324a"), INK)
+  rect(x + 2, y + 2, w - 4, h - 4, hex("3b4a66"))
+  line(x + 3, y + h - 4, x + w - 5, y + 3, hex("5f7394"))
+  for i = x + 3, x + w - 3, 4 do line(i, y + 1, i, y + h - 2, INK) end
+  rect(x - 1, y - 2, w + 2, 2, hex("6b4a3c")); rect(x - 1, y + h, w + 2, 2, hex("e8e6cf"))
+end
+
+local function antenna(x, y)
+  line(x, y - 20, x, y, hex("2d2b3d"))
+  line(x - 8, y - 18, x + 8, y - 18, hex("2d2b3d"))
+  for i = -8, 8, 4 do line(x + i, y - 21, x + i, y - 15, hex("2d2b3d")) end
+  line(x - 5, y - 11, x + 5, y - 11, hex("2d2b3d"))
+end
+
+local function drum(x, y)
+  line(x + 2, y - 3, x + 2, y + 4, INK); line(x + 14, y - 3, x + 14, y + 4, INK)
+  box(x, y - 18, 17, 16, hex("d98f45"), INK); rect(x + 2, y - 17, 3, 14, hex("f0b766")); rect(x + 12, y - 17, 4, 14, hex("a9653a"))
+  for j = y - 13, y - 5, 4 do line(x + 1, j, x + 15, j, hex("a9653a")) end
+  rect(x + 5, y - 20, 7, 2, hex("a9653a"))
+end
+
+---------------------------------------------------------------- houses
+
+local function homeHouse(x, w, top, t, wallC, shadeC, gableAt)
+  plaster(x + 6, 122, w - 12, 70, hex(wallC), hex(shadeC))
+  genteng(x, w, top, 122, t, 9)
+  grille(x + 16, 134, 30, 30)
+  door(x + w // 2 - 9, 134, 20)
+  grille(x + w - 46, 134, 30, 30)
+  if gableAt then pediment(x + gableAt, 24, top + 24, 122, t, hex(wallC)) end
+  fence(x + 2, w - 4, 156)
+end
+
+local function store(x, w)
+  local top = 96
+  plaster(x, top, w, 96, hex("a9dcae"), hex("7fbb93"))
+  rect(x - 1, top - 3, w + 2, 4, hex("d3f0c8")); line(x - 1, top - 4, x + w, top - 4, INK)
+  genteng(x, w, top + 16, top + 30, TILES.brick, 0)
+  sign(x + w // 2, top + 4, "TOKO BERKAH", hex("2f6a66"), hex("f3f0d0"))
+  box(x + 5, 130, w - 10, 62, hex("33384c"), INK)
+  local goods = { "6fb6c4", "c9a8d8", "e8d27a", "d9746a", "8cc58a", "e8e6dc" }
+  for row = 0, 3 do
+    local y = 134 + row * 14
+    local i, n = x + 8, row
+    while i < x + w - 14 do
+      n = n + 1
+      local gw, gh = 4 + (n * 3) % 6, 6 + (n * 5) % 5
+      box(i, y + 11 - gh, gw, gh, hex(goods[n % #goods + 1]), INK)
+      rect(i + 1, y + 12 - gh, gw - 2, 1, hex("ffffff", 130))
+      i = i + gw + 1
+    end
+    rect(x + 6, y + 11, w - 12, 2, hex("9aa2b0"))
+  end
+end
+
+local function warung(x, w)
+  plaster(x, 118, w, 74, hex("d9b98a"), hex("b7946c"))
+  genteng(x - 2, w + 4, 92, 118, TILES.rust, 6)
+  box(x + 6, 124, w - 12, 16, hex("2f6a5c"), INK)
+  text(x + (w - 39) // 2, 126, "SOTO TAUTO", hex("f6e7a8")); text(x + (w - 27) // 2, 133, "PAK SLAMET", hex("e8f0e0"))
+  box(x + 6, 142, w - 12, 50, hex("3a2c34"), INK)
+  for i = x + 9, x + w - 14, 11 do
+    line(i + 2, 143, i + 2, 147, hex("c9b38a"))
+    for j = 0, 2 do box(i, 147 + j * 6, 5, 6, hex(({ "e9b95a", "d9746a", "8cc58a" })[(i + j) % 3 + 1]), INK) end
+  end
+  for i = 0, w - 15 do
+    local c = (i // 5) % 2 == 0 and hex("4f8a86") or hex("e8e0c8")
+    rect(x + 7 + i, 165, 1, 9, c); px(x + 7 + i, 174, (i % 5 > 0 and i % 5 < 4) and c or hex("3a2c34"))
+  end
+  box(x + 4, 178, w - 8, 14, hex("8b6440"), INK)
+end
+
+local function batikYard(x, w)
+  plaster(x + 4, 120, w - 8, 72, hex("e6ddc2"), hex("c4b79a"))
+  genteng(x, w, 72, 120, TILES.old, 14)
+  drum(x + 18, 72)
+  sign(x + w // 2, 124, "BATIK PESISIR", hex("3f4f6e"), hex("f6d989"))
+  line(x + 8, 138, x + w - 9, 138, hex("8f7038")); line(x + 8, 139, x + w - 9, 139, hex("c9a25a"))
+  local cloths = { { "34518a", "e8c070" }, { "96463c", "f0e0c0" }, { "2f7a68", "f0c878" }, { "6a4284", "e8b0a8" }, { "8a6a2a", "2f2a3f" } }
+  local n = 0
+  for i = x + 12, x + w - 22, 17 do
+    n = n + 1
+    local c = cloths[(n - 1) % #cloths + 1]
+    batikCloth(i, 140, 14, 38 + n % 3 * 3, hex(c[1]), hex(c[2]))
+    line(i, 140, i, 177 + n % 3 * 3, INK)
+  end
+  shrub(x + 4, 188, w - 10)
+end
+
+local function mintShop(x, w)
+  plaster(x, 84, w, 108, hex("b9d9d2"), hex("8fbab6"))
+  genteng(x - 2, w + 4, 62, 84, TILES.brick, 8)
+  for i = x + 10, x + w - 22, 28 do
+    window(i, 94, 16, 22, i % 3 == 0, false)
+    rect(i - 4, 94, 3, 22, hex("3f6f78")); rect(i + 17, 94, 3, 22, hex("3f6f78"))
+  end
+  sign(x + w // 2, 124, "APOTEK SEHAT", hex("b5544c"), hex("f8f0e0"))
+  awning(x + 3, 136, w - 6, hex("2f6a66"), hex("e8e0c8"))
+  grille(x + 8, 150, 32, 40); door(x + 48, 148, 22); grille(x + 76, 150, math.max(10, w - 84), 40)
+end
+
+local function oldOffice(x, w)
+  colonial(x, w, 104, "KANTOR POS")
+  fence(x + 2, w - 4, 166)
+end
+
+local function workshop(x, w)
+  plaster(x, 122, w, 70, hex("b8a9a0"), hex("93847e"))
+  genteng(x - 2, w + 4, 100, 122, TILES.old, 5)
+  sign(x + w // 2, 126, "BENGKEL JAYA", hex("8f4a3c"), hex("f6e7a8"))
+  box(x + 8, 138, w - 16, 54, hex("332c38"), INK)
+  for j = 139, 148, 3 do line(x + 9, j, x + w - 10, j, hex("5a5566")) end
+  for i = 0, 3 do
+    disc(x + 22, 186 - i * 8, 6, INK); disc(x + 22, 186 - i * 8, 4, hex("4a4652")); disc(x + 22, 186 - i * 8, 2, hex("1f1c28"))
+  end
+  box(x + 40, 168, 30, 20, hex("b5544c"), INK); for j = 172, 184, 5 do line(x + 42, j, x + 67, j, hex("7e3a38")) end
+  for i = x + 46, x + w - 18, 9 do line(i, 152, i, 162, hex("9aa2b0")); disc(i, 163, 2, hex("9aa2b0")) end
+end
+
+local function alley(x, w)
+  rect(x, 140, w, 52, hex("8f9a8c")); rect(x, 140, w, 3, hex("bcc3ae")); line(x, 139, x + w - 1, 139, INK)
+  for j = 148, 188, 8 do for i = x + (j // 8 % 2) * 6, x + w - 8, 12 do line(i, j, i + 6, j, hex("75806f")) end end
+  for i = 0, 40 do
+    local bx, by = x + 6 + (i * 23) % (w - 12), 134 + (i * 11) % 18
+    disc(bx, by, 3, hex("2f5146")); px(bx - 1, by - 2, hex("d2538a")); px(bx + 1, by, hex("e87aa8")); px(bx, by - 1, hex("f0a0c0"))
+  end
+end
+
 local function farTown()
-  local body = { hex("a9a0ad"), hex("999cae"), hex("b4a7a6") }
-  local roofs = { hex("8d7686"), hex("857f96"), hex("9b7f80") }
+  local body = { hex("6f9298"), hex("7f9c92"), hex("8a8f9c") }
+  local roofs = { hex("8a6a6e"), hex("5f7a80"), hex("9a6c5c") }
   local x, n = 0, 0
   while x < 1024 do
     n = n + 1
-    local w = math.min(22 + (n * 17) % 27, 1024 - x)
-    local top = 128 + (n * 29) % 26
+    local w = math.min(26 + (n * 17) % 31, 1024 - x)
+    local top = 96 + (n * 29) % 34
     rect(x, top, w, 192 - top, body[n % 3 + 1])
-    for j = 0, 5 do rect(x + j * 2, top - j - 1, math.max(0, w - j * 4), 1, roofs[n % 3 + 1]) end
-    for i = x + 4, x + w - 5, 7 do
-      rect(i, top + 5, 2, 3, (i + n) % 3 == 0 and hex("f0d49a") or hex("7f7f96"))
-      rect(i, top + 13, 2, 3, (i + n) % 5 == 0 and hex("f0d49a") or hex("7f7f96"))
+    for y = 0, 9 do rect(x + 9 - y, top - 9 + y, math.max(0, w - (9 - y) * 2), 1, roofs[n % 3 + 1]) end
+    for i = x + 4, x + w - 6, 8 do
+      rect(i, top + 6, 3, 4, hex("4f6a7e")); rect(i, top + 18, 3, 4, hex("4f6a7e"))
     end
+    if n % 3 == 0 then antenna(x + w // 2, top - 9) end
+    if n % 7 == 0 then drum(x + 4, top - 8) end
     x = x + w
   end
-  mosque(230, 148, 1)
-  -- Water tower and a radio mast.
-  local edge = hex("75708a")
-  for _, leg in ipairs({ -10, 0, 10 }) do line(610 + leg, 96, 610 + leg * 3 // 2, 160, edge) end
-  line(600, 120, 622, 138, edge); line(620, 120, 598, 138, edge)
-  box(596, 76, 29, 21, hex("a0919e"), edge); rect(594, 74, 33, 3, edge); rect(597, 86, 27, 1, edge)
-  for y = 70, 150, 6 do line(866, y, 874, y + 6, edge); line(874, y, 866, y + 6, edge) end
-  line(866, 70, 866, 160, edge); line(874, 70, 874, 160, edge); line(870, 56, 870, 70, edge); disc(870, 55, 1, hex("d0584a"))
+  mosque(230, 112, 1)
+  local edge = hex("3f4a66")
+  for y = 30, 110, 6 do line(866, y, 876, y + 6, edge); line(876, y, 866, y + 6, edge) end
+  line(866, 30, 866, 130, edge); line(876, 30, 876, 130, edge); line(871, 16, 871, 30, edge); disc(871, 15, 1, hex("d0584a"))
 end
 
 local function midTown()
+  local widths = { 150, 104, 96, 130, 92, 156, 126, 108, 62 }
   local houses = {
-    function(x) shophouse(x, 78, 108, { wall = "c9bda4", shade = "a89b83", roof = "a4634f", roofS = "834a3e", accent = "4f7a72", sign = "TOKO SINAR", seed = 0 }) end,
-    function(x) batikShop(x, 96, 112) end,
-    function(x) colonial(x, 122, 100, "KANTOR POS") end,
-    function(x) shophouse(x, 58, 120, { wall = "b9a7a0", shade = "98867f", roof = "6f6a7c", roofS = "575368", accent = "a8655a", sign = "WARUNG KOPI", seed = 1, arch = true }) end,
-    function(x) peranakan(x, 90, 110, "TOKO BAROKAH") end,
-    function(x) shophouse(x, 70, 96, { wall = "a9b7ac", shade = "88968d", roof = "a4634f", roofS = "834a3e", accent = "6d5a86", sign = "PENJAHIT", seed = 2 }) end,
-    function(x) shophouse(x, 82, 118, { wall = "d6c396", shade = "b4a278", roof = "8a6060", roofS = "6d484c", accent = "3f6f78", sign = "SOTO TAUTO", seed = 0, arch = true }) end,
-    function(x) batikShop(x, 96, 106) end,
-    function(x) shophouse(x, 64, 114, { wall = "bfae9c", shade = "9e8d7d", roof = "6f7f78", roofS = "566560", accent = "8f4a3c", sign = "APOTEK", seed = 1 }) end,
-    function(x) colonial(x, 102, 110, "PASAR LAMA") end,
-    function(x) peranakan(x, 88, 104, "KOPI JAYA") end,
-    function(x) shophouse(x, 78, 122, { wall = "c5b0ae", shade = "a48f8d", roof = "a4634f", roofS = "834a3e", accent = "4f7a72", sign = "FOTO BARU", seed = 2 }) end,
+    function(x, w) homeHouse(x, w, 74, TILES.brick, "cfdcbc", "a5b89c", 108) end,
+    store,
+    warung,
+    batikYard,
+    mintShop,
+    function(x, w) homeHouse(x, w, 80, TILES.rust, "e8d9b4", "c3b08c", 42) end,
+    oldOffice,
+    workshop,
+    alley,
   }
-  local widths = { 78, 96, 122, 58, 90, 70, 82, 96, 64, 102, 88, 78 }
   local x = 0
-  for i, house in ipairs(houses) do house(x); x = x + widths[i] end
+  for i, house in ipairs(houses) do house(x, widths[i]); x = x + widths[i] end
   assert(x == 1024, "town must tile: " .. x)
-  tank(62, 98); tank(372, 120); tank(585, 96)
-  ac(148, 172); ac(378, 150); ac(520, 140); ac(905, 160)
-  -- Utility poles and their sagging wires.
-  local poles = { 76, 334, 590, 846 }
+  antenna(30, 72); antenna(352, 90); antenna(520, 70); antenna(716, 78); antenna(940, 98)
+  drum(112, 74); drum(610, 80); drum(902, 100)
+  ac(204, 110); ac(566, 118)
+  -- Utility poles, street lamps and many sagging wires.
+  local poles = { 146, 372, 604, 862 }
+  local ink = hex("221f33")
   for i, p in ipairs(poles) do
-    rect(p, 92, 3, 100, hex("5c4b4c")); rect(p - 7, 96, 17, 2, hex("5c4b4c")); rect(p - 5, 103, 13, 2, hex("5c4b4c"))
-    box(p - 3, 110, 9, 11, hex("8d8f98"), INK)
+    rect(p, 30, 3, 162, hex("4a4252")); rect(p, 30, 1, 162, hex("6d6478"))
+    for _, y in ipairs({ 34, 44 }) do rect(p - 9, y, 21, 2, ink); px(p - 8, y - 2, hex("dfe2e8")); px(p + 10, y - 2, hex("dfe2e8")) end
+    if i % 2 == 0 then line(p + 2, 62, p + 16, 54, ink); box(p + 14, 52, 11, 5, hex("8d8f98"), ink); rect(p + 16, 56, 7, 2, hex("f4e8b0")) end
+    box(p - 4, 66, 11, 13, hex("7c8090"), ink)
     local nextx = i < #poles and poles[i + 1] or poles[1] + 1024
-    for _, wire in ipairs({ { 95, 9 }, { 102, 13 } }) do
+    for _, wire in ipairs({ { 33, 12 }, { 43, 17 } }) do
       for wx = p, nextx do
-        local t = (wx - p) / (nextx - p)
-        px(wx % 1024, wire[1] + math.floor(wire[2] * 4 * t * (1 - t) + 0.5), hex("4a3f52"))
+        local u = (wx - p) / (nextx - p)
+        px(wx % 1024, wire[1] + math.floor(wire[2] * 4 * u * (1 - u) + 0.5), ink)
       end
     end
   end
-  -- A little haze so the platform stands out in front.
-  local haze = hex("c3aeb4")
-  local pc = app.pixelColor
-  for y = 0, 191 do for hx = 0, 1023 do
-    local v = img:getPixel(hx, y)
-    if pc.rgbaA(v) > 0 then
-      local function mix(a, b) return math.floor(a * 0.84 + b * 0.16 + 0.5) end
-      img:drawPixel(hx, y, pc.rgba(mix(pc.rgbaR(v), pc.rgbaR(haze)), mix(pc.rgbaG(v), pc.rgbaG(haze)), mix(pc.rgbaB(v), pc.rgbaB(haze)), 255))
-    end
-  end end
 end
 
 local function save(name, width, height, layers, slices)
@@ -325,6 +523,88 @@ local function save(name, width, height, layers, slices)
 end
 
 save("station_city", 1024, 240, { { "far", farTown }, { "mid", midTown } })
+
+---------------------------------------------------------------- trees and planting
+
+local function rng(seed)
+  return function(n) seed = (seed * 1103515245 + 12345) % 2147483648 return (seed // 65536) % n end
+end
+
+local function tree(ox, seed, flowering)
+  OX = ox
+  local r = rng(seed)
+  local bark, barkL = hex("4a3338"), hex("765245")
+  for y = 70, 139 do
+    local half = 3 + (y > 130 and (y - 130) // 2 or 0)
+    rect(48 - half, y, half * 2, 1, bark); rect(48 - half + 1, y, 2, 1, barkL)
+  end
+  for _, b in ipairs({ { 26, 50 }, { 72, 46 }, { 40, 30 }, { 60, 62 } }) do
+    line(47, 84, b[1], b[2], bark); line(48, 84, b[1] + 1, b[2], bark); line(49, 85, b[1] + 2, b[2], barkL)
+  end
+  local clumps = { { 24, 52, 17 }, { 72, 50, 18 }, { 48, 34, 22 }, { 34, 68, 13 }, { 64, 70, 14 }, { 48, 56, 18 }, { 28, 34, 13 }, { 68, 32, 13 } }
+  for _, c in ipairs(clumps) do disc(c[1], c[2] + 2, c[3], hex("1f3a3c")) end
+  for _, c in ipairs(clumps) do
+    disc(c[1], c[2], c[3] - 2, hex("2f5a46"))
+    disc(c[1] - 3, c[2] - 4, c[3] * 3 // 5, hex("44784e"))
+    for _ = 1, c[3] * 7 do
+      local x, y = c[1] + r(c[3] * 2 + 3) - c[3] - 1, c[2] + r(c[3] * 2 + 3) - c[3] - 1
+      if (x - c[1]) ^ 2 + (y - c[2]) ^ 2 <= (c[3] + 1) ^ 2 then
+        local up = (x - c[1]) + (y - c[2]) * 2
+        local col = up < -c[3] // 2 and hex("8fbe5e") or up < c[3] // 3 and hex("5c9452") or hex("24483f")
+        if flowering and r(5) == 0 then col = up < 0 and hex("f49a4a") or hex("cf5a3c") end
+        px(x, y, col); px(x + 1, y, col); px(x, y + 1, col)
+      end
+    end
+  end
+  OX = 0
+end
+
+save("station_trees", 194, 140, { { "trees", function() tree(0, 7, false); tree(98, 31, true) end } },
+  { { "tree_a", 0, 96, 140 }, { "tree_b", 98, 96, 140 } })
+
+-- Leaf shade on the ground: overlapping leaf clumps thrown at a slant, with sun coming through.
+save("tree_shade", 120, 40, { { "shade", function()
+  local r = rng(99)
+  local dark, soft = hex("141c48", 135), hex("141c48", 75)
+  local function clump(cx, cy, rx, ry, c)
+    for y = -ry, ry do for x = -rx, rx do
+      if (x / rx) ^ 2 + (y / ry) ^ 2 <= 1 then
+        local tx, ty = cx + x - y // 2, cy + y
+        if c == dark or (tx + ty) % 2 == 0 then px(tx, ty, c) end
+      end
+    end end
+  end
+  -- Ragged, broken edge first, then the solid middle.
+  for _ = 1, 70 do clump(8 + r(108), 2 + r(34), 3 + r(5), 1 + r(3), soft) end
+  for _ = 1, 46 do clump(24 + r(76), 2 + r(22), 4 + r(7), 2 + r(3), dark) end
+  -- Gaps where the sun gets through the leaves.
+  for _ = 1, 38 do
+    local x, y, w = 14 + r(94), 2 + r(28), 1 + r(4)
+    rect(x, y, w, 1, 0); rect(x - 1, y + 1, w, 1, 0)
+  end
+end } })
+
+save("station_front", 1024, 240, { { "planting", function()
+  local r = rng(5)
+  local tones = { hex("152a38"), hex("20404a"), hex("2f5a58") }
+  local x = 0
+  while x < 1020 do
+    local height = 8 + r(16)
+    if (x // 96) % 3 == 1 then height = 5 + r(8) end
+    for _ = 1, 11 do
+      local lean, h = r(19) - 9, height - r(6)
+      local tone = tones[1 + r(3)]
+      for k = 0, h do
+        local u = k / math.max(1, h)
+        local bx = (x + r(2) + math.floor(lean * u * u + 0.5)) % 1024
+        px(bx, 239 - k, tone)
+        if u < 0.6 then px((bx + 1) % 1024, 239 - k, tone) end
+      end
+    end
+    x = x + 9 + r(7)
+  end
+  rect(0, 236, 1024, 4, tones[1])
+end } })
 
 ---------------------------------------------------------------- street props
 
@@ -451,14 +731,66 @@ end
 
 local DETAIL = {
   train = function()
-    for x = 4, 314, 9 do px(x, 16, hex("9cc0b8")); px(x, 62, hex("36626a")) end
-    -- Passengers looking out.
-    for _, w in ipairs({ { 20, "b56a4a" }, { 148, "3f4f6e" }, { 212, "6c8a5a" }, { 290, "8f4a78" } }) do
-      disc(w[1], 33, 4, hex("2f2a33")); disc(w[1] + 1, 34, 3, hex("e2ab7c")); rect(w[1] - 4, 38, 10, 4, hex(w[2]))
+    local K = hex("2a2433")
+    local body, bodyS, bodyL = hex("3f7f80"), hex("2c5c66"), hex("63a59c")
+    local cream, creamS, gold = hex("eee2bf"), hex("c9b98e"), hex("e9b95a")
+    local steel, steelS, steelL, dark = hex("8b8f9a"), hex("5a5d6c"), hex("c6c9d0"), hex("221f2e")
+    -- Roof: a curved top with cooling units and vents.
+    rect(8, 3, 304, 3, steelL); rect(5, 6, 310, 3, steel); rect(3, 9, 314, 3, steelS)
+    rect(8, 2, 304, 1, K)
+    for _, x in ipairs({ 34, 122, 214 }) do
+      box(x, 0, 52, 7, steel, K); rect(x + 2, 1, 48, 1, steelL)
+      for i = x + 5, x + 45, 4 do rect(i, 3, 2, 3, steelS) end
     end
-    disc(5, 56, 3, K); disc(5, 56, 2, hex("fff3c4")); disc(314, 56, 3, K); disc(314, 56, 2, hex("d0584a"))
-    for x = 30, 290, 37 do line(x, 66, x + 2, 63, hex("6a5a4a")) end
-    box(150, 54, 22, 9, hex("e8dcc0"), K); text(154, 56, "SR", K)
+    for x = 16, 300, 24 do rect(x, 8, 8, 1, dark) end
+    -- Body shell and livery.
+    rect(1, 12, 318, 56, K); rect(2, 13, 316, 54, body)
+    rect(2, 13, 316, 2, bodyL); rect(2, 58, 316, 9, bodyS)
+    rect(2, 17, 316, 1, bodyL)
+    rect(2, 49, 316, 6, cream); rect(2, 54, 316, 1, creamS); rect(2, 56, 316, 2, gold)
+    for x = 6, 314, 7 do px(x, 15, bodyS); px(x, 65, steelS) end
+    for _, x in ipairs({ 33, 66, 132, 196, 246, 280 }) do line(x, 18, x, 47, bodyS); line(x + 1, 18, x + 1, 47, bodyL) end
+    -- Windows: rubber seal, frame, sky reflection and a blind or curtain.
+    for i, x in ipairs({ 8, 70, 102, 134, 166, 198, 284 }) do
+      local w = i == 7 and 18 or i == 1 and 23 or 26
+      box(x, 20, w, 25, steelS, K); rect(x + 1, 21, w - 2, 1, steelL)
+      box(x + 2, 22, w - 4, 21, hex("2f4a66"), K)
+      rect(x + 3, 23, w - 6, 8, hex("6f9fc0")); rect(x + 3, 31, w - 6, 5, hex("4a7496"))
+      line(x + 5, 40, x + 13, 24, hex("b9d9e2")); line(x + 6, 40, x + 14, 24, hex("b9d9e2")); line(x + 11, 40, x + 17, 28, hex("8fbace"))
+      if i % 2 == 0 then
+        rect(x + 3, 23, 5, 19, hex("c9785a")); for j = x + 4, x + 7, 2 do line(j, 23, j, 40, hex("a35a44")) end
+        rect(x + 3, 33, 5, 2, gold)
+      else
+        rect(x + 3, 23, w - 6, 4, hex("e4d3ac")); rect(x + 3, 27, w - 6, 1, hex("b7a076"))
+      end
+      rect(x + 3, 33, w - 6, 1, steelS)
+    end
+    -- Door surrounds; the leaves slide and are drawn by the game.
+    for _, x in ipairs({ 36, 250 }) do
+      box(x - 2, 14, 30, 54, steelS, K); rect(x - 1, 15, 28, 1, steelL); rect(x, 17, 26, 50, dark)
+      rect(x + 9, 9, 8, 4, hex("7fe0a0")); box(x - 4, 66, 34, 4, steelL, K)
+      line(x - 4, 30, x - 4, 56, gold); line(x + 29, 30, x + 29, 56, gold)
+    end
+    -- Name and number plates.
+    text(146, 14, "ARUNIKA", hex("f6e7a8"))
+    box(232, 50, 16, 7, cream, K); box(150, 59, 26, 8, hex("2b3550"), K); text(157, 60, "SR", cream)
+    -- Driver's cab at the front (right), tail lamp at the back.
+    for j = 0, 24 do rect(304, 20 + j, 14 - (j // 4), 1, hex("2f4a66")) end
+    line(304, 20, 304, 44, K); line(304, 20, 317, 20, K); line(304, 45, 312, 45, K); line(308, 40, 316, 24, hex("b9d9e2"))
+    disc(312, 57, 4, K); disc(312, 57, 3, hex("fff3c4")); px(311, 56, hex("ffffff"))
+    disc(6, 57, 3, K); disc(6, 57, 2, hex("d0584a"))
+    rect(318, 60, 2, 10, dark); rect(0, 60, 2, 10, dark)
+    -- Underframe: tanks, boxes and the two bogies the wheels sit in.
+    rect(4, 68, 312, 3, dark)
+    for _, b in ipairs({ { 84, 34 }, { 126, 44 }, { 182, 30 } }) do
+      box(b[1], 69, b[2], 9, steelS, K); rect(b[1] + 2, 71, b[2] - 4, 1, steel)
+      for i = b[1] + 4, b[1] + b[2] - 6, 6 do rect(i, 73, 3, 3, dark) end
+    end
+    for _, x in ipairs({ 12, 238 }) do
+      box(x, 68, 58, 6, steelS, K); rect(x + 2, 69, 54, 1, steel)
+      for _, cx in ipairs({ x + 12, x + 46 }) do disc(cx, 71, 8, dark); disc(cx, 71, 5, steelS) end
+      box(x + 24, 72, 10, 5, steel, K)
+    end
   end,
   waiting_hall = function()
     finial(30, 5); finial(160, 5); finial(290, 5)
@@ -481,11 +813,12 @@ local DETAIL = {
   end,
   drink_stall = function()
     lantern(8, 28); lantern(64, 28)
+    box(8, 0, 56, 12, hex("eee2bf"), hex("2a2433")); rect(9, 10, 54, 1, hex("a9764c"))
+    text(12, 3, "ES TEH JUMBO", hex("2c5c66"))
     for i, x in ipairs({ 16, 30, 44, 58 }) do disc(x, 56, 3, hex(i % 2 == 0 and "e9b95a" or "92a96c")); px(x - 1, 55, hex("f3ead7")) end
   end,
   ticket_booth = function()
     finial(64, 7); lantern(22, 30); lantern(106, 30); flowers(34, 89, 60)
-    fanlight(64, 46, 9)
   end,
   exit_arch = function()
     finial(48, 7); lantern(24, 34); lantern(72, 34)
@@ -507,6 +840,12 @@ do
     local layer = s:newLayer()
     layer.name = "detail"
     img = Image(s.width, s.height)
+    local base = Image(s.width, s.height)
+    base:drawSprite(s, 1)
+    local roofTone = { [hex("b56a4a")] = true, [hex("854639")] = true, [hex("cf8a5e")] = true }
+    for y = 0, s.height - 1 do for x = 0, s.width - 1 do
+      if roofTone[base:getPixel(x, y)] then img:drawPixel(x, y, tilePixel(x, y, TILES.brick)) end
+    end end
     for _, slice in ipairs(s.slices) do
       local draw = DETAIL[slice.name]
       if draw then
