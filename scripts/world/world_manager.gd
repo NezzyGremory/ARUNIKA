@@ -37,6 +37,7 @@ func _ready() -> void:
 		if has_flag(&"station_arunika_done"):
 			for step: StringName in _tutorial.STEPS:
 				_tutorial.complete(step))
+	_add_extras()
 	_enter(first_area, &"Start")
 	if play_intro:
 		var intro := (load("res://scenes/cinematic/intro.tscn") as PackedScene).instantiate()
@@ -46,6 +47,25 @@ func _ready() -> void:
 		intro.call("play", self)
 	else:
 		_fade_to(0.0)
+
+
+## The bag and the footsteps, which live as long as the player does.
+func _add_extras() -> void:
+	var inventory := CanvasLayer.new()
+	inventory.name = "Inventory"
+	inventory.set_script(load("res://scripts/ui/inventory_ui.gd"))
+	add_child(inventory)
+	inventory.call("setup", _player, _interactor, _hud)
+	var footsteps := Node.new()
+	footsteps.name = "Footsteps"
+	footsteps.set_script(load("res://scripts/player/footsteps.gd"))
+	_player.add_child(footsteps)
+	footsteps.call("setup", _player)
+	# Some things answer being talked to, such as the cat.
+	_interactor.message_opened.connect(func(_text: String) -> void:
+		var target := _interactor.reading()
+		if target and target.has_meta("tells"):
+			target.get_node(target.get_meta("tells") as NodePath).call("interacted"))
 
 
 func has_flag(flag: StringName) -> bool:

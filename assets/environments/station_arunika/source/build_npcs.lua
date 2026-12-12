@@ -60,6 +60,11 @@ local FACES = {
   { "...h....h.", "..We....We", "..Ee....Ee", "......s...", "...MWWM...", ".........." },
   { ".gggg.gggg", ".gWEggWEg.", ".gggg.gggg", "......ss..", "....rrr...", ".........." },
   { "..HH....HH", "..EE....EE", "...E.....E", ".z....ss.z", "..zMMMMz..", "..zzzzzz.." },
+  -- 16 to 19: the seller and the homecomers.
+  { ".hh.....hh", "h..h...h..", "..EE...EE.", "BBB.....BB", "..rWWWWr..", "...rrrr..." },
+  { ".HHHH.HHHH", "..EE...EE.", ".s..s.s..s", "....ssss..", ".zMMWWMMz.", ".zzzzzzzz." },
+  { "..........", ".EEEE.EEEE", ".EWeE.EWeE", ".EEEE.EEEE", "......s...", "....rr...." },
+  { ".XXX...XXX", "XX......XX", "..s.E..E.s", ".nn.sss.nn", "..XXXXXX..", "...XXXX..." },
 }
 
 local function head(top)
@@ -465,6 +470,18 @@ local PEOPLE = {
     C = "8f4a3c", c = "66332c", D = "bb6a56", P = "3f4f6e", p = "2b3550" },
   { head = "hijab", torso = "shirt", A = "d8d0bc", a = "aca48e", D2 = "f6f0de",
     C = "4f7a72", c = "385a54", D = "7aa89c", P = "4d4848", p = "34333b", skirt = true },
+  -- 18: the nasi megono seller.
+  { head = "bun", torso = "apron", A = "6a9a48", a = "47773f", D2 = "a4c25a",
+    C = "a8485a", c = "7a3146", D = "cf7080", P = "3c4c67", p = "313e55", skirt = true },
+  -- 19: home for the holidays, a carton in his arms and a full rucksack.
+  { head = "cap", torso = "jacket", A = "4a6a8a", a = "34506c", D2 = "6b8cb0",
+    C = "a8583c", c = "7e3a2a", D = "c87a58", P = "3a3a44", p = "282832", carry = "kardus" },
+  -- 20: a young mother with bags of gifts.
+  { head = "hijab", torso = "tunic", A = "d88a9a", a = "a85a70", D2 = "f0b0bc",
+    C = "e6d8b0", c = "bda878", D = "fff0c8", P = "54708f", p = "3a5070", skirt = true, carry = "tas" },
+  -- 21: an old man with a sack over his shoulder.
+  { head = "peci", torso = "batik", A = "6b6e54", a = "4a4d38", D2 = "8c9070",
+    C = "3f7d78", c = "2c5a5c", D = "68a69a", P = "4c3926", p = "34333b", old = true, carry = "karung" },
 }
 
 -- Skin: base, shade, light.
@@ -485,6 +502,7 @@ local TRAITS = {
   { tone = 4, face = 10 }, { tone = 2, act = "haggle", face = 11 }, { tone = 3, face = 12 },
   { tone = 1, act = "watch", face = 9 }, { tone = 4, face = 13 },
   { tone = 2, act = "pet", face = 2 }, { tone = 3, face = 15 }, { tone = 1, face = 14 }, { tone = 2, face = 8 },
+  { tone = 2, act = "fan", face = 16 }, { tone = 3, face = 17 }, { tone = 1, face = 18 }, { tone = 2, face = 19 },
 }
 
 local img, pal
@@ -684,9 +702,40 @@ local function draw(p, pose, step)
     end
   end
 
+  -- What they brought home, the part that rides behind them.
+  if p.carry == "kardus" or p.carry == "tas" then
+    local big = p.carry == "kardus" and 0 or 3
+    rect(8 + big, top + 14, 13 - big, 24 - big, pal.K); rect(9 + big, top + 15, 11 - big, 22 - big, hex("5a6b46"))
+    rect(10 + big, top + 27, 9 - big, 8, hex("46543a")); rect(9 + big, top + 15, 11 - big, 3, hex("7a8c5c"))
+    rect(8 + big, top + 10, 12 - big, 5, pal.K); rect(9 + big, top + 11, 10 - big, 3, hex("b5544c"))
+    rect(14, top + 27, 3, 2, hex("e9b95a"))
+  elseif p.carry == "karung" then
+    for j = 0, 17 do
+      local half = j < 3 and 3 + j or (j > 14 and 8 - (j - 14) or 8)
+      rect(14 - half, top + 8 + j, half * 2, 1, j % 4 == 0 and hex("bda878") or hex("d8c496"))
+    end
+    line(17, top + 9, 27, top + 20, hex("8a7a52"))
+  end
   stamp(TORSOS[p.torso], 16, top + 16)
   local busy = acting
-  if not busy then stamp(ARM, 17 + swing, top + 19) end
+  if p.carry == "kardus" then
+    -- a carton of instant noodles, tied with raffia, hugged to the chest
+    rect(22, top + 25, 19, 15, pal.K); rect(23, top + 26, 17, 13, hex("c99a5a"))
+    rect(23, top + 26, 17, 3, hex("e0b878")); rect(25, top + 30, 13, 6, hex("c8483c"))
+    for i, dots in ipairs({ { 0, 1, 2, 3, 4 }, { 0, 2, 4 }, { 0, 2, 4 } }) do
+      for _, d in ipairs(dots) do px(29 + d, top + 30 + i, hex("fff0c4")) end
+    end
+    line(31, top + 25, 31, top + 39, hex("5a8ac8")); line(22, top + 37, 40, top + 37, hex("5a8ac8"))
+    stamp(ARM_BENT, 19, top + 24)
+  elseif not busy then
+    stamp(ARM, 17 + swing, top + 19)
+    if p.carry == "tas" or p.carry == "karung" then
+      local hx = 17 + swing
+      rect(hx - 1, top + 33, 12, 12, pal.K); rect(hx, top + 34, 10, 10, p.carry == "tas" and hex("e9b95a") or hex("7a5636"))
+      rect(hx + 1, top + 37, 8, 3, p.carry == "tas" and hex("c8483c") or hex("a9764c"))
+      line(hx + 2, top + 33, hx + 4, top + 30, pal.K); line(hx + 7, top + 33, hx + 4, top + 30, pal.K)
+    end
+  end
   local headRows = p.head == "hijab" and HIJAB or HEADS[p.head]
   stamp(headRows, 15, top)
 

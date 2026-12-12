@@ -26,116 +26,134 @@ size = Vector2(24, 28)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_67kyw"]
 size = Vector2(24, 28)
 
-[node name="Interactables" type="Node2D" unique_id=269184597]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3byja"]
+size = Vector2(24, 28)
 
-[node name="Train" type="Area2D" parent="." unique_id=664694771]
+[node name="Interactables" type="Node2D" unique_id=296029769]
+
+[node name="Train" type="Area2D" parent="." unique_id=508557513]
 position = Vector2(164, 192)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
 script = ExtResource("1_5bpgy")
 prompt_text = "Lihat kereta"
-message = "Kereta yang membawaku pulang. Sebentar lagi ia berangkat lagi."
+message = "Ini kereta yang bawa gua pulang. Bentar lagi juga jalan lagi."
 extra_lines = PackedStringArray()
 
-[node name="Range" type="CollisionShape2D" parent="Train" unique_id=61164414]
+[node name="Range" type="CollisionShape2D" parent="Train" unique_id=857041819]
 position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_4sq1v")
 
-[node name="InfoBoard" type="Area2D" parent="." unique_id=1218932749]
+[node name="InfoBoard" type="Area2D" parent="." unique_id=1573227256]
 position = Vector2(392, 192)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
 script = ExtResource("1_5bpgy")
 prompt_text = "Baca papan"
-message = "Papan informasi: Selamat datang di Stasiun Arunika."
+message = "'Selamat datang di Stasiun Arunika.' Hehe, disambut papan doang."
 extra_lines = PackedStringArray()
 
-[node name="Range" type="CollisionShape2D" parent="InfoBoard" unique_id=2051430877]
+[node name="Range" type="CollisionShape2D" parent="InfoBoard" unique_id=1682434403]
 position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_edpri")
 
-[node name="ScheduleBoard" type="Area2D" parent="." unique_id=43066159]
+[node name="ScheduleBoard" type="Area2D" parent="." unique_id=1558861077]
 position = Vector2(560, 192)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
 script = ExtResource("1_5bpgy")
 prompt_text = "Periksa jadwal"
-message = "Jadwal kereta. Hanya beberapa perjalanan sehari; yang terakhir berangkat sebelum malam."
+message = "Keretanya cuma dikit sehari. Yang terakhir berangkat sebelum maghrib."
 extra_lines = PackedStringArray()
 
-[node name="Range" type="CollisionShape2D" parent="ScheduleBoard" unique_id=44984403]
+[node name="Range" type="CollisionShape2D" parent="ScheduleBoard" unique_id=1339424627]
 position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_txe5u")
 
-[node name="Clock" type="Area2D" parent="." unique_id=1228866790]
+[node name="Clock" type="Area2D" parent="." unique_id=907453112]
 position = Vector2(640, 192)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
 script = ExtResource("1_5bpgy")
 prompt_text = "Lihat jam"
-message = "Jam stasiun menunjukkan pukul empat lebih sedikit. Sore yang hangat."
+message = "Baru jam empat lewat dikit. Sorenya masih anget."
 extra_lines = PackedStringArray()
 
-[node name="Range" type="CollisionShape2D" parent="Clock" unique_id=227356595]
+[node name="Range" type="CollisionShape2D" parent="Clock" unique_id=308191576]
 position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_5p8iy")
 
-[node name="TrashBin" type="Area2D" parent="." unique_id=462231659]
+[node name="TrashBin" type="Area2D" parent="." unique_id=1046120561]
 position = Vector2(752, 192)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
 script = ExtResource("1_5bpgy")
 prompt_text = "Periksa"
-message = "Tempat sampah. Ada bungkus Roti Senja di dalamnya."
+message = "Bungkus Roti A numpuk. Laku banget kayaknya."
 extra_lines = PackedStringArray()
 
-[node name="Range" type="CollisionShape2D" parent="TrashBin" unique_id=620914320]
+[node name="Range" type="CollisionShape2D" parent="TrashBin" unique_id=995119234]
 position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_carcb")
 
-[node name="DisplayCase" type="Area2D" parent="." unique_id=219900643]
+[node name="DisplayCase" type="Area2D" parent="." unique_id=562982120]
 position = Vector2(944, 192)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
 script = ExtResource("1_5bpgy")
 prompt_text = "Lihat etalase"
-message = "Etalase Roti Senja. Rotinya masih mengepul."
+message = "Rotinya masih ngebul. Wanginya bikin laper."
 extra_lines = PackedStringArray()
 
-[node name="Range" type="CollisionShape2D" parent="DisplayCase" unique_id=918482788]
+[node name="Range" type="CollisionShape2D" parent="DisplayCase" unique_id=166592204]
 position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_g2xpr")
 
-[node name="TicketInfo" type="Area2D" parent="." unique_id=212510705]
+[node name="TicketInfo" type="Area2D" parent="." unique_id=326475149]
 position = Vector2(1112, 192)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
 script = ExtResource("1_5bpgy")
 prompt_text = "Baca informasi"
-message = "Informasi tiket: antre di loket dan siapkan uang pas."
+message = "'Antre di loket, siapkan uang pas.' Dari dulu ya gitu."
 extra_lines = PackedStringArray()
 
-[node name="Range" type="CollisionShape2D" parent="TicketInfo" unique_id=1096537838]
+[node name="Range" type="CollisionShape2D" parent="TicketInfo" unique_id=178456286]
 position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_12rij")
 
-[node name="DirectionSign" type="Area2D" parent="." unique_id=1379491051]
+[node name="DirectionSign" type="Area2D" parent="." unique_id=1009982993]
 position = Vector2(1400, 192)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
 script = ExtResource("1_5bpgy")
 prompt_text = "Baca petunjuk"
-message = "Pintu keluar ke arah timur: angkutan kota dan jalan menuju kampung."
+message = "Keluar lewat timur. Naik angkot, terus jalan dikit nyampe kampung."
 extra_lines = PackedStringArray()
 
-[node name="Range" type="CollisionShape2D" parent="DirectionSign" unique_id=2009596252]
+[node name="Range" type="CollisionShape2D" parent="DirectionSign" unique_id=496678756]
 position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_67kyw")
+
+[node name="PetCat" type="Area2D" parent="." unique_id=2146574671]
+position = Vector2(444, 192)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_5bpgy")
+prompt_text = "Elus kucing"
+message = "Pus, pus... sini. Ih, alus banget bulumu."
+extra_lines = PackedStringArray()
+metadata/tells = NodePath("../../Effects/Cat")
+
+[node name="Range" type="CollisionShape2D" parent="PetCat" unique_id=848156317]
+position = Vector2(0, -14)
+shape = SubResource("RectangleShape2D_3byja")

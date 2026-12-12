@@ -46,6 +46,20 @@ func _run() -> void:
 		"test_opening_camera_work",
 		"test_dream_is_planted_and_alive",
 		"test_ui_is_compact",
+		"test_new_art",
+		"test_petting_the_cat",
+		"test_inventory",
+		"test_megono_stall",
+		"test_footsteps",
+		"test_idle_fidget",
+		"test_fidget_is_smooth",
+		"test_using_items",
+		"test_wind_in_the_trees",
+		"test_cast_shadows",
+		"test_buying_bread",
+		"test_phone_wallpaper",
+		"test_travellers",
+		"test_travellers_wait_for_the_opening",
 		"test_opening_can_be_skipped",
 		"test_cat_chases_a_rat",
 		"test_exit_changes_area",
@@ -498,7 +512,8 @@ func test_street_sky_and_shade() -> bool:
 	var trees := effects.get_node_or_null("Trees")
 	_check(trees != null and trees.get_child_count() >= 4, "street trees")
 	var shade := effects.get_node_or_null("GroundShadows")
-	_check(shade != null and trees != null and shade.get_child_count() >= trees.get_child_count(), "every tree casts a shadow on the ground")
+	_check(shade != null and trees != null and shade.get_child_count() >= trees.get_child_count(), "every tree has its patch of shade")
+	_check(shade != null and not shade.get_children().any(func(p: CanvasItem) -> bool: return p.visible), "no round blobs over the shaped shadows")
 	if shade and trees:
 		var sprite := player.get_node("AnimatedSprite2D") if player.has_node("AnimatedSprite2D") else player
 		player.global_position.x = (shade.get_child(1) as Node2D).global_position.x
@@ -945,4 +960,371 @@ func test_ui_is_compact() -> bool:
 	var portrait := box.get_node("Portrait") as TextureRect
 	_check(portrait.size == portrait.texture.get_size(), "the portrait is drawn pixel for pixel")
 	ui.call("hide_message")
+	return true
+
+
+## Starts the game past the opening and waits for Raka to be free.
+func _open_ready() -> Node2D:
+	var player := await _open_game()
+	await _tap("cancel")
+	await _frames(30)
+	return player
+
+
+func test_new_art() -> bool:
+	var hair := (load("res://assets/cinematic/closeup_hair.png") as Texture2D).get_image()
+	var loose := 0
+	for frame in 4:
+		for x in range(185, 276):
+			for y in range(80, 122):
+				loose += int(hair.get_pixel(frame * 426 + x, y).a > 0.0)
+	_check(loose == 0, "no strands hang over Raka's face (%d pixels)" % loose)
+	var canopy := (load("res://assets/cinematic/dream_canopy.png") as Texture2D).get_image()
+	var leaves := 0
+	for x in range(232, 268):
+		for y in range(276, 312):
+			leaves += int(canopy.get_pixel(x, y).a > 0.0)
+	_check(leaves > 200, "a new lush tree stands in the dream")
+	await _open_ready()
+	var trees := _node("Area/Effects/Trees")
+	var banyans := trees.get_children().filter(func(t: Node) -> bool: return str(t.name).begins_with("Beringin"))
+	_check(banyans.size() >= 2, "lush banyans grow at the station")
+	for tree: Sprite2D in banyans:
+		_check(tree.material is ShaderMaterial, "%s sways and casts shade" % tree.name)
+	return true
+
+
+func test_petting_the_cat() -> bool:
+	var player := await _open_ready()
+	var cat := _node("Area/Effects/Cat") as AnimatedSprite2D
+	player.position.x = cat.position.x - 6.0
+	await _frames(10)
+	var prompt := _node("InteractionUI/Prompt") as Label
+	_check(prompt.visible and "Elus" in prompt.text, "offers to pet the cat (%s)" % prompt.text)
+	await _tap("interact")
+	await _frames(5)
+	_check(_node("InteractionUI/MessagePanel").visible, "Raka says something to it")
+	_check(cat.animation != &"sleep", "the cat wakes up")
+	_check(cat.has_node("Hearts"), "and is happy about it")
+	await _tap("cancel")
+	return true
+
+
+func test_inventory() -> bool:
+	var player := await _open_ready()
+	_check(InputMap.has_action(&"inventory"), "there is a bag key")
+	var bag := _node("Inventory")
+	var panel := _node("Inventory/Panel") as Control
+	_check(bag != null and panel != null and not panel.visible, "the bag starts shut")
+	if panel == null:
+		return false
+	var money := _node("HUD/Money") as Control
+	_check(money != null and _text_in(money).contains("Rp500.000"), "Raka carries Rp500.000")
+	await _tap("inventory")
+	_check(panel.visible, "the bag opens")
+	_check(not (_node("InteractionUI") as CanvasLayer).visible, "no prompt shows over the bag")
+	var names: Array = bag.call("item_names")
+	for wanted: String in ["Laptop", "HP", "Roti", "Dompet"]:
+		_check(names.any(func(n: String) -> bool: return wanted in n), "carries a %s" % wanted)
+	_check(_text_in(panel).contains("Rp500.000"), "the bag shows the money")
+	var shown := _text_in(panel)
+	await _tap("move_right")
+	_check(_text_in(panel) != shown, "the arrows pick another item")
+	var from := player.position.x
+	Input.action_press("move_right")
+	await _frames(30)
+	Input.action_release("move_right")
+	_check(player.position.x == from, "Raka stands still while looking in")
+	_check(Rect2(0, 0, 426, 240).encloses(panel.get_global_rect()), "the panel fits the screen")
+	await _tap("cancel")
+	_check(not panel.visible, "Esc shuts it")
+	_check((_node("InteractionUI") as CanvasLayer).visible, "prompts come back")
+	Input.action_press("move_right")
+	await _frames(30)
+	Input.action_release("move_right")
+	_check(player.position.x > from, "and Raka walks again")
+	return true
+
+
+func test_megono_stall() -> bool:
+	var player := await _open_ready()
+	_check(_node("Area/Scenery/MegonoStall") != null, "there is a nasi megono stall")
+	var seller := _node("Area/NPCs/MegonoSeller") as Node2D
+	_check(seller != null, "with someone selling")
+	if seller == null:
+		return false
+	player.position.x = seller.position.x - 4.0
+	await _frames(10)
+	await _tap("interact")
+	await _frames(5)
+	var bag := _node("Inventory")
+	_check(bag.get("money") == 500000, "asking costs nothing")
+	await _tap("interact")
+	await _frames(5)
+	_check(bag.get("money") == 492000, "a portion costs Rp8.000")
+	_check((bag.call("item_names") as Array).any(func(n: String) -> bool: return "Megono" in n), "and goes in the bag")
+	_check(_text_in(_node("HUD/Money")).contains("Rp492.000"), "the money on screen follows")
+	return true
+
+
+func test_footsteps() -> bool:
+	await _open_ready()
+	var steps := _node("Player/Footsteps")
+	_check(steps != null, "Raka's feet make a sound")
+	if steps == null:
+		return false
+	var before: int = steps.get("count")
+	await _frames(40)
+	_check(steps.get("count") == before, "silent while standing")
+	Input.action_press("move_right")
+	await _frames(150)
+	Input.action_release("move_right")
+	_check(steps.get("count") - before >= 3, "a step at each footfall (%d)" % (steps.get("count") - before))
+	for player: AudioStreamPlayer in steps.get_children():
+		_check(player.volume_db <= -10.0, "kept soft")
+	return true
+
+
+func test_idle_fidget() -> bool:
+	var player := await _open_ready()
+	var sprite := player.get_node("AnimatedSprite2D") as AnimatedSprite2D
+	_check(sprite.sprite_frames.has_animation(&"fidget"), "Raka has something to do while waiting")
+	if not sprite.sprite_frames.has_animation(&"fidget"):
+		return false
+	var seen := false
+	for i in 600:
+		await _frames(1)
+		seen = seen or sprite.animation == &"fidget"
+	_check(seen, "after a while he checks his phone")
+	Input.action_press("move_right")
+	await _frames(10)
+	_check(sprite.animation == &"walk", "and stops to walk")
+	Input.action_release("move_right")
+	return true
+
+
+func test_travellers() -> bool:
+	await _open_ready()
+	var travellers := _node("Area/Travellers")
+	_check(travellers != null, "people pass through")
+	if travellers == null:
+		return false
+	_check(travellers.call("start_next"), "one sets off")
+	var walker := travellers.get_child(travellers.get_child_count() - 1) as Node2D
+	var last := walker.position.x
+	var direction := 0.0
+	var turned := false
+	for i in 120:
+		await _frames(1)
+		var step := walker.position.x - last
+		if step != 0.0:
+			turned = turned or (direction != 0.0 and signf(step) != direction)
+			direction = signf(step)
+		last = walker.position.x
+	_check(direction != 0.0 and not turned, "walking one way, never back and forth")
+	var started := 1
+	while travellers.call("start_next") and started < 20:
+		started += 1
+	_check(started >= 3 and started < 20, "a few of them, each only once (%d)" % started)
+	return true
+
+
+func _text_in(node: Node) -> String:
+	var text := ""
+	for label: Label in node.find_children("*", "Label", true, false):
+		text += label.text + " "
+	return text
+
+
+func test_travellers_wait_for_the_opening() -> bool:
+	await _open_game()
+	var travellers: Node
+	Engine.time_scale = 8.0
+	# Well into Raka's lines on the platform.
+	for i in 2000:
+		await _frames(1)
+		travellers = _node("Area/Travellers")
+		if (_node("InteractionUI/MessagePanel") as Control).visible:
+			break
+	_check(travellers != null and not travellers.can_process(), "nobody walks by while Raka has his say")
+	Engine.time_scale = 1.0
+	await _tap("cancel")
+	await _frames(30)
+	_check(travellers.can_process(), "and they set off afterwards")
+	return true
+
+
+func test_fidget_is_smooth() -> bool:
+	var player := await _open_ready()
+	var sprite := player.get_node("AnimatedSprite2D") as AnimatedSprite2D
+	var frames := sprite.sprite_frames
+	var idle := frames.get_frame_count(&"idle")
+	var count := frames.get_frame_count(&"fidget")
+	_check(count % idle == 0, "it lasts whole idle loops, so the wind never jumps (%d)" % count)
+	_check(is_equal_approx(frames.get_animation_speed(&"fidget"), frames.get_animation_speed(&"idle")), "at the same pace")
+	var image := func(animation: StringName, index: int) -> PackedByteArray:
+		return frames.get_frame_texture(animation, index).get_image().get_data()
+	_check(image.call(&"fidget", 0) == image.call(&"idle", 0), "it starts exactly as idle does")
+	_check(image.call(&"fidget", count - 1) == image.call(&"idle", idle - 1), "and ends where idle wraps")
+	# The hand that hung at his side must be gone while the other holds the phone.
+	var held := frames.get_frame_texture(&"fidget", count / 2).get_image()
+	var doubled := 0
+	for x in range(17, 23):
+		for y in range(45, 51):
+			doubled += int(held.get_pixel(x, y).to_html(false) == "f4dfc6")
+	_check(doubled == 0, "one near arm, not two (%d old hand pixels)" % doubled)
+	var last := 0
+	var switched_from := -1
+	for i in 700:
+		await _frames(1)
+		if sprite.animation == &"fidget":
+			switched_from = last
+			break
+		last = sprite.frame
+	_check(switched_from == idle - 1, "it takes over at the end of a loop (after frame %d)" % switched_from)
+	return true
+
+
+func test_using_items() -> bool:
+	await _open_ready()
+	var panel := _node("Inventory/Panel") as Control
+	var phone := _node("Inventory/Phone") as Control
+	_check(phone != null and not phone.visible, "the phone starts put away")
+	if phone == null:
+		return false
+	var say := _node("Inventory/Say") as Control
+	await _tap("inventory")
+	await _tap("interact")
+	_check(panel.visible and _text_in(panel).contains("jalan"), "no laptop on the move")
+	await _tap("move_right")
+	await _tap("interact")
+	_check(phone.visible and not panel.visible, "E takes the phone out")
+	_check(_text_in(phone).contains("WA"), "with WA on it")
+	_check(Rect2(0, 0, 426, 240).encloses(phone.get_global_rect()), "the phone fits the screen")
+	await _tap("interact")
+	var list := _text_in(phone)
+	for wanted: String in ["Ibu", "Adik", "Kelompok", "Matkul", "Grup"]:
+		_check(wanted in list, "WA lists %s" % wanted)
+	_check(say.visible and _text_in(say).contains("cewe"), "Raka grumbles the first time")
+	_check(not say.get_global_rect().intersects(phone.get_global_rect()), "without covering the phone")
+	await _tap("interact")
+	_check(not say.visible, "E moves on")
+	await _tap("menu_down")
+	await _tap("interact")
+	var chat := _text_in(phone)
+	_check(chat != list and "Adik" in chat and not "Matkul" in chat, "a chat opens")
+	await _tap("cancel")
+	_check(_text_in(phone) == list, "Esc goes back to the list")
+	await _tap("cancel")
+	await _tap("interact")
+	_check(not say.visible, "he only grumbles once")
+	await _tap("cancel")
+	await _tap("cancel")
+	_check(panel.visible and not phone.visible, "Esc puts the phone back in the bag")
+	await _tap("interact")
+	await _tap("inventory")
+	_check(not panel.visible and not phone.visible, "I shuts everything")
+	return true
+
+
+func test_wind_in_the_trees() -> bool:
+	await _open_ready()
+	for tree: Sprite2D in _node("Area/Effects/Trees").get_children():
+		var material := tree.material as ShaderMaterial
+		_check(material != null and material.shader.resource_path.ends_with("wind.gdshader"), "%s moves in the wind" % tree.name)
+		if material:
+			_check(float(material.get_shader_parameter("bend")) >= 5.0, "%s: far enough to see" % tree.name)
+			_check(not material.shader.code.contains("floor("), "%s: glides instead of hopping pixel by pixel" % tree.name)
+	return true
+
+
+func test_cast_shadows() -> bool:
+	var player := await _open_ready()
+	var shadows := _node("Area/Shadows")
+	var buildings := shadows.get_node_or_null("Buildings") as Node2D if shadows else null
+	var figures := shadows.get_node_or_null("Figures") as Node2D if shadows else null
+	_check(buildings != null and figures != null and figures.modulate.a > buildings.modulate.a + 0.1,
+		"people's shadows read on top of the buildings'")
+	if shadows == null or figures == null:
+		return false
+	var casters: Array = _node("Area/Effects/Trees").get_children()
+	casters += [_node("Area/Scenery/MegonoStall"), _node("Area/Scenery/ticket_booth"), _node("Area/Scenery/lamp"), player]
+	casters += _node("Area/NPCs").get_children()
+	for caster: Node2D in casters:
+		var shadow := shadows.call("shadow_of", caster) as Sprite2D
+		_check(shadow != null, "%s throws a shadow of its own shape" % caster.name)
+		if shadow == null:
+			continue
+		_check(shadow.transform.y.y < 0.0 and shadow.transform.y.x != 0.0, "%s: laid down and slanted" % caster.name)
+		var low := (shadow.transform * shadow.get_rect()).end.y
+		_check(low <= 210.0, "%s: stays on the platform (%.0f)" % [caster.name, low])
+	var mine_layer := shadows.call("shadow_of", player) as Sprite2D
+	_check(mine_layer != null and mine_layer.get_parent() == figures, "Raka's is among the figures")
+	var tree := _node("Area/Effects/Trees/Tree1") as Sprite2D
+	var cast := shadows.call("shadow_of", tree) as Sprite2D
+	if cast:
+		_check(cast.texture == tree.texture and cast.region_rect == tree.region_rect, "the same outline as the tree")
+		_check((cast.material as ShaderMaterial).shader == (tree.material as ShaderMaterial).shader, "moving with it")
+	var sprite := player.get_node("AnimatedSprite2D") as AnimatedSprite2D
+	Input.action_press("move_right")
+	await _frames(30)
+	var mine := shadows.call("shadow_of", player) as Sprite2D
+	if mine:
+		var now := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+		_check(mine.texture == now and absf(mine.position.x - player.global_position.x) < 2.0, "Raka's follows him, step for step")
+	Input.action_release("move_right")
+	return true
+
+
+func test_buying_bread() -> bool:
+	var player := await _open_ready()
+	var seller := _node("Area/NPCs/Vendor") as Node2D
+	var bag := _node("Inventory")
+	player.position.x = seller.position.x - 2.0
+	await _frames(10)
+	_check((_node("InteractionUI/Prompt") as Label).text.contains("Beli roti"), "bread is for sale")
+	await _tap("interact")
+	await _frames(5)
+	_check(bag.get("money") == 500000, "asking costs nothing")
+	await _tap("interact")
+	await _frames(5)
+	_check(bag.get("money") == 495000, "one loaf is Rp5.000 (left %d)" % bag.get("money"))
+	_check("Roti A" in bag.call("item_names"), "Roti A, not the old name")
+	var text := ""
+	for path: String in ["Area/Interactables", "Area/NPCs"]:
+		for point: Node in _node(path).find_children("*", "Area2D", true, false):
+			text += str(point.get("message")) + str(point.get("extra_lines"))
+	_check("Roti A" in text and not "Senja" in text, "nobody calls it by the old name")
+	# The painted sign is redrawn too: the old words were 39 pixels wide, the new ones 23.
+	var sheet := (load("res://assets/environments/station_arunika/exports/station_buildings.png") as Texture2D).get_image()
+	var stall := _node("Area/Scenery/bread_stall") as Sprite2D
+	var at := Vector2i(stall.region_rect.position) + Vector2i(10, 2)
+	var left := 999
+	var right := 0
+	for y in range(at.y + 3, at.y + 12):
+		for x in range(at.x + 3, at.x + 65):
+			if sheet.get_pixel(x, y).to_html(false) == "2a2433":
+				left = mini(left, x)
+				right = maxi(right, x)
+	_check(right > left and right - left < 30, "the stall sign reads ROTI A (%d px)" % (right - left + 1))
+	return true
+
+
+func test_phone_wallpaper() -> bool:
+	await _open_ready()
+	await _tap("inventory")
+	await _tap("move_right")
+	await _tap("interact")
+	var phone := _node("Inventory/Phone") as Control
+	var walls := phone.find_children("*", "TextureRect", true, false).filter(func(n: Node) -> bool:
+		return (n as TextureRect).texture.resource_path.ends_with("wallpaper.png"))
+	_check(walls.size() == 1, "the home screen has a wallpaper")
+	if walls.is_empty():
+		return false
+	var image := (walls[0] as TextureRect).texture.get_image()
+	var colours := {}
+	for y in range(0, image.get_height(), 2):
+		for x in range(0, image.get_width(), 2):
+			colours[image.get_pixel(x, y).to_html()] = true
+	_check(image.get_size() == Vector2i(142, 204) and colours.size() >= 20, "a painted picture filling the screen (%d colours)" % colours.size())
 	return true

@@ -21,7 +21,7 @@ const BAR := 22.0
 const DREAM_LINES := [
 	"\"...Raka.\"",
 	"\"Kalau sudah jauh, jangan lupa jalan pulang, ya.\"",
-	"Langitnya... kenapa warnanya begitu?",
+	"Langitnya... kok warnanya gitu, ya?",
 ]
 const ANNOUNCEMENT := "Perhatian. Kereta telah tiba di Stasiun Arunika."
 const WAKE_LINE := "Raka: Hah... udah sampai?"
@@ -110,11 +110,11 @@ func play(world: Node2D) -> void:
 	await _off_the_train(player, ui, area, sprite)
 
 	ui.call("hide_message")
-	for quiet in ["Events", "Chatter"]:
+	for quiet in ["Events", "Chatter", "Travellers"]:
 		area.get_node(quiet).process_mode = Node.PROCESS_MODE_INHERIT
 	hud.visible = true
 	tutorial.visible = true
-	hud.call("mission", "Pulang ke rumah", "Jelajahi stasiun.")
+	hud.call("mission", "Pulang ke rumah", "Keliling stasiun dulu.")
 	# A frame later, so the key that closed the last line does not also act.
 	await get_tree().physics_frame
 	await get_tree().physics_frame
@@ -216,7 +216,7 @@ func _off_the_train(player: Player, ui: CanvasLayer, area: Node, sprite: Animate
 	_stop_tweens()
 	# The town keeps still until Raka has had his say.
 	area.process_mode = Node.PROCESS_MODE_INHERIT
-	for quiet in ["Events", "Chatter"]:
+	for quiet in ["Events", "Chatter", "Travellers"]:
 		area.get_node(quiet).process_mode = Node.PROCESS_MODE_DISABLED
 	area.get_node("Scenery/train").call("wait_at_platform")
 	var camera := player.get_node("Camera2D") as Camera2D

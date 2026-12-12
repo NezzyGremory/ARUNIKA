@@ -259,6 +259,222 @@
     "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
     "sourceSize": { "w": 48, "h": 64 },
     "duration": 250
+   },
+   {
+    "filename": "raka 29.aseprite",
+    "frame": { "x": 1392, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 140
+   },
+   {
+    "filename": "raka 30.aseprite",
+    "frame": { "x": 1440, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 140
+   },
+   {
+    "filename": "raka 31.aseprite",
+    "frame": { "x": 1488, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 140
+   },
+   {
+    "filename": "raka 32.aseprite",
+    "frame": { "x": 1536, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 140
+   },
+   {
+    "filename": "raka 33.aseprite",
+    "frame": { "x": 1584, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 140
+   },
+   {
+    "filename": "raka 34.aseprite",
+    "frame": { "x": 1632, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 140
+   },
+   {
+    "filename": "raka 35.aseprite",
+    "frame": { "x": 1680, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 140
+   },
+   {
+    "filename": "raka 36.aseprite",
+    "frame": { "x": 1728, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 140
+   },
+   {
+    "filename": "raka 37.aseprite",
+    "frame": { "x": 1776, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 140
+   },
+   {
+    "filename": "raka 38.aseprite",
+    "frame": { "x": 1824, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 140
+   },
+   {
+    "filename": "raka 39.aseprite",
+    "frame": { "x": 1872, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 140
+   },
+   {
+    "filename": "raka 40.aseprite",
+    "frame": { "x": 1920, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 140
+   },
+   {
+    "filename": "raka 41.aseprite",
+    "frame": { "x": 1968, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 140
+   },
+   {
+    "filename": "raka 42.aseprite",
+    "frame": { "x": 2016, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 140
+   },
+   {
+    "filename": "raka 43.aseprite",
+    "frame": { "x": 2064, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 140
+   },
+   {
+    "filename": "raka 44.aseprite",
+    "frame": { "x": 2112, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 140
+   },
+   {
+    "filename": "raka 45.aseprite",
+    "frame": { "x": 2160, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 140
+   },
+   {
+    "filename": "raka 46.aseprite",
+    "frame": { "x": 2208, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 140
+   },
+   {
+    "filename": "raka 47.aseprite",
+    "frame": { "x": 2256, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 140
+   },
+   {
+    "filename": "raka 48.aseprite",
+    "frame": { "x": 2304, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 140
+   },
+   {
+    "filename": "raka 49.aseprite",
+    "frame": { "x": 2352, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 140
+   },
+   {
+    "filename": "raka 50.aseprite",
+    "frame": { "x": 2400, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 140
+   },
+   {
+    "filename": "raka 51.aseprite",
+    "frame": { "x": 2448, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 140
+   },
+   {
+    "filename": "raka 52.aseprite",
+    "frame": { "x": 2496, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 140
    }
  ],
  "meta": {
@@ -266,7 +482,7 @@
   "version": "1.3.14-beta1-x64",
   "image": "raka_sheet.png",
   "format": "RGBA8888",
-  "size": { "w": 1392, "h": 64 },
+  "size": { "w": 2544, "h": 64 },
   "scale": "1",
   "frameTags": [
    { "name": "idle", "from": 0, "to": 7, "direction": "forward", "color": "#000000ff" },
@@ -274,7 +490,8 @@
    { "name": "run", "from": 16, "to": 21, "direction": "forward", "color": "#000000ff" },
    { "name": "jump", "from": 22, "to": 24, "direction": "forward", "color": "#000000ff" },
    { "name": "fall", "from": 25, "to": 26, "direction": "forward", "color": "#000000ff" },
-   { "name": "interact", "from": 27, "to": 28, "direction": "forward", "color": "#000000ff" }
+   { "name": "interact", "from": 27, "to": 28, "direction": "forward", "color": "#000000ff" },
+   { "name": "fidget", "from": 29, "to": 52, "direction": "forward", "color": "#000000ff" }
   ]
  }
 }

@@ -29,4 +29,7 @@ Invoke-Aseprite "$PSScriptRoot\station_npcs.aseprite" --sheet "$out\station_npcs
 foreach ($name in 'tree_shade', 'station_front') {
     Invoke-Aseprite "$PSScriptRoot\$name.aseprite" --sheet "$out\$name.png"
 }
+foreach ($name in 'megono_stall', 'megono_counter', 'banyan') {
+    Invoke-Aseprite "$PSScriptRoot\$name.aseprite" --sheet "$out\$name.png"
+}
 Write-Output 'STATION_ART=OK'

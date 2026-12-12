@@ -27,6 +27,8 @@ var _notice_text: Label
 ## Action name -> its key cap, lit while held.
 var _caps := {}
 var _mission: PanelContainer
+var _money: PanelContainer
+var _money_text: Label
 
 
 func _ready() -> void:
@@ -74,11 +76,35 @@ func mission(title: String, detail: String) -> void:
 	add_child(_mission)
 
 
+## What is in Raka's wallet, top right, with the key that opens his bag.
+func money(amount: String) -> void:
+	if _money == null:
+		_money = PanelContainer.new()
+		_money.name = "Money"
+		_money.add_theme_stylebox_override("panel", PixelStyle.box("panel", 5, Vector4(5, 1, 5, 2)))
+		_money.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		_money.add_child(row)
+		_money_text = PixelStyle.text(Label.new(), Color("a8e0a0"))
+		row.add_child(_money_text)
+		var key := PixelStyle.text(Label.new(), Color("9a93a8"))
+		key.text = "I: Tas"
+		row.add_child(key)
+		add_child(_money)
+		var tuck := func() -> void: _money.position = Vector2(SCREEN.x - _money.size.x - 3.0, 3.0)
+		_money.resized.connect(tuck)
+		tuck.call_deferred()
+	_money_text.text = amount
+
+
 ## The card steps aside while a message is open.
 func set_reading(reading: bool) -> void:
 	_card.visible = not reading
 	if _mission:
 		_mission.visible = not reading
+	if _money:
+		_money.visible = not reading
 	# The dialogue box needs the room.
 	_notice.self_modulate.a = 0.0 if reading else 1.0
 	_notice_text.visible = not reading

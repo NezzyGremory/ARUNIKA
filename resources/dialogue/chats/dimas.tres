@@ -1,0 +1,8 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/chat_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Dimas"
+messages = PackedStringArray("Dimas: laporan udah lu kirim?", "Raka: blm, batre laptop sekarat", "Dimas: waduh")

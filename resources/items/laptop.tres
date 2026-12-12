@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Laptop"
+description = "Temen ngerjain tugas di kos. Baterainya sekarat."
+icon = 0
+use_line = "Lagi di jalan. Buka laptopnya entar aja di rumah."

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Nasi Megono"
+description = "Nangka muda dibumbuin, dibungkus daun pisang. Rasa rumah."
+icon = 7
+use_line = "Dibungkus aja, makan bareng Ibu di rumah."

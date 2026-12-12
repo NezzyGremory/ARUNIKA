@@ -1,0 +1,8 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/chat_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Matkul Jarkom"
+messages = PackedStringArray("Asdos: Praktikum pindah ke Lab B.", "Dimas: lab B yg AC-nya mati itu?", "Asdos: Iya, yang itu.")

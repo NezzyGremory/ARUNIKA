@@ -108,3 +108,25 @@ Kekuatan efek diatur di `tools/build_station.gd` (`_effects`) dan parameter shad
 - Game mulai dengan `scenes/cinematic/intro.tscn`: tidur di kereta, mimpi, pengumuman, turun.
 - Kartu misi "Pulang ke rumah" tampil di bawah kartu Raka.
 - Kejadian `chase`: kucing mengejar wirog melewati Raka, yang kaget dan berkomentar.
+
+## Tas, warung, dan warga mudik
+
+- Tas: tombol `I` atau `Tab` (aksi `inventory`, didaftarkan oleh `scripts/ui/inventory_ui.gd`, bukan di `project.godot`).
+  Barang ada di `resources/items/*.tres`; uang awal Rp500.000.
+- Warung nasi megono di x 1350: tekan E dua kali untuk membeli (Rp8.000).
+- Kucing bisa dielus dari bawah peti (`Interactables/PetCat`).
+- `scripts/world/travellers.gd`: tiga warga mudik, masing-masing lewat satu kali.
+- Langkah kaki: `scripts/player/footsteps.gd` + `step1-4.wav` (`tools/build_audio.py`).
+- Animasi `fidget` (main HP) setelah 6 detik diam: `assets/characters/raka/source/add_fidget.lua`.
+- Beringin dan warung: `source/build_warung.lua`.
+
+## HP, angin, dan bayangan
+
+- Di tas, tombol E memakai barang. HP membuka `scripts/ui/phone_ui.gd`; isi chat ada di
+  `resources/dialogue/chats/*.tres` (teks sementara). W/S atau A/D memilih chat.
+- Pohon bergoyang lewat `assets/effects/ambience/wind.gdshader`.
+- `scripts/world/cast_shadows.gd` (node `Shadows`) menggambar bayangan dari bentuk asli tiap benda.
+  Bercak `GroundShadows` tidak digambar lagi, hanya dipakai untuk meredupkan orang di bawah pohon.
+- Bayangan: dua lapisan `Node2D` (`Buildings` pucat, `Figures` lebih gelap). Jangan pakai
+  `CanvasGroup`: di renderer Compatibility peron jadi keputihan.
+- Plang roti diubah lewat `source/rename_bread_sign.lua`. Wallpaper HP: `assets/ui/phone/build_wallpaper.lua`.

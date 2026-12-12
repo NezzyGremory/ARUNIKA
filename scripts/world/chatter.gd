@@ -13,25 +13,25 @@ const TOGETHER := 32.0
 
 ## Each talk is lines said in turn by two people.
 const PAIRS := [
-	["Panas pol ya hari ini.", "Iya, enaknya minum es."],
-	["Udah makan belum?", "Belum, pengin soto tauto."],
-	["Keretanya telat lagi?", "Nggak, pas kok. Tumben."],
-	["Mudik kapan, Mas?", "Nunggu gajian dulu, hehe."],
-	["Anakmu kelas berapa sekarang?", "Sudah SMA. Cepet banget, ya."],
-	["Harga cabai naik lagi.", "Walah, sambelnya dikurangi dong."],
-	["Nanti mampir ke rumah, ya.", "Siap. Sediain teh anget!"],
+	["Panas pol yo dino iki.", "Iyo, enake ngombe es."],
+	["Wis mangan durung?", "Durung, pengin tauto."],
+	["Sepure telat maneh?", "Ora, pas kok. Tumben."],
+	["Balik kapan, Mas?", "Nunggu gajian sik, hehe."],
+	["Anakmu wis kelas piro?", "Wis SMA. Cepet banget, yo."],
+	["Lombok mundhak maneh.", "Walah, sambele dikurangi wae."],
+	["Mengko mampir omah, yo.", "Siap. Teh angete ojo lali!"],
 ]
 const ALONE := [
 	"Aduh, sandalku mana tadi...",
 	"Hmm, bau rotinya enak.",
-	"Jangan lupa beli oleh-oleh.",
-	"Sinyalnya hilang lagi.",
+	"Oleh-olehe ojo nganti lali.",
+	"Sinyale ilang maneh, ik.",
 ]
 const HAGGLE := [
-	"Kok mahal, Bu? Kurangi dikit.",
-	"Waduh, sudah harga pas, Jeng.",
-	"Beli tiga, lima belas ribu ya?",
-	"Ya sudah, buat langganan.",
+	"Larang men, Bu? Kurangi sithik.",
+	"Waduh, wis pas iki, Jeng.",
+	"Tuku telu, telulas ewu yo?",
+	"Yo wis, nggo langganan.",
 ]
 
 ## Who takes part in the current talk.

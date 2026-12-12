@@ -7,7 +7,7 @@ const DATA := "res://assets/characters/raka/exports/raka_sheet.json"
 const OUT := "res://resources/characters/raka_frames.tres"
 # The id player.tscn refers to; saving from a script would otherwise drop it.
 const OUT_UID := "uid://ds0q1napfkajh"
-const PLAY_ONCE: Array[String] = ["jump", "interact"]
+const PLAY_ONCE: Array[String] = ["jump", "interact", "fidget"]
 
 
 func _init() -> void:

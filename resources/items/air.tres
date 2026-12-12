@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Air Minum"
+description = "Botol isi ulang, tinggal setengah."
+icon = 3
+use_line = "Seger... sisain dikit buat di jalan."

@@ -214,6 +214,15 @@ def squeak():
     save("squeak", tone * gate * np.sin(np.pi * x / 0.5), 0.45)
 
 
+def steps():
+    """Four soft footfalls on stone: a round thud with a little grit, no two alike."""
+    for n, (low, decay) in enumerate(((420, 48), (520, 55), (380, 44), (470, 60)), 1):
+        x = t(0.16)
+        thud = band(noise(0.16), 70, low) * np.exp(-x * decay)
+        grit = band(noise(0.16), 1800, 4200) * np.exp(-((x - 0.012) * 90) ** 2) * 0.16
+        save("step%d" % n, thud + grit, 0.5)
+
+
 def meow():
     x = t(0.7)
     pitch = 620 + 260 * np.sin(np.pi * np.clip(x / 0.55, 0, 1)) - 180 * x
@@ -232,3 +241,4 @@ if __name__ == "__main__":
     meow()
     carriage()
     squeak()
+    steps()

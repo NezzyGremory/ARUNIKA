@@ -3,11 +3,11 @@ extends CanvasLayer
 
 const STEPS: Array[StringName] = [&"walk", &"run", &"interact", &"talk", &"schedule", &"exit"]
 const HINTS := {
-	&"walk": "Coba berjalan-jalan.",
-	&"run": "Coba lari atau lompat.",
-	&"interact": "Dekati sebuah benda, lalu tekan E",
-	&"talk": "Tekan E di dekat orang untuk berbicara",
-	&"schedule": "Periksa papan jadwal di ruang tunggu",
+	&"walk": "Coba jalan-jalan dulu.",
+	&"run": "Coba lari atau lompat, yuk.",
+	&"interact": "Deketin benda, terus tekan E",
+	&"talk": "Tekan E di deket orang buat ngobrol",
+	&"schedule": "Cek jadwal di ruang tunggu",
 	&"exit": "Cari pintu keluar di ujung timur",
 }
 ## Where the hint sits: at the right edge, under the sky.

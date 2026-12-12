@@ -55,19 +55,19 @@ const SCENERY := [
 	["display_case", 944, 192], ["table", 1048, 192], ["bench", 256, 192],
 	["gate", 1288, 192], ["direction_sign", 1400, 192],
 	["batik_banner", 505, 160], ["batik_banner", 776, 160],
-	["bicycle", 520, 192], ["luggage", 208, 192], ["newsstand", 92, 192], ["becak", 1340, 192],
+	["bicycle", 520, 192], ["luggage", 208, 192], ["newsstand", 92, 192], ["becak", 1462, 192],
 ]
 
 ## [node name, x, prompt, text]
 const EXAMINE := [
-	["Train", 164, "Lihat kereta", "Kereta yang membawaku pulang. Sebentar lagi ia berangkat lagi."],
-	["InfoBoard", 392, "Baca papan", "Papan informasi: Selamat datang di Stasiun Arunika."],
-	["ScheduleBoard", 560, "Periksa jadwal", "Jadwal kereta. Hanya beberapa perjalanan sehari; yang terakhir berangkat sebelum malam."],
-	["Clock", 640, "Lihat jam", "Jam stasiun menunjukkan pukul empat lebih sedikit. Sore yang hangat."],
-	["TrashBin", 752, "Periksa", "Tempat sampah. Ada bungkus Roti Senja di dalamnya."],
-	["DisplayCase", 944, "Lihat etalase", "Etalase Roti Senja. Rotinya masih mengepul."],
-	["TicketInfo", 1112, "Baca informasi", "Informasi tiket: antre di loket dan siapkan uang pas."],
-	["DirectionSign", 1400, "Baca petunjuk", "Pintu keluar ke arah timur: angkutan kota dan jalan menuju kampung."],
+	["Train", 164, "Lihat kereta", "Ini kereta yang bawa gua pulang. Bentar lagi juga jalan lagi."],
+	["InfoBoard", 392, "Baca papan", "'Selamat datang di Stasiun Arunika.' Hehe, disambut papan doang."],
+	["ScheduleBoard", 560, "Periksa jadwal", "Keretanya cuma dikit sehari. Yang terakhir berangkat sebelum maghrib."],
+	["Clock", 640, "Lihat jam", "Baru jam empat lewat dikit. Sorenya masih anget."],
+	["TrashBin", 752, "Periksa", "Bungkus Roti A numpuk. Laku banget kayaknya."],
+	["DisplayCase", 944, "Lihat etalase", "Rotinya masih ngebul. Wanginya bikin laper."],
+	["TicketInfo", 1112, "Baca informasi", "'Antre di loket, siapkan uang pas.' Dari dulu ya gitu."],
+	["DirectionSign", 1400, "Baca petunjuk", "Keluar lewat timur. Naik angkot, terus jalan dikit nyampe kampung."],
 ]
 
 ## [node name, kind, sheet row, x, faces left, speaker, lines, activity]
@@ -84,18 +84,23 @@ const PEOPLE := [
 	["Sweeper", "standing", 8, 780, false, "", [], "sweep"],
 	["Buyer", "standing", 10, 838, false, "", [], "haggle"],
 	["Vendor", "vendor", 4, 874, true, "Penjual Roti", [
-		"Roti Senja masih hangat, Mas. Baru keluar dari oven.",
-		"Baru turun dari kereta, ya? Selamat datang di Arunika."], "fan"],
+		"Roti A anget, Mas! Baru mentas dari oven, limang ewu wae. Arep?",
+		"Siap, Mas. Iki rotine. Baru turun sepur, to? Ati-ati di jalan, ya."], "fan"],
 	["DrinkVendor", "vendor", 11, 1004, false, "", [], ""],
 	["Traveller", "standing", 15, 1100, false, "", [], ""],
 	["Elder", "standing", 16, 1126, true, "", [], ""],
 	["Officer", "officer", 5, 1184, false, "Petugas", [
-		"Selamat sore. Tiketnya sudah diperiksa di kereta, jadi silakan langsung.",
-		"Pintu keluar ada di ujung timur. Ikuti saja papan petunjuknya."], ""],
+		"Sore, Mas. Tiketnya udah dicek di kereta tadi, langsung aja.",
+		"Pintu keluarnya di ujung timur. Ikutin papannya aja, ya."], ""],
 	["GateOfficer", "officer", 12, 1262, false, "", [], "watch"],
 	["Greeter", "standing", 17, 1404, true, "", [], ""],
+	["MegonoSeller", "vendor", 18, 1350, false, "Bu Warung", [
+		"Monggo, Mas. Sego megono anget, wolung ewu wae. Arep po ra?",
+		"Siji ya, Mas. Iki, matur nuwun."], "fan"],
 ]
 
+## Trunk x of the wide banyans.
+const BANYANS := [236, 1244]
 ## [piece, trunk x]. Each one shades the platform beneath it.
 const TREES := [["tree_a", 52], ["tree_b", 428], ["tree_a", 806], ["tree_b", 1086], ["tree_a", 1384]]
 
@@ -211,6 +216,11 @@ func _interactables() -> Node:
 	for spec: Array in EXAMINE:
 		var point := _interactable(root, spec[0], spec[2], spec[3])
 		point.position = Vector2(spec[1], FLOOR)
+	# The cat on its crate, within reach from the platform below. Effects never collide,
+	# so the spot to stroke it lives here and passes the word on.
+	var pet := _interactable(root, "PetCat", "Elus kucing", "Pus, pus... sini. Ih, alus banget bulumu.")
+	pet.position = Vector2(444, FLOOR)
+	pet.set_meta("tells", NodePath("../../Effects/Cat"))
 	return root
 
 
@@ -231,7 +241,7 @@ func _interactable(parent: Node, node_name: String, prompt: String, message: Str
 
 ## Frames per second of each design's activity, in sheet row order.
 const ACT_SPEEDS: Array[float] = [1.2, 2.5, 1.4, 1.0, 6.0, 1.2, 1.0, 2.5, 4.0,
-		1.0, 3.0, 1.0, 1.2, 1.0, 3.5, 1.0, 1.0, 1.0]
+		1.0, 3.0, 1.0, 1.2, 1.0, 3.5, 1.0, 1.0, 1.0, 1.4, 1.0, 1.0, 1.0]
 ## Sheet row only the cat visitor wears.
 const VISITOR_ROW := 14
 
@@ -279,6 +289,14 @@ func _npcs() -> Node:
 			_smoke(person, "Smoke", Vector2(10, -33))
 		if spec[5] != "":
 			var talk := _interactable(person, "Talk", "Bicara", spec[6][0])
+			if spec[0] == "MegonoSeller":
+				talk.prompt_text = "Beli nasi megono"
+				talk.set_meta("sells", "nasi_megono")
+				talk.set_meta("price", 8000)
+			if spec[0] == "Vendor":
+				talk.prompt_text = "Beli roti"
+				talk.set_meta("sells", "roti")
+				talk.set_meta("price", 5000)
 			talk.speaker_name = spec[5]
 			talk.extra_lines = PackedStringArray((spec[6] as Array).slice(1))
 	return root
@@ -342,6 +360,8 @@ func _station() -> Node:
 		var piece := _piece(scenery, spec[0], spec[1], spec[2], spec[0])
 		if spec[0] == "train" and not _blockout:
 			piece.set_script(load("res://scripts/world/train.gd"))
+	if not _blockout:
+		_plain(scenery, "MegonoStall", "megono_stall", 1350)
 	_ground(root)
 	_node((load(DIR + "station_npcs.tscn") as PackedScene).instantiate(), "NPCs", root)
 	# Counters are drawn after the people, so sellers stand behind them.
@@ -349,6 +369,12 @@ func _station() -> Node:
 	counters.z_index = -1
 	_piece(counters, "bread_counter", 888, FLOOR, "BreadCounter")
 	_piece(counters, "drink_counter", 1000, FLOOR, "DrinkCounter")
+	if not _blockout:
+		_plain(counters, "MegonoCounter", "megono_counter", 1350)
+	if not _blockout:
+		# Over the floor tiles, under everyone's feet.
+		var shadows := _node(Node2D.new(), "Shadows", root)
+		shadows.set_script(load("res://scripts/world/cast_shadows.gd"))
 	_node((load(DIR + "station_interactables.tscn") as PackedScene).instantiate(), "Interactables", root)
 	if not _blockout:
 		var front := _node(Parallax2D.new(), "Foreground", root) as Parallax2D
@@ -378,6 +404,12 @@ func _station() -> Node:
 		var chatter := _node(Node2D.new(), "Chatter", root) as Node2D
 		chatter.set_script(load("res://scripts/world/chatter.gd"))
 		chatter.z_index = 4
+		var travellers := _node(Node2D.new(), "Travellers", root)
+		travellers.set_script(load("res://scripts/world/travellers.gd"))
+		var looks: Array[SpriteFrames] = []
+		for row: int in [19, 20, 21]:
+			looks.append(_person_frames(row))
+		travellers.set("looks", looks)
 		var events := _node(Node2D.new(), "Events", root)
 		events.set_script(load("res://scripts/world/station_events.gd"))
 		var sound := _node(Node.new(), "Sound", root)
@@ -459,19 +491,32 @@ func _effects() -> Node:
 	number = 0
 	for spec: Array in TREES:
 		number += 1
-		_piece(trees, spec[0], spec[1], FLOOR, "Tree%d" % number)
+		var tree := _piece(trees, spec[0], spec[1], FLOOR, "Tree%d" % number)
+		if not _blockout:
+			tree.material = _wind(tree as Sprite2D, 40.0, 140.0, 5.0)
 
-	# Leaf shade on the platform. People walking into it darken.
+	number = 0
+	for x: int in BANYANS:
+		number += 1
+		var banyan := _plain(trees, "Beringin%d" % number, "banyan", x)
+		banyan.material = _wind(banyan, 35.0, 152.0, 6.0)
+
+	# Where leaf shade falls. People walking into it darken; the patches themselves are not
+	# drawn, since Shadows lays down each tree's real outline.
 	var shade := _node(Node2D.new(), "GroundShadows", root) as Node2D
 	shade.set_script(load("res://scripts/world/tree_shade.gd"))
 	number = 0
+	var shaded := BANYANS.duplicate()
 	for spec: Array in TREES:
+		shaded.append(spec[1])
+	for x: int in shaded:
 		number += 1
 		var patch := _node(Sprite2D.new(), "Shade%d" % number, shade) as Sprite2D
 		patch.texture = load(EXPORTS + "tree_shade.png")
 		patch.centered = false
 		patch.offset = Vector2(-60, 0)
-		patch.position = Vector2(spec[1], FLOOR)
+		patch.position = Vector2(x, FLOOR)
+		patch.visible = false
 
 	# Dust turning in the light.
 	var motes := _node(CPUParticles2D.new(), "Motes", root) as CPUParticles2D
@@ -519,6 +564,29 @@ func _effects() -> Node:
 	cat.position = Vector2(444, FLOOR - 33)
 	_details(root)
 	return root
+
+
+## Leaves above crown_from sway with the wind.
+func _wind(tree: Sprite2D, crown_from: float, tree_height: float, bend: float) -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = load(AMBIENCE + "wind.gdshader") as Shader
+	material.set_shader_parameter("crown_from", crown_from)
+	material.set_shader_parameter("tree_height", tree_height)
+	material.set_shader_parameter("bend", bend)
+	if tree.region_enabled:
+		var wide := float(tree.texture.get_width())
+		material.set_shader_parameter("columns", Vector2(tree.region_rect.position.x, tree.region_rect.end.x) / wide)
+	return material
+
+
+## A whole picture standing on the platform at x.
+func _plain(parent: Node, node_name: String, file: String, x: float) -> Sprite2D:
+	var sprite := _node(Sprite2D.new(), node_name, parent) as Sprite2D
+	sprite.texture = load(EXPORTS + file + ".png") as Texture2D
+	sprite.centered = false
+	sprite.offset = Vector2(-sprite.texture.get_width() / 2.0, -sprite.texture.get_height())
+	sprite.position = Vector2(x, FLOOR)
+	return sprite
 
 
 ## Several named animations cut from one strip: name -> [first frame, count, speed].

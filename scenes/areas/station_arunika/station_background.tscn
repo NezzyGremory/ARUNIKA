@@ -5,42 +5,42 @@
 [ext_resource type="Texture2D" path="res://assets/environments/station_arunika/exports/station_city_far.png" id="3_wek4b"]
 [ext_resource type="Texture2D" path="res://assets/environments/station_arunika/exports/station_city_mid.png" id="4_le0bl"]
 
-[node name="Background" type="Node2D" unique_id=1614923023]
+[node name="Background" type="Node2D" unique_id=622423118]
 z_index = -10
 
-[node name="Sky" type="Parallax2D" parent="." unique_id=2002294866]
+[node name="Sky" type="Parallax2D" parent="." unique_id=1961716413]
 scroll_scale = Vector2(0, 1)
 repeat_size = Vector2(512, 0)
 repeat_times = 5
 
-[node name="Art" type="Sprite2D" parent="Sky" unique_id=1393771276]
+[node name="Art" type="Sprite2D" parent="Sky" unique_id=881027362]
 texture = ExtResource("1_tjas4")
 centered = false
 
-[node name="Clouds" type="Parallax2D" parent="." unique_id=781277512]
+[node name="Clouds" type="Parallax2D" parent="." unique_id=1981831232]
 scroll_scale = Vector2(0.08, 1)
 repeat_size = Vector2(512, 0)
 autoscroll = Vector2(-3, 0)
 repeat_times = 5
 
-[node name="Art" type="Sprite2D" parent="Clouds" unique_id=1643034490]
+[node name="Art" type="Sprite2D" parent="Clouds" unique_id=1171470661]
 texture = ExtResource("2_wbfen")
 centered = false
 
-[node name="Far" type="Parallax2D" parent="." unique_id=412476087]
+[node name="Far" type="Parallax2D" parent="." unique_id=1484343398]
 scroll_scale = Vector2(0.2, 1)
 repeat_size = Vector2(1024, 0)
 repeat_times = 3
 
-[node name="Art" type="Sprite2D" parent="Far" unique_id=1065729838]
+[node name="Art" type="Sprite2D" parent="Far" unique_id=1209430851]
 texture = ExtResource("3_wek4b")
 centered = false
 
-[node name="Mid" type="Parallax2D" parent="." unique_id=179279320]
+[node name="Mid" type="Parallax2D" parent="." unique_id=2135781677]
 scroll_scale = Vector2(0.5, 1)
 repeat_size = Vector2(1024, 0)
 repeat_times = 3
 
-[node name="Art" type="Sprite2D" parent="Mid" unique_id=58527132]
+[node name="Art" type="Sprite2D" parent="Mid" unique_id=713999002]
 texture = ExtResource("4_le0bl")
 centered = false
