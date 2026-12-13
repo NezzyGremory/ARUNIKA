@@ -17,6 +17,9 @@ const DOORS: Array[float] = [-111.0, 103.0]
 const WHEELS: Array[float] = [-136.0, -102.0, 90.0, 124.0]
 const SLIDE := 11.0
 
+## Once this is remembered in the session the train has left for good.
+@export var gone_flag: StringName = &"station_arunika_done"
+
 var phase: StringName = &"arriving"
 
 var _time: float = 0.0
@@ -32,6 +35,9 @@ func _ready() -> void:
 	_build_doors()
 	_build_wheels()
 	position.x = AWAY_X
+	var world := get_tree().get_first_node_in_group(&"world")
+	if world and world.call("has_flag", gone_flag):
+		_enter(&"away")
 
 
 ## Already standing at the platform with its doors about to open, for when the game has

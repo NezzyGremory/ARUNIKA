@@ -1,0 +1,31 @@
+{ "frames": [
+   {
+    "filename": "desa_flora.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 538, "h": 160 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 538, "h": 160 },
+    "sourceSize": { "w": 538, "h": 160 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.14-beta1-x64",
+  "image": "desa_flora.png",
+  "format": "RGBA8888",
+  "size": { "w": 538, "h": 160 },
+  "scale": "1",
+  "slices": [
+   { "name": "mangga", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 0, "w": 116, "h": 160 } }] },
+   { "name": "rambutan", "keys": [{ "frame": 0, "bounds": {"x": 118, "y": 0, "w": 86, "h": 160 } }] },
+   { "name": "kelapa", "keys": [{ "frame": 0, "bounds": {"x": 206, "y": 0, "w": 108, "h": 160 } }] },
+   { "name": "bambu", "keys": [{ "frame": 0, "bounds": {"x": 316, "y": 0, "w": 64, "h": 160 } }] },
+   { "name": "rumput_a", "keys": [{ "frame": 0, "bounds": {"x": 382, "y": 0, "w": 24, "h": 160 } }] },
+   { "name": "rumput_b", "keys": [{ "frame": 0, "bounds": {"x": 408, "y": 0, "w": 34, "h": 160 } }] },
+   { "name": "rumput_c", "keys": [{ "frame": 0, "bounds": {"x": 444, "y": 0, "w": 20, "h": 160 } }] },
+   { "name": "kembang", "keys": [{ "frame": 0, "bounds": {"x": 466, "y": 0, "w": 42, "h": 160 } }] },
+   { "name": "lidah_mertua", "keys": [{ "frame": 0, "bounds": {"x": 510, "y": 0, "w": 26, "h": 160 } }] }
+  ]
+ }
+}

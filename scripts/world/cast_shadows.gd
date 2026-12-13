@@ -5,17 +5,24 @@ extends Node2D
 ## the Compatibility renderer and washed the platform out. Presentation only.
 
 const FLOOR := 192.0
-## How far a shadow leans for each pixel of height, and how long it may lie.
-const SLANT := 0.45
+## How long a shadow may lie.
 const REACH := 15.0
 ## Buildings lie shorter, or one of them would swallow the whole platform and every shape on it.
 const BUILDING_REACH := 8.0
 const BUILDING_WIDTH := 64.0
 const SQUASH := 0.3
-const WIND := "res://assets/effects/ambience/wind.gdshader"
+const WIND := "res://shaders/environment/foliage_wind.gdshader"
+## Darkness of the two layers in full sun.
+const PALE := 0.34
+const DARK := 0.55
+
+## Shadows never fade below this strength here, for streets lit by their own lamps.
+@export_range(0.0, 1.0) var minimum_strength: float = 0.0
 
 ## Caster -> [the sprite it is drawn from, its shadow].
 var _cast := {}
+## Pixels a shadow leans for each pixel of height; the sun sets it.
+var _slant := 0.45
 var _flat: ShaderMaterial
 var _buildings: Node2D
 var _figures: Node2D
@@ -24,27 +31,40 @@ var _figures: Node2D
 func _ready() -> void:
 	# After every sprite has picked its frame and moved.
 	process_priority = 100
-	_buildings = _layer("Buildings", 0.22)
-	_figures = _layer("Figures", 0.36)
+	add_to_group(&"sun_shadow")
+	_buildings = _layer("Buildings", PALE)
+	_figures = _layer("Figures", DARK)
 	_flat = ShaderMaterial.new()
 	_flat.shader = load(WIND) as Shader
 	_flat.set_shader_parameter("bend", 0.0)
 	_flat.set_shader_parameter("flutter", 0.0)
 	_flat.set_shader_parameter("silhouette", true)
 	var area := get_parent()
-	for path: String in ["Scenery", "Counters", "Effects/Trees", "NPCs"]:
+	for path: String in ["Scenery", "Counters", "Effects/Trees", "NPCs", "Walkers", "Dogs"]:
 		var group := area.get_node_or_null(path)
 		if group:
 			for caster: Node2D in group.get_children():
 				# Signs, clocks and banners hang on something else.
 				if caster.position.y >= FLOOR - 1.0:
 					_add(caster)
-	var player := get_tree().root.find_child("Player", true, false) as Node2D
+	var player := get_tree().get_first_node_in_group(&"player") as Node2D
 	if player:
 		_add(player)
 	var travellers := area.get_node_or_null("Travellers")
 	if travellers:
 		travellers.child_entered_tree.connect(_add)
+
+
+func set_sun(slant: float, strength: float) -> void:
+	strength = maxf(strength, minimum_strength)
+	_buildings.modulate.a = PALE * strength
+	_figures.modulate.a = DARK * strength
+	if is_equal_approx(slant, _slant):
+		return
+	_slant = slant
+	for caster: Variant in _cast:
+		if is_instance_valid(caster):
+			_follow(caster, _cast[caster][0], _cast[caster][1])
 
 
 func shadow_of(caster: Node2D) -> Sprite2D:
@@ -65,7 +85,13 @@ func _process(_delta: float) -> void:
 			(_cast[caster][1] as Node).queue_free()
 			_cast.erase(caster)
 		else:
-			_follow(caster, _cast[caster][0], _cast[caster][1])
+			var source: Node2D = _cast[caster][0]
+			var shadow: Sprite2D = _cast[caster][1]
+			# Buildings, trees and props are laid down once; only what moved is redone.
+			if source is Sprite2D and shadow.position.x == caster.global_position.x \
+					and shadow.visible == source.is_visible_in_tree():
+				continue
+			_follow(caster, source, shadow)
 
 
 func _add(caster: Node2D) -> void:
@@ -118,4 +144,5 @@ func _follow(caster: Node2D, source: Node2D, shadow: Sprite2D) -> void:
 	shadow.visible = source.is_visible_in_tree()
 	var building := shadow.get_parent() == _buildings
 	var squash := minf(SQUASH, (BUILDING_REACH if building else REACH) / maxf(-at.y, 1.0))
-	shadow.transform = Transform2D(Vector2(1, 0), Vector2(SLANT, -squash), Vector2(caster.global_position.x, FLOOR))
+	shadow.transform = Transform2D(Vector2(1, 0), Vector2(_slant, -squash),
+			Vector2(caster.global_position.x, maxf(FLOOR, caster.global_position.y)))

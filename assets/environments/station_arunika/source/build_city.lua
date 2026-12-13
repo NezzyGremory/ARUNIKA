@@ -522,6 +522,19 @@ local function save(name, width, height, layers, slices)
   print("made " .. name)
 end
 
+-- Another area borrows these brushes and houses by setting the global KIT to a function.
+-- See assets/environments/desa_pendek/source/build_desa.lua.
+if KIT then
+  KIT({
+    hex = hex, px = px, rect = rect, box = box, line = line, disc = disc, text = text, sign = sign, FONT = FONT,
+    window = window, awning = awning, ac = ac, batikCloth = batikCloth, TILES = TILES, genteng = genteng,
+    pediment = pediment, plaster = plaster, shrub = shrub, fence = fence, door = door, grille = grille,
+    antenna = antenna, drum = drum, homeHouse = homeHouse, alley = alley, save = save, INK = INK,
+    at = function(x, y) OX, OY = x, y end,
+  })
+  return
+end
+
 save("station_city", 1024, 240, { { "far", farTown }, { "mid", midTown } })
 
 ---------------------------------------------------------------- trees and planting

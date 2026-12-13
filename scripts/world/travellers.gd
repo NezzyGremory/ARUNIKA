@@ -1,17 +1,15 @@
 extends Node2D
 ## People just back for the holidays. Each walks through once, in the front lane of the
-## platform, and is gone; nobody paces back and forth.
+## platform, stopping for breath on the way, and is gone; nobody paces back and forth.
 
 const LANE := 204.0
 const FIRST_AFTER := 4.0
 const BETWEEN := 17.0
-## [design, from x, to x, pixels per second, what they say passing Raka]
-const ROSTER := [
-	[0, 16.0, 1525.0, 27.0, "Akhire tekan omah juga, Mas..."],
-	[1, 520.0, 10.0, 24.0, "Ibu mesti seneng tak gawakke oleh-oleh."],
-	[2, 10.0, 1525.0, 20.0, "Alon-alon, sing penting tekan."],
-]
+const REST := 2.4
 
+## Who comes through, in order, set by the area:
+## [design, from x, to x (both outside the area, so nobody pops into view), pixels per second, what they say passing Raka, x of each stop]
+@export var roster: Array = []
 ## One SpriteFrames per design, set by the station builder.
 @export var looks: Array[SpriteFrames] = []
 
@@ -23,9 +21,9 @@ var _quiet := {}
 
 ## Sends the next traveller off. False once everyone has passed.
 func start_next() -> bool:
-	if _next >= ROSTER.size():
+	if _next >= roster.size():
 		return false
-	var who: Array = ROSTER[_next]
+	var who: Array = roster[_next]
 	_next += 1
 	var walker := Node2D.new()
 	walker.position = Vector2(who[1], LANE)
@@ -42,7 +40,14 @@ func start_next() -> bool:
 	add_child(walker)
 	sprite.play(&"walk")
 	var walk := walker.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	walk.tween_property(walker, "position:x", who[2], absf(who[2] - who[1]) / who[3])
+	var from: float = who[1]
+	for stop: float in who[5]:
+		walk.tween_property(walker, "position:x", stop, absf(stop - from) / who[3])
+		walk.tween_callback(sprite.play.bind(&"idle"))
+		walk.tween_interval(REST)
+		walk.tween_callback(sprite.play.bind(&"walk"))
+		from = stop
+	walk.tween_property(walker, "position:x", who[2], absf(who[2] - from) / who[3])
 	walk.tween_callback(walker.queue_free)
 	_quiet[walker] = who
 	return true
@@ -53,7 +58,9 @@ func _physics_process(delta: float) -> void:
 	if _wait <= 0.0:
 		_wait = BETWEEN
 		start_next()
-	var player := get_tree().root.find_child("Player", true, false) as Node2D
+	if _quiet.is_empty():
+		return
+	var player := get_tree().get_first_node_in_group(&"player") as Node2D
 	for walker: Variant in _quiet.keys():
 		if not is_instance_valid(walker):
 			_quiet.erase(walker)

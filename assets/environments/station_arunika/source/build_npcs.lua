@@ -3,10 +3,14 @@
 -- 48 x 64, facing right, feet on the bottom row. Twelve frames per person:
 -- idle 4 (breathing, wind, blink), walk 4, sit 4, act 4 (what that person is busy with). Never overwrites an existing file.
 
+-- Another area draws its own people with this script by setting the global KIT first:
+--   path, people, traits, and extend(heads, head, faces, torsos, activities, tools).
+-- See assets/environments/desa_pendek/source/build_warga.lua.
+
 local DIR = app.params["dir"]
 assert(DIR, "pass --script-param dir=<source folder>")
-local PATH = DIR .. "/station_npcs.aseprite"
-assert(not app.fs.isFile(PATH), "station_npcs.aseprite already exists")
+local PATH = KIT and KIT.path or DIR .. "/station_npcs.aseprite"
+assert(not app.fs.isFile(PATH), PATH .. " already exists")
 
 local function hex(h)
   return app.pixelColor.rgba(tonumber(h:sub(1, 2), 16), tonumber(h:sub(3, 4), 16), tonumber(h:sub(5, 6), 16), 255)
@@ -505,6 +509,9 @@ local TRAITS = {
   { tone = 2, act = "fan", face = 16 }, { tone = 3, face = 17 }, { tone = 1, face = 18 }, { tone = 2, face = 19 },
 }
 
+if KIT then PEOPLE, TRAITS = KIT.people, KIT.traits end
+local ACTIVITIES = {}
+
 local img, pal
 
 local function px(x, y, c)
@@ -524,6 +531,28 @@ local function stamp(rows, ox, oy, map)
       end
     end
   end
+end
+
+-- With short sleeves the arm is bare from the elbow down.
+local function sleeve(rows, p)
+  if not p.short then return rows end
+  local out = {}
+  for j, row in ipairs(rows) do
+    out[j] = j < 4 and row or row:gsub("[CD]", "S"):gsub("c", "s")
+  end
+  return out
+end
+
+-- Shorts end at the knee; sandals show the foot.
+local function legs(name, p)
+  local out = {}
+  for j, row in ipairs(LEGS[name]) do
+    if p.shorts and j > 6 then row = row:gsub("P", "S"):gsub("p", "s") end
+    if p.sandals then row = row:gsub("O", "S"):gsub("o", "s"):gsub("X", "y") end
+    out[j] = row
+  end
+  if p.small then for _ = 1, 4 do table.remove(out, 8) end end
+  return out
 end
 
 local function outline()
@@ -581,31 +610,32 @@ end
 local function activity(p, top, step)
   local kind = p.act
   local ink, white, pale = pal.K, hex("f3ead7"), hex("c9c1ae")
+  if ACTIVITIES[kind] then return ACTIVITIES[kind](p, top, step, pal) end
   if kind == "smoke" then
     if step == 1 or step == 2 then
-      stamp(ARM_UP, 18, top + 17)
+      stamp(sleeve(ARM_UP, p), 18, top + 17)
       local mx = step == 2 and 29 or 30
       line(mx, top + 18, mx + 3, top + 18, white)
       px(mx + 4, top + 18, step == 2 and hex("ff9a3c") or hex("b5544c"))
     else
-      stamp(ARM, 17, top + 19)
+      stamp(sleeve(ARM, p), 17, top + 19)
       line(21, top + 31, 25, top + 31, white); px(26, top + 31, hex("b5544c"))
     end
   elseif kind == "drink" then
     if step == 1 or step == 2 then
-      stamp(ARM_UP, 18, top + 17)
+      stamp(sleeve(ARM_UP, p), 18, top + 17)
       local tip = step == 2 and 3 or 0
       rect(29, top + 15 - tip, 4, 7, hex("8fc6d6")); rect(29, top + 15 - tip, 4, 2, hex("36626a"))
     else
-      stamp(ARM, 17, top + 19)
+      stamp(sleeve(ARM, p), 17, top + 19)
       rect(19, top + 30, 4, 7, hex("8fc6d6")); rect(19, top + 29, 4, 2, hex("36626a"))
     end
   elseif kind == "phone" then
-    stamp(ARM_BENT, 18, top + 19)
+    stamp(sleeve(ARM_BENT, p), 18, top + 19)
     rect(27, top + 19, 5, 8, ink); rect(28, top + 20, 3, 5, hex("a8e0e0"))
     px(28 + step % 3, top + 21 + step % 2, hex("f3ead7"))
   elseif kind == "read" then
-    stamp(ARM_BENT, 18, top + 20)
+    stamp(sleeve(ARM_BENT, p), 18, top + 20)
     local open = step == 2
     rect(25, top + 20, 11, 8, pal.A); rect(26, top + 21, 9, 6, white)
     line(30, top + 21, 30, top + 26, pale)
@@ -619,26 +649,26 @@ local function activity(p, top, step)
     for j = 5, 12, 2 do line(32, oy + j, 37, oy + j, pale) end
     for j = 10, 12, 2 do line(25, oy + j, 30, oy + j, pale) end
     if step == 2 then line(31, oy + 1, 36, oy - 3, white); line(31, oy + 2, 36, oy - 1, pale) end
-    stamp(ARM_BENT, 16, top + 23)
+    stamp(sleeve(ARM_BENT, p), 16, top + 23)
   elseif kind == "fan" then
-    stamp(ARM_BENT, 18, top + 19)
+    stamp(sleeve(ARM_BENT, p), 18, top + 19)
     local tilt = ({ -4, -1, 2, -1 })[step + 1]
     local cx, cy = 29, top + 23
     for i = -5, 5 do
       line(cx, cy, cx + i + 4, cy - 8 + tilt + math.abs(i) // 2, (i % 2 == 0) and hex("d9b25a") or hex("a47a39"))
     end
   elseif kind == "watch" then
-    if step == 0 then stamp(ARM, 17, top + 19)
+    if step == 0 then stamp(sleeve(ARM, p), 17, top + 19)
     else
-      stamp(ARM_BENT, 18, top + 18)
+      stamp(sleeve(ARM_BENT, p), 18, top + 18)
       rect(24, top + 21, 2, 3, hex("e9b95a")); px(24, top + 22, white)
       if step == 2 then px(25, top + 20, white) end
     end
   elseif kind == "haggle" then
     if step == 0 or step == 2 then
-      stamp(ARM_BENT, 18, top + 19)
+      stamp(sleeve(ARM_BENT, p), 18, top + 19)
     else
-      stamp(ARM_UP, 19, top + 17)
+      stamp(sleeve(ARM_UP, p), 19, top + 17)
       px(30, top + 15, pale); px(32, top + 17, pale)
     end
   elseif kind == "pet" then
@@ -651,7 +681,7 @@ local function activity(p, top, step)
     line(24, top + 22, 33 + reach, 57, hex("64452f")); line(25, top + 22, 34 + reach, 57, hex("8b6440"))
     for i = -4, 4 do line(34 + reach, 57, 34 + reach + i, 63, (i % 2 == 0) and hex("c9a25a") or hex("8f7038")) end
     line(31 + reach, 58, 37 + reach, 58, hex("b5544c"))
-    stamp(ARM_BENT, 18, top + 19)
+    stamp(sleeve(ARM_BENT, p), 18, top + 19)
     if step == 2 then px(40 + reach, 61, pale); px(42 + reach, 59, pale) end
   else
     return false
@@ -665,6 +695,7 @@ local function draw(p, pose, step)
   local breathe = (pose == "walk") and (step % 2) or ((step == 2 or step == 3) and 1 or 0)
   local drop = sit and 6 or 0
   if p.old and not sit then drop = 2 end
+  if p.small and not sit then drop = 4 end
   local top = 13 + drop + breathe
   local gust = GUST[step + 1]
 
@@ -676,25 +707,24 @@ local function draw(p, pose, step)
 
   -- Far arm, peeking out behind the chest.
   local swing = pose == "walk" and ({ 3, 0, -3, 0 })[step + 1] or 0
-  stamp(ARM, 24 - swing, top + 19, { C = "c", D = "c", c = "c", S = "s", L = "s" })
+  stamp(sleeve(ARM, p), 24 - swing, top + 19, { C = "c", D = "c", c = "c", S = "s", L = "s" })
 
-  local hips = sit and 49 or 47
+  local hips = sit and 49 or (p.small and 51 or 47)
   if sit then
-    stamp(LEGS.sit, 17, 49)
+    stamp(legs("sit", p), 17, 49)
   else
     local name = pose == "walk" and ({ "stepA", "pass", "stepB", "pass" })[step + 1] or "stand"
-    local rows = LEGS[name]
-    stamp(rows, 16, hips)
+    stamp(legs(name, p), 16, hips)
     if p.skirt then
       -- Long skirt or sarong, swaying with each step and the wind.
       local sway = pose == "walk" and ({ 1, 0, -1, 0 })[step + 1] or (gust > 3 and -1 or 0)
-      for j = 0, 12 do
+      for j = 0, p.small and 8 or 12 do
         local half = 6 + j // 4
         local cx = 23 + (j > 6 and sway or 0)
         for i = -half, half do
           local c = pal.P
           if i == -half or i == half - 3 or i == 1 then c = pal.p end
-          if p.old and (j % 4 == 1 or (i + 16) % 5 == 0) then c = pal.p end
+          if (p.old or p.sarong) and (j % 4 == 1 or (i + 16) % 5 == 0) then c = pal.p end
           if j == 12 then c = pal.p end
           px(cx + i, hips + j, c)
         end
@@ -726,10 +756,10 @@ local function draw(p, pose, step)
       for _, d in ipairs(dots) do px(29 + d, top + 30 + i, hex("fff0c4")) end
     end
     line(31, top + 25, 31, top + 39, hex("5a8ac8")); line(22, top + 37, 40, top + 37, hex("5a8ac8"))
-    stamp(ARM_BENT, 19, top + 24)
+    stamp(sleeve(ARM_BENT, p), 19, top + 24)
   elseif not busy then
-    stamp(ARM, 17 + swing, top + 19)
-    if p.carry == "tas" or p.carry == "karung" then
+    stamp(sleeve(ARM, p), 17 + swing, top + 19)
+    if (p.carry == "tas" and not p.satchel) or p.carry == "karung" then
       local hx = 17 + swing
       rect(hx - 1, top + 33, 12, 12, pal.K); rect(hx, top + 34, 10, 10, p.carry == "tas" and hex("e9b95a") or hex("7a5636"))
       rect(hx + 1, top + 37, 8, 3, p.carry == "tas" and hex("c8483c") or hex("a9764c"))
@@ -749,6 +779,13 @@ local function draw(p, pose, step)
   end
   if busy then activity(p, top, step) end
   outline()
+end
+
+if KIT then
+  KIT.extend(HEADS, head, FACES, TORSOS, ACTIVITIES, {
+    px = px, rect = rect, line = line, hex = hex, sleeve = sleeve, stamp = stamp,
+    ARM = ARM, ARM_BENT = ARM_BENT, ARM_UP = ARM_UP, HIJAB = HIJAB, features = features, outline = outline,
+  })
 end
 
 local s = Sprite(48, 64)
@@ -772,7 +809,11 @@ for n, p in ipairs(PEOPLE) do
       if frame > 1 then s:newEmptyFrame(frame) end
       img = Image(48, 64)
       local clothLight = pal.D
-      draw(p, spec[1], step)
+      if KIT and KIT.draw and KIT.draw(p, spec[1], step, pal) then
+        outline()
+      else
+        draw(p, spec[1], step)
+      end
       -- D inside a head grid means the accessory, not the shirt.
       if p.head == "cap" or p.head == "officer" or p.head == "hijab" then
         local top = 13 + ((spec[1] == "sit" or (spec[1] == "act" and p.seated)) and 6 or 0)
@@ -787,4 +828,4 @@ for n, p in ipairs(PEOPLE) do
   end
 end
 s:saveAs(PATH)
-print("made station_npcs.aseprite with " .. frame .. " frames")
+print("made " .. PATH .. " with " .. frame .. " frames")

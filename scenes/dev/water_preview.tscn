@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/station_arunika/exports/station_background_sky.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/environments/station_arunika/exports/station_city_far.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/environments/station_arunika/exports/station_city_mid.png" id="3"]
+[ext_resource type="Shader" path="res://shaders/environment/water_surface.gdshader" id="4"]
+[ext_resource type="Shader" path="res://shaders/environment/water_reflection.gdshader" id="5"]
+
+[sub_resource type="ShaderMaterial" id="water"]
+shader = ExtResource("4")
+shader_parameter/size = Vector2(426, 56)
+
+[sub_resource type="ShaderMaterial" id="mirror"]
+shader = ExtResource("5")
+shader_parameter/size = Vector2(426, 54)
+shader_parameter/squeeze = 1.6
+shader_parameter/gap = 0.0
+shader_parameter/sky_share = 0.0
+shader_parameter/strength = 0.4
+shader_parameter/puddle = false
+shader_parameter/ripple = 1.5
+
+[node name="WaterPreview" type="Node2D"]
+editor_description = "For developers: the two water shaders together, as a later area such as Dermaga Senja would use them. Not part of the game."
+
+[node name="Sky" type="Sprite2D" parent="."]
+texture = ExtResource("1")
+centered = false
+
+[node name="Far" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = ExtResource("2")
+centered = false
+
+[node name="Town" type="Sprite2D" parent="."]
+position = Vector2(-250, -8)
+texture = ExtResource("3")
+centered = false
+
+[node name="Water" type="ColorRect" parent="."]
+material = SubResource("water")
+offset_top = 184.0
+offset_right = 426.0
+offset_bottom = 240.0
+
+[node name="Mirror" type="ColorRect" parent="."]
+z_index = 1
+material = SubResource("mirror")
+offset_top = 186.0
+offset_right = 426.0
+offset_bottom = 240.0

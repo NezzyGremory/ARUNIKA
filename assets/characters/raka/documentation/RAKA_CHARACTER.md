@@ -15,7 +15,8 @@ Referensi visual: `../reference/raka_concept.png`. Jika ada perbedaan, referensi
 | Celana | Jeans biru gelap |
 | Sepatu | Sneakers kasual |
 | Tas | Ransel mahasiswa |
-| Proporsi | Tidak chibi berlebihan. Tanpa kostum alternatif |
+| Proporsi | Tidak chibi berlebihan |
+| Baju rumah | Atas permintaan pemilik proyek (13 Desember 2026): kaos putih, celana pendek hitam, sandal, tanpa tas. `source/raka_santai.aseprite`, dibuat dari `raka.aseprite` oleh `build_santai.lua`; wajah dan rambut sama |
 
 ## Ukuran di game
 

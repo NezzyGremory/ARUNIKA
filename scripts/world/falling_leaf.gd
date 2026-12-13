@@ -18,4 +18,4 @@ func _physics_process(delta: float) -> void:
 	_time += delta
 	position += Vector2(velocity.x + sin(_time * 2.1) * 9.0, velocity.y) * delta
 	if position.y > GROUND or position.x < 0.0:
-		position = Vector2(fposmod(position.x + 540.0, area_width), 30.0)
+		position = Vector2(fposmod(position.x + 540.0, area_width), -6.0)

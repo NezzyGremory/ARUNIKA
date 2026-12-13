@@ -14,7 +14,7 @@ Area pertama: stasiun kecil di kota pesisir Jawa, sore hari.
 |---|---|---|
 | 0-480 | Peron | kereta berhenti, spawn di x = 120, papan nama, papan info, peti yang bisa dilompati |
 | 480-800 | Ruang tunggu | papan jadwal, jam, bangku, tempat sampah |
-| 800-1090 | Kios | Roti Senja, Es Teduh, etalase, meja |
+| 800-1090 | Kios | Roti A, Es Teh Jumbo, etalase, meja |
 | 1090-1340 | Loket | loket tiket, petugas, gerbang |
 | 1340-1536 | Pintu keluar | petunjuk arah, gerbang keluar, trigger di x = 1512 |
 
@@ -50,7 +50,7 @@ ukuran slice berubah, jalankan ulang builder.
 ## Catatan
 
 - Teks dialog dan teks periksa adalah **draf**, silakan diganti.
-- Tujuan pintu keluar (`raka_house_placeholder.tscn`) hanya tempat sementara.
+- Pintu keluar menuju Desa Pendek (`docs/DESA_PENDEK.md`); belum ada jalan kembali.
 - NPC tidak punya fisika sehingga tidak pernah menghalangi; yang jauh dari kamera dijeda.
 - Belum ada suara.
 
@@ -61,9 +61,9 @@ ukuran slice berubah, jalankan ulang builder.
 | Awan bergerak | layer `clouds` di `station_background.aseprite` |
 | Burung, daun gugur, kucing di atas peti, bayangan kaki | `assets/effects/ambience/*.aseprite` (`export.ps1`) |
 | Cahaya lampu, sinar sore, debu cahaya | dibuat builder (node `Effects`) |
-| Gradasi warna sore dan vignette | `assets/effects/ambience/evening.gdshader` (node `Atmosphere` di `game.tscn`) |
+| Cahaya, cuaca, angin | `docs/ENVIRONMENT_RENDERING.md` |
 
-Kekuatan efek diatur di `tools/build_station.gd` (`_effects`) dan parameter shader `glow` / `shade`.
+Kekuatan efek diatur di `tools/build_station.gd` (`_effects`) dan `resources/areas/station_arunika.tres`.
 
 ## Latar kota dan kegiatan warga
 
@@ -92,10 +92,9 @@ Kekuatan efek diatur di `tools/build_station.gd` (`_effects`) dan parameter shad
   Tidak ada yang mondar-mandir atau lewat menembus warung dan orang.
 - Yang berjalan hanya pengelus kucing (`crowd.gd`, baris 14), di ruas yang kosong.
 - Pasangan yang mengobrol berdiri sekitar 26 px dan saling berhadapan. `chatter.gd`
-  menampilkan satu balon pada satu waktu; teksnya ada di `PAIRS`, `ALONE`, `HAGGLE`.
+  menampilkan satu balon pada satu waktu; teksnya ada di `CHATTER_*` pada `tools/build_station.gd`.
 - Kejadian: pengumuman, burung, angin, balon, kucing, tawar-menawar. Cuaca cerah: gerimis
-  dikeluarkan dari `EVENTS` di `station_events.gd`; masukkan `&"rain"` lagi untuk memakainya.
-- Shader layar: `assets/effects/ambience/evening.gdshader` (bloom, cahaya matahari, vignette).
+  tidak ada di `EVENTS` maupun di `weathers` profil stasiun.
 
 ## Kereta dan UI
 
@@ -124,9 +123,21 @@ Kekuatan efek diatur di `tools/build_station.gd` (`_effects`) dan parameter shad
 
 - Di tas, tombol E memakai barang. HP membuka `scripts/ui/phone_ui.gd`; isi chat ada di
   `resources/dialogue/chats/*.tres` (teks sementara). W/S atau A/D memilih chat.
-- Pohon bergoyang lewat `assets/effects/ambience/wind.gdshader`.
+- Pohon bergoyang lewat `shaders/environment/foliage_wind.gdshader`.
 - `scripts/world/cast_shadows.gd` (node `Shadows`) menggambar bayangan dari bentuk asli tiap benda.
   Bercak `GroundShadows` tidak digambar lagi, hanya dipakai untuk meredupkan orang di bawah pohon.
 - Bayangan: dua lapisan `Node2D` (`Buildings` pucat, `Figures` lebih gelap). Jangan pakai
   `CanvasGroup`: di renderer Compatibility peron jadi keputihan.
 - Plang roti diubah lewat `source/rename_bread_sign.lua`. Wallpaper HP: `assets/ui/phone/build_wallpaper.lua`.
+
+## Sistem bersama
+
+- Interaksi, orang, dan suasana dijelaskan di `docs/WORLD_SYSTEMS.md`.
+- Umbul-umbul (`PENNANTS`) dibuat `source/build_umbul.lua`; spanduk batik dan umbul bergerak lewat
+  `cloth_sway.gdshader`, kota di kejauhan memakai `background_haze.gdshader`.
+- Warga mudik (`TRAVELLERS`) berhenti sebentar di tempat kosong, lalu jalan lagi.
+- Dari rumah Raka orang bisa kembali ke stasiun (`SpawnPoints/FromHouse`); kereta tidak datang lagi.
+- Lampu malam (`LIGHTS`), genangan (`PUDDLES`), dan warna jendela (`TOWN_PANES`, `BOOTH_PANES`)
+  diatur di `tools/build_station.gd`. Hanya lampu `OLD_LAMP` yang berkedip.
+- Pengelus kucing, warga mudik, dan merpati masuk dan keluar lewat tepi layar, tidak pernah muncul
+  di tengah pandangan. Kucing berlari pulang ke petinya sesudah mengejar wirog.

@@ -4,6 +4,9 @@ extends AnimatedSprite2D
 ## [animation, seconds]
 const ROUTINE := [[&"sleep", 7.0], [&"sit", 5.0], [&"lick", 4.0], [&"sit", 3.0], [&"stretch", 2.4]]
 
+## The spot to stroke this cat from; empty for a cat that is only looked at.
+@export var pet_spot: NodePath = ^"../../Interactables/PetCat"
+
 var _step: int = 0
 var _left: float = 0.0
 
@@ -18,6 +21,9 @@ func _ready() -> void:
 	_purr.volume_db = -12.0
 	add_child(_purr)
 	visibility_changed.connect(_on_visibility_changed)
+	var pet := get_node_or_null(pet_spot) as Interactable
+	if pet:
+		pet.opened.connect(func(_visitor: Node2D) -> void: interacted())
 
 
 ## Raka strokes it: it wakes, washes happily and shows it.
@@ -50,9 +56,9 @@ func interacted() -> void:
 
 ## Away chasing a rat, it cannot be stroked.
 func _on_visibility_changed() -> void:
-	var pet := get_node_or_null("../../Interactables/PetCat") as Area2D
+	var pet := get_node_or_null(pet_spot) as Interactable
 	if pet:
-		pet.set_deferred("monitorable", visible)
+		pet.enabled = visible
 
 
 func _physics_process(delta: float) -> void:

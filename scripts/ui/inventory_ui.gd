@@ -4,8 +4,9 @@ extends CanvasLayer
 const ITEMS := "res://resources/items/"
 const ICONS := "res://assets/ui/items/items.png"
 const STARTING: Array[String] = ["laptop", "hp", "roti", "air", "charger", "dompet", "baju"]
+const ShopPoint := preload("res://scripts/interaction/shop_point.gd")
 const COLUMNS := 4
-const SLOT := 26.0
+const SLOT := 23.0
 
 var money: int = 500000
 ## Item file name -> how many, in the order they were picked up.
@@ -117,15 +118,16 @@ func _set_open(open: bool) -> void:
 		_refresh()
 
 
-## A stall sells on the second press: the first line is the offer.
-func _on_message_opened(text: String) -> void:
-	var seller := _interactor.reading()
-	if seller == null or not seller.has_meta("sells") or seller.extra_lines.is_empty() or text != seller.extra_lines[0]:
+## A shop sells on the second press: the first line is the offer.
+func _on_message_opened(_text: String) -> void:
+	var shop := _interactor.reading() as ShopPoint
+	if shop == null:
 		return
-	var price: int = seller.get_meta("price")
-	if money >= price:
-		money -= price
-		add_item(seller.get_meta("sells"))
+	if _interactor.line_index() == 0 and money < shop.price:
+		_interactor.continue_with(PackedStringArray([shop.refusal]))
+	elif _interactor.line_index() == 1 and money >= shop.price:
+		money -= shop.price
+		add_item(shop.item)
 
 
 func _item(id: String) -> Resource:
@@ -235,11 +237,11 @@ func _refresh() -> void:
 		var cell := AtlasTexture.new()
 		cell.atlas = sheet
 		cell.region = Rect2(int(_item(id).get("icon")) * 16, 0, 16, 16)
-		_slots.add_child(PixelStyle.picture(cell, Rect2(at + Vector2(4, 4), Vector2(16, 16))))
+		_slots.add_child(PixelStyle.picture(cell, Rect2(at + Vector2(3, 3), Vector2(16, 16))))
 		if _owned[id] > 1:
 			var count := PixelStyle.text(Label.new())
 			count.text = str(_owned[id])
-			count.position = at + Vector2(16, 12)
+			count.position = at + Vector2(14, 10)
 			_slots.add_child(count)
 		if index == _picked:
 			_cursor.position = at

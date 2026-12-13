@@ -3,11 +3,14 @@ extends CanvasLayer
 
 ## Characters revealed per second.
 const TYPE_SPEED := 70.0
+## Seconds of breath after a comma or the end of a sentence.
+const BREATH := 0.22
 
 var _target: Interactable
 var _reading: bool = false
 var _shown: float = 0.0
 var _clock: float = 0.0
+var _breath: float = 0.0
 
 var _portrait: TextureRect
 var _name_plate: PanelContainer
@@ -28,10 +31,23 @@ func _process(delta: float) -> void:
 	if not _reading:
 		return
 	_clock += delta
-	_shown += delta * TYPE_SPEED
+	_breath -= delta
+	if _breath <= 0.0:
+		_reveal(delta * TYPE_SPEED)
 	_text.visible_characters = int(_shown)
 	_arrow.visible = int(_shown) >= _text.text.length()
 	_arrow.position.y = 32.0 + float(int(_clock * 3.0) % 2)
+
+
+## Shows some more letters, stopping for breath where a speaker would.
+func _reveal(letters: float) -> void:
+	var before := int(_shown)
+	_shown += letters
+	for i in range(before, mini(int(_shown), _text.text.length() - 1)):
+		if _text.text[i] in ",.?!" and _text.text[i + 1] == " ":
+			_shown = i + 1.0
+			_breath = BREATH
+			return
 
 
 func set_target(target: Interactable) -> void:
@@ -43,6 +59,7 @@ func set_target(target: Interactable) -> void:
 func show_message(speaker: String, text: String, portrait: Texture2D = null) -> void:
 	_reading = true
 	_shown = 0.0
+	_breath = 0.0
 	_text.visible_characters = 0
 	_text.text = text
 	_name.text = speaker if speaker else "Raka"

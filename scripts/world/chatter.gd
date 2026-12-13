@@ -8,31 +8,18 @@ const FLOOR := 192.0
 ## How far from the middle of the screen a speaker may be.
 const NEAR := 170.0
 const WRAP := 96.0
-## Two people closer than this are having a chat.
-const TOGETHER := 32.0
 
-## Each talk is lines said in turn by two people.
-const PAIRS := [
-	["Panas pol yo dino iki.", "Iyo, enake ngombe es."],
-	["Wis mangan durung?", "Durung, pengin tauto."],
-	["Sepure telat maneh?", "Ora, pas kok. Tumben."],
-	["Balik kapan, Mas?", "Nunggu gajian sik, hehe."],
-	["Anakmu wis kelas piro?", "Wis SMA. Cepet banget, yo."],
-	["Lombok mundhak maneh.", "Walah, sambele dikurangi wae."],
-	["Mengko mampir omah, yo.", "Siap. Teh angete ojo lali!"],
-]
-const ALONE := [
-	"Aduh, sandalku mana tadi...",
-	"Hmm, bau rotinya enak.",
-	"Oleh-olehe ojo nganti lali.",
-	"Sinyale ilang maneh, ik.",
-]
-const HAGGLE := [
-	"Larang men, Bu? Kurangi sithik.",
-	"Waduh, wis pas iki, Jeng.",
-	"Tuku telu, telulas ewu yo?",
-	"Yo wis, nggo langganan.",
-]
+## What people say here, set by the area. Each talk is lines said in turn by two people.
+@export var pairs: Array = []
+## Muttered by someone with nobody beside them.
+@export var alone: Array = []
+@export var haggling: Array = []
+## Node name of the left one of a pair -> their own talks, in place of `pairs`.
+@export var own_talks: Dictionary = {}
+## Two people closer than this are having a chat.
+@export var together: float = 32.0
+## Seconds of quiet between one talk and the next, shortest and longest.
+@export var every: Vector2 = Vector2(9.0, 16.0)
 
 ## Who takes part in the current talk.
 var speakers: Array[Node2D] = []
@@ -42,10 +29,13 @@ var _left: float = 0.0
 var _wait: float = 6.0
 var _bubble: Node2D
 var _random := RandomNumberGenerator.new()
+var _unshaded := CanvasItemMaterial.new()
 
 
 func _ready() -> void:
 	_random.randomize()
+	# Speech is for the player to read, so the night does not darken it.
+	_unshaded.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 
 
 func is_talking() -> bool:
@@ -57,7 +47,7 @@ func haggle() -> void:
 	var buyer := get_node_or_null("../NPCs/Buyer") as Node2D
 	var seller := get_node_or_null("../NPCs/Vendor") as Node2D
 	if buyer and seller:
-		_say([buyer, seller], HAGGLE)
+		_say([buyer, seller], haggling)
 
 
 ## People standing together near the middle of the screen start talking, if nobody
@@ -68,20 +58,25 @@ func start_random() -> void:
 	var camera := get_viewport().get_camera_2d()
 	var centre := camera.get_screen_center_position().x if camera else 213.0
 	var near: Array[Node2D] = []
-	for person: Node2D in get_node("../NPCs").get_children():
+	var people := get_node_or_null("../NPCs")
+	if people == null:
+		return
+	for person: Node2D in people.get_children():
 		# People with their own conversation keep quiet, so bubbles never hide a prompt.
-		if absf(person.global_position.x - centre) < NEAR and not person.has_node("Talk"):
+		if person.visible and absf(person.global_position.x - centre) < NEAR and not person.has_node("Talk"):
 			near.append(person)
-	var pairs: Array = []
+	var couples: Array = []
 	for first in near:
 		for other in near:
 			var gap := other.position.x - first.position.x
-			if gap > 0.0 and gap <= TOGETHER:
-				pairs.append([first, other])
-	if not pairs.is_empty():
-		_say(pairs[_random.randi() % pairs.size()], PAIRS[_random.randi() % PAIRS.size()])
-	elif not near.is_empty():
-		_say([near[_random.randi() % near.size()]], [ALONE[_random.randi() % ALONE.size()]])
+			if gap > 0.0 and gap <= together:
+				couples.append([first, other])
+	if not couples.is_empty() and not pairs.is_empty():
+		var couple: Array = couples[_random.randi() % couples.size()]
+		var talks: Array = own_talks.get(str((couple[0] as Node).name), pairs)
+		_say(couple, talks[_random.randi() % talks.size()])
+	elif not near.is_empty() and not alone.is_empty():
+		_say([near[_random.randi() % near.size()]], [alone[_random.randi() % alone.size()]])
 
 
 func hush() -> void:
@@ -97,7 +92,7 @@ func _process(delta: float) -> void:
 	if not is_talking():
 		_wait -= delta
 		if _wait <= 0.0:
-			_wait = _random.randf_range(9.0, 16.0)
+			_wait = _random.randf_range(every.x, every.y)
 			start_random()
 		return
 	_left -= delta
@@ -113,7 +108,7 @@ func _process(delta: float) -> void:
 		return
 	_bubble.position.x = roundf(speaker.position.x)
 	# Nothing competes with a real conversation.
-	var interactor := get_tree().root.find_child("InteractionArea", true, false) as Interactor
+	var interactor := get_tree().get_first_node_in_group(&"interactor") as Interactor
 	_bubble.visible = interactor == null or not interactor.is_reading()
 
 
@@ -141,11 +136,14 @@ func _show_line() -> void:
 	_drop_bubble()
 	_left = LINE_TIME
 	_bubble = Node2D.new()
+	_bubble.material = _unshaded
 	var box := PanelContainer.new()
 	box.add_theme_stylebox_override("panel", PixelStyle.box("bubble", 4, Vector4(5, 2, 5, 3)))
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.use_parent_material = true
 	var text := PixelStyle.text(Label.new(), PixelStyle.INK, false)
 	text.name = "Text"
+	text.use_parent_material = true
 	text.text = _lines[_index]
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var width := text.get_theme_font("font").get_string_size(text.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x

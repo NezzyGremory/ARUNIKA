@@ -2,8 +2,6 @@ extends CanvasLayer
 ## Raka's card with the place and time, station announcements at the side, and the key
 ## shortcuts in the bottom right corner.
 
-## Real seconds per minute on the station clock.
-const SECONDS_PER_MINUTE := 2.0
 const NOTICE_TIME := 4.5
 const SCREEN := Vector2(426, 240)
 ## Width of the boxes at the right edge.
@@ -17,7 +15,6 @@ const SHORTCUTS := [
 	["Aksi", ["E", &"interact"]],
 ]
 
-var _minutes: float = 16.0 * 60.0 + 12.0
 var _notice_left: float = 0.0
 
 var _card: NinePatchRect
@@ -38,9 +35,6 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	_minutes += delta / SECONDS_PER_MINUTE
-	var now := int(_minutes) % (24 * 60)
-	_clock.text = "%02d:%02d" % [floori(now / 60.0), now % 60]
 	for action: StringName in _caps:
 		(_caps[action] as Control).self_modulate = PixelStyle.GOLD if Input.is_action_pressed(action) else Color.WHITE
 	if _notice_left > 0.0:
@@ -48,6 +42,10 @@ func _process(delta: float) -> void:
 		_notice.modulate.a = minf(1.0, _notice_left * 2.0)
 		if _notice_left <= 0.0:
 			_notice.hide()
+
+
+func show_time(hour: int, minute: int) -> void:
+	_clock.text = "%02d:%02d" % [hour, minute]
 
 
 func notice(text: String) -> void:
@@ -142,7 +140,6 @@ func _build_card() -> void:
 	_clock.name = "Clock"
 	_clock.position = Vector2(52, 2)
 	_card.add_child(_clock)
-	_process(0.0)
 
 
 func _build_notice() -> void:

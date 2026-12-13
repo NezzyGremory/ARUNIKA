@@ -106,7 +106,13 @@ func play(world: Node2D) -> void:
 	_walker.centered = sprite.centered
 	_walker.position = Vector2(236, 0)
 
+	# The stage covers the town completely, so drawing it would only cost time.
+	var town: Array[Node] = [area, player, world.get_node("Atmosphere")]
+	for part in town:
+		part.set("visible", false)
 	await _in_the_train()
+	for part in town:
+		part.set("visible", true)
 	await _off_the_train(player, ui, area, sprite)
 
 	ui.call("hide_message")
@@ -412,7 +418,9 @@ func _sound(file: String, volume: float, loop: bool) -> AudioStreamPlayer:
 	var player := AudioStreamPlayer.new()
 	player.stream = wav
 	player.volume_db = volume
-	add_child(player)
+	if file == "music":
+		player.name = "Music"
+	add_child(player, true)
 	return player
 
 

@@ -1,46 +1,87 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/environments/station_arunika/exports/station_background_sky.png" id="1_tjas4"]
-[ext_resource type="Texture2D" path="res://assets/environments/station_arunika/exports/station_background_clouds.png" id="2_wbfen"]
-[ext_resource type="Texture2D" path="res://assets/environments/station_arunika/exports/station_city_far.png" id="3_wek4b"]
-[ext_resource type="Texture2D" path="res://assets/environments/station_arunika/exports/station_city_mid.png" id="4_le0bl"]
+[ext_resource type="Texture2D" path="res://assets/environments/station_arunika/exports/station_background_sky.png" id="1_le0bl"]
+[ext_resource type="Shader" path="res://shaders/environment/sky_light.gdshader" id="2_fri5l"]
+[ext_resource type="Texture2D" path="res://assets/environments/station_arunika/exports/station_background_clouds.png" id="3_0ksve"]
+[ext_resource type="Shader" path="res://shaders/environment/background_haze.gdshader" id="4_q5lpx"]
+[ext_resource type="Texture2D" path="res://assets/environments/station_arunika/exports/station_city_far.png" id="5_67tpf"]
+[ext_resource type="Shader" path="res://shaders/lighting/window_glow.gdshader" id="6_q4sow"]
+[ext_resource type="Texture2D" path="res://assets/environments/station_arunika/exports/station_city_mid.png" id="7_5o7ka"]
 
-[node name="Background" type="Node2D" unique_id=622423118]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ci2cq"]
+shader = ExtResource("2_fri5l")
+shader_parameter/size = Vector2(512, 240)
+shader_parameter/horizon = null
+shader_parameter/glow_from = null
+shader_parameter/glow_to = null
+shader_parameter/level = null
+shader_parameter/density = null
+shader_parameter/star = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_drd0p"]
+shader = ExtResource("4_q5lpx")
+shader_parameter/haze = null
+shader_parameter/amount = null
+shader_parameter/from_row = null
+shader_parameter/to_row = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pc6c0"]
+shader = ExtResource("6_q4sow")
+shader_parameter/level = null
+shader_parameter/ambient = null
+shader_parameter/lights = PackedColorArray(0.95686275, 0.83137256, 0.57254905, 1, 0.9490196, 0.8352941, 0.5411765, 1, 1, 0.9529412, 0.76862746, 1, 0.95686275, 0.9098039, 0.6901961, 1)
+shader_parameter/light_count = 4
+shader_parameter/panes = PackedColorArray(0.23137255, 0.2901961, 0.4, 1, 0.3647059, 0.41568628, 0.5019608, 1, 0.29803923, 0.34117648, 0.42352942, 1, 0.37254903, 0.4509804, 0.5803922, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+shader_parameter/pane_count = 4
+shader_parameter/lit = null
+shader_parameter/houses = PackedFloat32Array(0, 148, 255, 352, 480, 575, 726, 855, 964, 0, 0, 0)
+shader_parameter/house_count = 9
+shader_parameter/at_home = null
+
+[node name="Background" type="Node2D" unique_id=1117804670]
 z_index = -10
 
-[node name="Sky" type="Parallax2D" parent="." unique_id=1961716413]
+[node name="Sky" type="Parallax2D" parent="." unique_id=50951915]
 scroll_scale = Vector2(0, 1)
 repeat_size = Vector2(512, 0)
 repeat_times = 5
 
-[node name="Art" type="Sprite2D" parent="Sky" unique_id=881027362]
-texture = ExtResource("1_tjas4")
+[node name="Art" type="Sprite2D" parent="Sky" unique_id=1619574304]
+texture = ExtResource("1_le0bl")
 centered = false
 
-[node name="Clouds" type="Parallax2D" parent="." unique_id=1981831232]
+[node name="SkyLight" type="ColorRect" parent="Sky" unique_id=488219715 groups=["sky_light"]]
+material = SubResource("ShaderMaterial_ci2cq")
+offset_right = 512.0
+offset_bottom = 240.0
+mouse_filter = 2
+
+[node name="Clouds" type="Parallax2D" parent="." unique_id=1547305189 groups=["clouds"]]
 scroll_scale = Vector2(0.08, 1)
 repeat_size = Vector2(512, 0)
 autoscroll = Vector2(-3, 0)
 repeat_times = 5
 
-[node name="Art" type="Sprite2D" parent="Clouds" unique_id=1171470661]
-texture = ExtResource("2_wbfen")
+[node name="Art" type="Sprite2D" parent="Clouds" unique_id=1342069130]
+texture = ExtResource("3_0ksve")
 centered = false
 
-[node name="Far" type="Parallax2D" parent="." unique_id=1484343398]
+[node name="Far" type="Parallax2D" parent="." unique_id=2118673671]
 scroll_scale = Vector2(0.2, 1)
 repeat_size = Vector2(1024, 0)
 repeat_times = 3
 
-[node name="Art" type="Sprite2D" parent="Far" unique_id=1209430851]
-texture = ExtResource("3_wek4b")
+[node name="Art" type="Sprite2D" parent="Far" unique_id=964716100]
+material = SubResource("ShaderMaterial_drd0p")
+texture = ExtResource("5_67tpf")
 centered = false
 
-[node name="Mid" type="Parallax2D" parent="." unique_id=2135781677]
+[node name="Mid" type="Parallax2D" parent="." unique_id=102719621]
 scroll_scale = Vector2(0.5, 1)
 repeat_size = Vector2(1024, 0)
 repeat_times = 3
 
-[node name="Art" type="Sprite2D" parent="Mid" unique_id=713999002]
-texture = ExtResource("4_le0bl")
+[node name="Art" type="Sprite2D" parent="Mid" unique_id=788315128]
+material = SubResource("ShaderMaterial_pc6c0")
+texture = ExtResource("7_5o7ka")
 centered = false

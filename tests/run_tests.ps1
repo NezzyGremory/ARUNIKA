@@ -8,11 +8,21 @@ if (-not (Test-Path $Godot)) {
 }
 $project = Split-Path $PSScriptRoot -Parent
 
-$output = & $Godot --headless --path $project --import
+$output = & $Godot --headless --path $project --import 2>&1 | ForEach-Object { "$_" }
 $importCode = $LASTEXITCODE
-$output += & $Godot --headless --path $project --fixed-fps 60 --script res://tests/test_runner.gd
+$output += & $Godot --headless --path $project --fixed-fps 60 --script res://tests/test_runner.gd 2>&1 | ForEach-Object { "$_" }
 $testCode = $LASTEXITCODE
-$output += & $Godot --headless --path $project --fixed-fps 60 --script res://tests/test_station.gd
+$output += & $Godot --headless --path $project --fixed-fps 60 --script res://tests/test_station.gd 2>&1 | ForEach-Object { "$_" }
+if ($LASTEXITCODE -ne 0) { $testCode = $LASTEXITCODE }
+$output += & $Godot --headless --path $project --fixed-fps 60 --script res://tests/test_world_system.gd 2>&1 | ForEach-Object { "$_" }
+if ($LASTEXITCODE -ne 0) { $testCode = $LASTEXITCODE }
+$output += & $Godot --headless --path $project --fixed-fps 60 --script res://tests/test_environment.gd 2>&1 | ForEach-Object { "$_" }
+if ($LASTEXITCODE -ne 0) { $testCode = $LASTEXITCODE }
+$output += & $Godot --headless --path $project --fixed-fps 60 --script res://tests/test_desa_pendek.gd 2>&1 | ForEach-Object { "$_" }
+if ($LASTEXITCODE -ne 0) { $testCode = $LASTEXITCODE }
+$output += & $Godot --headless --path $project --fixed-fps 60 --script res://tests/test_night.gd 2>&1 | ForEach-Object { "$_" }
+if ($LASTEXITCODE -ne 0) { $testCode = $LASTEXITCODE }
+$output += & $Godot --headless --path $project --fixed-fps 60 --script res://tests/test_school.gd 2>&1 | ForEach-Object { "$_" }
 if ($LASTEXITCODE -ne 0) { $testCode = $LASTEXITCODE }
 $output
 

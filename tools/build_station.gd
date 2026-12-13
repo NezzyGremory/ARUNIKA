@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://tools/area_builder.gd"
 ## Builds the Station Arunika scenes from the layout below.
 ##   godot --headless --path . --script res://tools/build_station.gd -- [--blockout] [--force]
 ## It overwrites the four station scenes, so it asks for --force once they exist:
@@ -7,8 +7,6 @@ extends SceneTree
 const DIR := "res://scenes/areas/station_arunika/"
 const EXPORTS := "res://assets/environments/station_arunika/exports/"
 const WIDTH := 1536
-const FLOOR := 192.0
-const AMBIENCE := "res://assets/effects/ambience/"
 const SHEETS: Array[String] = ["station_buildings", "station_props", "station_signage", "station_extras", "station_trees"]
 
 ## name -> [size, blockout colour]. Art slices in Aseprite use the same names and sizes.
@@ -64,6 +62,7 @@ const EXAMINE := [
 	["InfoBoard", 392, "Baca papan", "'Selamat datang di Stasiun Arunika.' Hehe, disambut papan doang."],
 	["ScheduleBoard", 560, "Periksa jadwal", "Keretanya cuma dikit sehari. Yang terakhir berangkat sebelum maghrib."],
 	["Clock", 640, "Lihat jam", "Baru jam empat lewat dikit. Sorenya masih anget."],
+	["Bench", 700, "Lihat bangku", "Penuh bangkunya. Ya udah, berdiri aja."],
 	["TrashBin", 752, "Periksa", "Bungkus Roti A numpuk. Laku banget kayaknya."],
 	["DisplayCase", 944, "Lihat etalase", "Rotinya masih ngebul. Wanginya bikin laper."],
 	["TicketInfo", 1112, "Baca informasi", "'Antre di loket, siapkan uang pas.' Dari dulu ya gitu."],
@@ -99,16 +98,79 @@ const PEOPLE := [
 		"Siji ya, Mas. Iki, matur nuwun."], "fan"],
 ]
 
+## Seller -> [prompt, item file, price].
+const OFFERS := {
+	"Vendor": ["Beli roti", "roti", 5000],
+	"MegonoSeller": ["Beli nasi megono", "nasi_megono", 8000],
+}
+
+## Small talk. Each is lines said in turn by two people.
+const CHATTER_PAIRS := [
+	["Panas pol yo dino iki.", "Iyo, enake ngombe es."],
+	["Wis mangan durung?", "Durung, pengin tauto."],
+	["Sepure telat maneh?", "Ora, pas kok. Tumben."],
+	["Balik kapan, Mas?", "Nunggu gajian sik, hehe."],
+	["Anakmu wis kelas piro?", "Wis SMA. Cepet banget, yo."],
+	["Lombok mundhak maneh.", "Walah, sambele dikurangi wae."],
+	["Mengko mampir omah, yo.", "Siap. Teh angete ojo lali!"],
+]
+const CHATTER_ALONE := [
+	"Aduh, sandalku mana tadi...",
+	"Hmm, bau rotinya enak.",
+	"Oleh-olehe ojo nganti lali.",
+	"Sinyale ilang maneh, ik.",
+]
+const CHATTER_HAGGLING := [
+	"Larang men, Bu? Kurangi sithik.",
+	"Waduh, wis pas iki, Jeng.",
+	"Tuku telu, telulas ewu yo?",
+	"Yo wis, nggo langganan.",
+]
+
+const ANNOUNCEMENTS: PackedStringArray = [
+	"Perhatian: barang bawaan mohon dijaga masing-masing.",
+	"Loket melayani sampai sore. Siapkan uang pas.",
+	"Harap berdiri di belakang garis kuning.",
+]
+
+## Who passes through once: see travellers.gd.
+const TRAVELLERS := [
+	[0, -30.0, 1566.0, 27.0, "Akhire tekan omah juga, Mas...", [372.0, 1040.0]],
+	[1, 1566.0, -30.0, 24.0, "Ibu mesti seneng tak gawakke oleh-oleh.", [1150.0, 730.0, 280.0]],
+	[2, -30.0, 1566.0, 20.0, "Alon-alon, sing penting tekan.", [230.0, 730.0, 1150.0]],
+]
+## [picture, pole x] of the festival pennants: they frame the bread stall and the way out.
+const PENNANTS := [["umbul_a", 836], ["umbul_b", 954], ["umbul_b", 1120], ["umbul_a", 1432]]
+
+## Palette colours of dark glass that lights up at night.
+const TOWN_PANES: Array[Color] = [Color("3b4a66"), Color("5d6a80"), Color("4c576c"), Color("5f7394")]
+const BOOTH_PANES: Array[Color] = [Color("8fb6bd"), Color("c4dcd6")]
+## Left edge of each house in the town picture.
+const TOWN_HOUSES := [0, 148, 255, 352, 480, 575, 726, 855, 964]
+const SHINING := ["waiting_hall", "ticket_booth", "bread_stall", "drink_stall", "lamp"]
+## [name, place, radius, strength] of every light that shines on people and walls at night.
+const LIGHTS := [
+	["Lamp1", Vector2(24, 121), 84, 1.35], ["Lamp2", Vector2(348, 121), 84, 0.95], ["Lamp3", Vector2(468, 121), 84, 1.35],
+	["Lamp4", Vector2(816, 121), 84, 1.35], ["Lamp5", Vector2(1064, 121), 84, 1.35], ["Lamp6", Vector2(1352, 121), 84, 0.90],
+	["Newsstand", Vector2(184, 150), 60, 0.90], ["Hall1", Vector2(584, 146), 76, 1.20], ["Hall2", Vector2(700, 146), 76, 1.20],
+	["Bread", Vector2(888, 150), 66, 1.27], ["Drinks", Vector2(1000, 154), 60, 1.20], ["Tickets", Vector2(1184, 150), 76, 1.27],
+	["Megono", Vector2(1350, 152), 66, 1.05], ["WayOut", Vector2(1480, 146), 76, 1.20],
+]
+const OLD_LAMP := "Lamp5"
+## [left edge, width] of the puddles, where nobody stands.
+const PUDDLES: Array[Vector2] = [Vector2(92, 46), Vector2(300, 38), Vector2(462, 54), Vector2(730, 40), Vector2(1036, 50), Vector2(1218, 44), Vector2(1420, 40)]
+
 ## Trunk x of the wide banyans.
 const BANYANS := [236, 1244]
 ## [piece, trunk x]. Each one shades the platform beneath it.
 const TREES := [["tree_a", 52], ["tree_b", 428], ["tree_a", 806], ["tree_b", 1086], ["tree_a", 1384]]
 
 var _blockout := false
-var _slices := {}
 
 
 func _init() -> void:
+	scenes = DIR
+	exports = EXPORTS
 	var args := OS.get_cmdline_user_args()
 	_blockout = "--blockout" in args
 	if ResourceLoader.exists(DIR + "station_arunika.tscn") and not "--force" in args:
@@ -124,42 +186,6 @@ func _init() -> void:
 	ok = _save(_station(), "station_arunika") and ok
 	print("STATION=", "OK" if ok else "FAILED")
 	quit(0 if ok else 1)
-
-
-func _save(node: Node, file: String) -> bool:
-	for child in node.find_children("*", "", true, false):
-		# Children of instanced scenes already belong to their own scene.
-		if child.owner == null:
-			child.owner = node
-	var packed := PackedScene.new()
-	var error := packed.pack(node)
-	if error == OK:
-		error = ResourceSaver.save(packed, DIR + file + ".tscn")
-	node.free()
-	return error == OK
-
-
-func _load_slices(sheet: String) -> void:
-	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(EXPORTS + sheet + ".json"))
-	var texture := load(EXPORTS + sheet + ".png") as Texture2D
-	for slice: Dictionary in data["meta"]["slices"]:
-		var box: Dictionary = slice["keys"][0]["bounds"]
-		_slices[slice["name"]] = [texture, Rect2(box["x"], box["y"], box["w"], box["h"])]
-
-
-func _node(type: Node, node_name: String, parent: Node = null) -> Node:
-	type.name = node_name
-	if parent:
-		parent.add_child(type, true)
-	return type
-
-
-func _box(parent: Node, node_name: String, rect: Rect2, colour: Color) -> Polygon2D:
-	var polygon := _node(Polygon2D.new(), node_name, parent) as Polygon2D
-	polygon.color = colour
-	polygon.polygon = PackedVector2Array([rect.position, Vector2(rect.end.x, rect.position.y),
-		rect.end, Vector2(rect.position.x, rect.end.y)])
-	return polygon
 
 
 ## A scenery piece standing on (x, bottom): art if built, else a placeholder block.
@@ -198,12 +224,21 @@ func _background() -> Node:
 			var sprite := _node(Sprite2D.new(), "Art", layer) as Sprite2D
 			sprite.texture = load(EXPORTS + ("station_city_%s.png" if town else "station_background_%s.png") % spec[0])
 			sprite.centered = false
+			if spec[0] == "far":
+				var air := ShaderMaterial.new()
+				air.shader = load("res://shaders/environment/background_haze.gdshader") as Shader
+				sprite.material = air
+			elif spec[0] == "mid":
+				sprite.material = _window_glow(TOWN_PANES, TOWN_HOUSES)
+			else:
+				_rect(layer, "SkyLight", Rect2(0, 0, 512, 240), "environment/sky_light").add_to_group(&"sky_light", true)
 	if not _blockout:
 		var clouds := _node(Parallax2D.new(), "Clouds", root) as Parallax2D
 		clouds.scroll_scale = Vector2(0.08, 1.0)
 		clouds.repeat_size = Vector2(512, 0)
 		clouds.repeat_times = 5
 		clouds.autoscroll = Vector2(-3, 0)
+		clouds.add_to_group(&"clouds", true)
 		var art := _node(Sprite2D.new(), "Art", clouds) as Sprite2D
 		art.texture = load(EXPORTS + "station_background_clouds.png")
 		art.centered = false
@@ -217,26 +252,10 @@ func _interactables() -> Node:
 		var point := _interactable(root, spec[0], spec[2], spec[3])
 		point.position = Vector2(spec[1], FLOOR)
 	# The cat on its crate, within reach from the platform below. Effects never collide,
-	# so the spot to stroke it lives here and passes the word on.
+	# so the spot to stroke it lives here; the cat listens for it.
 	var pet := _interactable(root, "PetCat", "Elus kucing", "Pus, pus... sini. Ih, alus banget bulumu.")
 	pet.position = Vector2(444, FLOOR)
-	pet.set_meta("tells", NodePath("../../Effects/Cat"))
 	return root
-
-
-func _interactable(parent: Node, node_name: String, prompt: String, message: String) -> Interactable:
-	var point := _node(Interactable.new(), node_name, parent) as Interactable
-	point.collision_layer = 4
-	point.collision_mask = 0
-	point.monitoring = false
-	point.prompt_text = prompt
-	point.message = message
-	var shape := _node(CollisionShape2D.new(), "Range", point) as CollisionShape2D
-	var rectangle := RectangleShape2D.new()
-	rectangle.size = Vector2(24, 28)
-	shape.shape = rectangle
-	shape.position = Vector2(0, -14)
-	return point
 
 
 ## Frames per second of each design's activity, in sheet row order.
@@ -244,24 +263,6 @@ const ACT_SPEEDS: Array[float] = [1.2, 2.5, 1.4, 1.0, 6.0, 1.2, 1.0, 2.5, 4.0,
 		1.0, 3.0, 1.0, 1.2, 1.0, 3.5, 1.0, 1.0, 1.0, 1.4, 1.0, 1.0, 1.0]
 ## Sheet row only the cat visitor wears.
 const VISITOR_ROW := 14
-
-
-## idle, walk, sit and act, four frames of 48x64 each, one row per person.
-func _person_frames(row: int) -> SpriteFrames:
-	var sheet := load(EXPORTS + "station_npcs.png") as Texture2D
-	var frames := SpriteFrames.new()
-	frames.remove_animation(&"default")
-	var column := 0
-	for spec: Array in [[&"idle", 4, 2.6], [&"walk", 4, 6.0], [&"sit", 4, 1.6], [&"act", 4, ACT_SPEEDS[row]]]:
-		frames.add_animation(spec[0])
-		frames.set_animation_speed(spec[0], spec[2])
-		for i: int in spec[1]:
-			var texture := AtlasTexture.new()
-			texture.atlas = sheet
-			texture.region = Rect2(column * 48, row * 64, 48, 64)
-			frames.add_frame(spec[0], texture)
-			column += 1
-	return frames
 
 
 func _npcs() -> Node:
@@ -281,22 +282,15 @@ func _npcs() -> Node:
 			_box(person, "Body", Rect2(-8, -46, 16, 46), Color("b0617a"))
 		else:
 			if not cache.has(spec[2]):
-				cache[spec[2]] = _person_frames(spec[2])
+				cache[spec[2]] = _look(spec[2])
 			var sprite := _node(AnimatedSprite2D.new(), "Sprite", person) as AnimatedSprite2D
 			sprite.sprite_frames = cache[spec[2]]
 			sprite.position = Vector2(0, -32)
 		if spec[7] == "smoke":
 			_smoke(person, "Smoke", Vector2(10, -33))
 		if spec[5] != "":
-			var talk := _interactable(person, "Talk", "Bicara", spec[6][0])
-			if spec[0] == "MegonoSeller":
-				talk.prompt_text = "Beli nasi megono"
-				talk.set_meta("sells", "nasi_megono")
-				talk.set_meta("price", 8000)
-			if spec[0] == "Vendor":
-				talk.prompt_text = "Beli roti"
-				talk.set_meta("sells", "roti")
-				talk.set_meta("price", 5000)
+			var offer: Array = OFFERS.get(spec[0], ["Bicara", "", 0])
+			var talk := _interactable(person, "Talk", offer[0], spec[6][0], offer[1], offer[2])
 			talk.speaker_name = spec[5]
 			talk.extra_lines = PackedStringArray((spec[6] as Array).slice(1))
 	return root
@@ -352,6 +346,7 @@ func _ground(parent: Node) -> void:
 func _station() -> Node:
 	var root := _node(Area.new(), "StationArunika") as Area
 	root.bounds = Rect2(0, 0, WIDTH, 240)
+	root.profile = load("res://resources/areas/station_arunika.tres")
 	var background := (load(DIR + "station_background.tscn") as PackedScene).instantiate()
 	_node(background, "Background", root)
 	var scenery := _node(Node2D.new(), "Scenery", root) as Node2D
@@ -360,9 +355,20 @@ func _station() -> Node:
 		var piece := _piece(scenery, spec[0], spec[1], spec[2], spec[0])
 		if spec[0] == "train" and not _blockout:
 			piece.set_script(load("res://scripts/world/train.gd"))
+		if spec[0] in SHINING and not _blockout:
+			piece.material = _window_glow(BOOTH_PANES if spec[0] == "ticket_booth" else ([] as Array[Color]), [])
+		if spec[0] == "batik_banner" and not _blockout:
+			piece.material = _cloth(piece as Sprite2D, false)
 	if not _blockout:
+		for spec: Array in PENNANTS:
+			var pennant := _plain(scenery, "umbul", spec[0], spec[1])
+			# The pole, at the picture's left edge, stands on the given x.
+			pennant.offset.x = -3.0
+			pennant.material = _cloth(pennant, true)
 		_plain(scenery, "MegonoStall", "megono_stall", 1350)
 	_ground(root)
+	if not _blockout:
+		_wet_ground(root)
 	_node((load(DIR + "station_npcs.tscn") as PackedScene).instantiate(), "NPCs", root)
 	# Counters are drawn after the people, so sellers stand behind them.
 	var counters := _node(Node2D.new(), "Counters", root) as Node2D
@@ -385,10 +391,14 @@ func _station() -> Node:
 		var planting := _node(Sprite2D.new(), "Art", front) as Sprite2D
 		planting.texture = load(EXPORTS + "station_front.png")
 		planting.centered = false
+		var breeze := _wind(planting, 3.0, 24.0, 2.0)
+		breeze.set_shader_parameter("base", 240.0)
+		breeze.set_shader_parameter("wraps", true)
+		planting.material = breeze
 	var exit := _node(ExitPoint.new(), "Exit", root) as ExitPoint
 	exit.collision_layer = 0
 	exit.collision_mask = 2
-	exit.target_scene = "res://scenes/areas/raka_house/raka_house_placeholder.tscn"
+	exit.target_scene = "res://scenes/areas/desa_pendek/desa_pendek.tscn"
 	exit.done_flag = &"station_arunika_done"
 	exit.position = Vector2(1512, FLOOR - 24)
 	var shape := _node(CollisionShape2D.new(), "Shape", exit) as CollisionShape2D
@@ -400,69 +410,33 @@ func _station() -> Node:
 	if not _blockout:
 		var crowd := _node(Node2D.new(), "Crowd", root)
 		crowd.set_script(load("res://scripts/world/crowd.gd"))
-		crowd.set("look", _person_frames(VISITOR_ROW))
+		crowd.set("look", _look(VISITOR_ROW))
 		var chatter := _node(Node2D.new(), "Chatter", root) as Node2D
 		chatter.set_script(load("res://scripts/world/chatter.gd"))
 		chatter.z_index = 4
+		chatter.set("pairs", CHATTER_PAIRS)
+		chatter.set("alone", CHATTER_ALONE)
+		chatter.set("haggling", CHATTER_HAGGLING)
 		var travellers := _node(Node2D.new(), "Travellers", root)
 		travellers.set_script(load("res://scripts/world/travellers.gd"))
 		var looks: Array[SpriteFrames] = []
 		for row: int in [19, 20, 21]:
-			looks.append(_person_frames(row))
+			looks.append(_look(row))
 		travellers.set("looks", looks)
+		travellers.set("roster", TRAVELLERS)
 		var events := _node(Node2D.new(), "Events", root)
 		events.set_script(load("res://scripts/world/station_events.gd"))
+		events.set("announcements", ANNOUNCEMENTS)
 		var sound := _node(Node.new(), "Sound", root)
 		sound.set_script(load("res://scripts/world/station_audio.gd"))
+		sound.set("music", load("res://assets/audio/station/music.wav"))
+		sound.set("ambience", load("res://assets/audio/station/ambience.wav"))
 	var spawns := _node(Node2D.new(), "SpawnPoints", root) as Node2D
 	var start := _node(Marker2D.new(), "Start", spawns) as Marker2D
 	start.position = Vector2(120, FLOOR)
+	var back := _node(Marker2D.new(), "FromHouse", spawns) as Marker2D
+	back.position = Vector2(1440, FLOOR)
 	return root
-
-
-func _shadow(parent: Node) -> void:
-	var shadow := _node(Sprite2D.new(), "Shadow", parent) as Sprite2D
-	shadow.texture = load(AMBIENCE + "shadow.png")
-	shadow.position = Vector2(0, -1)
-	shadow.show_behind_parent = true
-
-
-func _strip(file: String, cell: Vector2i, speed: float) -> SpriteFrames:
-	var sheet := load(AMBIENCE + file + ".png") as Texture2D
-	var frames := SpriteFrames.new()
-	frames.set_animation_speed(&"default", speed)
-	for i in floori(sheet.get_width() / float(cell.x)):
-		var texture := AtlasTexture.new()
-		texture.atlas = sheet
-		texture.region = Rect2(i * cell.x, 0, cell.x, cell.y)
-		frames.add_frame(&"default", texture)
-	return frames
-
-
-## A round light fading to nothing, added onto whatever is behind it.
-func _glow(parent: Node, node_name: String, at: Vector2, radius: int, colour: Color) -> Sprite2D:
-	var gradient := Gradient.new()
-	gradient.offsets = PackedFloat32Array([0.0, 0.35, 1.0])
-	gradient.colors = PackedColorArray([colour, Color(colour, colour.a * 0.4), Color(colour, 0.0)])
-	var texture := GradientTexture2D.new()
-	texture.gradient = gradient
-	texture.width = radius * 2
-	texture.height = radius * 2
-	texture.fill = GradientTexture2D.FILL_RADIAL
-	texture.fill_from = Vector2(0.5, 0.5)
-	texture.fill_to = Vector2(1.0, 0.5)
-	var light := _node(Sprite2D.new(), node_name, parent) as Sprite2D
-	light.texture = texture
-	light.position = at
-	light.material = _additive()
-	light.set_script(load("res://scripts/world/pulse.gd"))
-	return light
-
-
-func _additive() -> CanvasItemMaterial:
-	var material := CanvasItemMaterial.new()
-	material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	return material
 
 
 func _flyer(parent: Node, node_name: String, frames: SpriteFrames, at: Vector2, velocity: Vector2) -> AnimatedSprite2D:
@@ -521,6 +495,7 @@ func _effects() -> Node:
 	# Dust turning in the light.
 	var motes := _node(CPUParticles2D.new(), "Motes", root) as CPUParticles2D
 	motes.z_index = 2
+	motes.add_to_group(&"dust", true)
 	motes.position = Vector2(WIDTH / 2.0, 120)
 	motes.amount = 28
 	motes.lifetime = 9.0
@@ -566,61 +541,18 @@ func _effects() -> Node:
 	return root
 
 
-## Leaves above crown_from sway with the wind.
-func _wind(tree: Sprite2D, crown_from: float, tree_height: float, bend: float) -> ShaderMaterial:
-	var material := ShaderMaterial.new()
-	material.shader = load(AMBIENCE + "wind.gdshader") as Shader
-	material.set_shader_parameter("crown_from", crown_from)
-	material.set_shader_parameter("tree_height", tree_height)
-	material.set_shader_parameter("bend", bend)
-	if tree.region_enabled:
-		var wide := float(tree.texture.get_width())
-		material.set_shader_parameter("columns", Vector2(tree.region_rect.position.x, tree.region_rect.end.x) / wide)
-	return material
-
-
-## A whole picture standing on the platform at x.
-func _plain(parent: Node, node_name: String, file: String, x: float) -> Sprite2D:
-	var sprite := _node(Sprite2D.new(), node_name, parent) as Sprite2D
-	sprite.texture = load(EXPORTS + file + ".png") as Texture2D
-	sprite.centered = false
-	sprite.offset = Vector2(-sprite.texture.get_width() / 2.0, -sprite.texture.get_height())
-	sprite.position = Vector2(x, FLOOR)
-	return sprite
-
-
-## Several named animations cut from one strip: name -> [first frame, count, speed].
-func _tagged(file: String, cell: Vector2i, tags: Dictionary) -> SpriteFrames:
-	var sheet := load(AMBIENCE + file + ".png") as Texture2D
-	var frames := SpriteFrames.new()
-	frames.remove_animation(&"default")
-	for tag: String in tags:
-		frames.add_animation(tag)
-		frames.set_animation_speed(tag, tags[tag][2])
-		for i: int in tags[tag][1]:
-			var texture := AtlasTexture.new()
-			texture.atlas = sheet
-			texture.region = Rect2((tags[tag][0] + i) * cell.x, 0, cell.x, cell.y)
-			frames.add_frame(tag, texture)
-	return frames
-
-
-func _smoke(parent: Node, node_name: String, at: Vector2) -> void:
-	var smoke := _node(CPUParticles2D.new(), node_name, parent) as CPUParticles2D
-	smoke.position = at
-	smoke.amount = 14
-	smoke.lifetime = 2.4
-	smoke.direction = Vector2(0.3, -1)
-	smoke.spread = 18.0
-	smoke.gravity = Vector2(2, -3)
-	smoke.initial_velocity_min = 4.0
-	smoke.initial_velocity_max = 8.0
-	smoke.scale_amount_min = 1.0
-	smoke.scale_amount_max = 2.0
-	var fade := Gradient.new()
-	fade.offsets = PackedFloat32Array([0.0, 0.25, 1.0])
-	fade.colors = PackedColorArray([Color(0.9, 0.9, 0.92, 0.7), Color(0.85, 0.85, 0.9, 0.45), Color(0.85, 0.85, 0.9, 0.0)])
-	smoke.color_ramp = fade
+## Damp stone and puddles, hidden until it rains.
+func _wet_ground(root: Node) -> void:
+	var wet := _node(Node2D.new(), "Wet", root) as Node2D
+	var stone := _rect(wet, "Stone", Rect2(0, FLOOR, WIDTH, 16), "weather/wet_surface")
+	stone.add_to_group(&"wet", true)
+	stone.visible = false
+	for i in PUDDLES.size():
+		var puddle := _rect(wet, "Puddle%d" % (i + 1), Rect2(PUDDLES[i].x, FLOOR + 3.0, PUDDLES[i].y, 9), "environment/water_reflection")
+		# Above the people, who are mirrored in it.
+		puddle.z_index = 2
+		puddle.add_to_group(&"wet", true)
+		puddle.visible = false
 
 
 ## Lamp pools, bulbs on a wire, lit windows, steam and pigeons.
@@ -658,6 +590,15 @@ func _details(root: Node) -> void:
 		number += 1
 		_glow(windows, "Window%d" % number, at, 24, Color(1.0, 0.76, 0.4, 0.1))
 
+	var lights := _node(Node2D.new(), "Lights", root) as Node2D
+	for spec: Array in LIGHTS:
+		var light := (load("res://scenes/objects/local_light.tscn") as PackedScene).instantiate() as PointLight2D
+		_node(light, spec[0], lights)
+		light.position = spec[1]
+		light.texture_scale = spec[2] / 64.0
+		light.set("strength", spec[3])
+		light.set("flickers", spec[0] == OLD_LAMP)
+
 	_smoke(root, "Steam", Vector2(944, 162))
 	_smoke(root, "Steam2", Vector2(866, 150))
 
@@ -671,3 +612,7 @@ func _details(root: Node) -> void:
 		pigeon.sprite_frames = frames
 		pigeon.position = Vector2(x, FLOOR - 4)
 		pigeon.set_script(load("res://scripts/world/pigeon.gd"))
+
+
+func _look(row: int) -> SpriteFrames:
+	return _person_frames(EXPORTS + "station_npcs.png", row, ACT_SPEEDS[row])

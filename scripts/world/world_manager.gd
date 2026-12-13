@@ -4,6 +4,8 @@ extends Node2D
 signal area_changed(area: Area)
 
 const FADE_TIME := 0.25
+## Seconds after arriving before a door can be used.
+const SETTLE_TIME := 0.5
 
 @export var first_area: PackedScene
 ## The opening cinematic. Tests and tools turn it off.
@@ -19,12 +21,18 @@ var _flags: Dictionary = {}
 @onready var _tutorial: CanvasLayer = $TutorialUI
 @onready var _hud: CanvasLayer = $HUD
 @onready var _fade: ColorRect = $Fade/Black
+@onready var _time: Node = $WorldTime
+@onready var _environment: CanvasModulate = $Environment
 
 
 func _ready() -> void:
+	# How the things inside an area find the lasting parts, without searching the tree.
+	add_to_group(&"world")
+	_player.add_to_group(&"player")
+	_interactor.add_to_group(&"interactor")
 	_interactor.target_changed.connect(_ui.set_target)
 	_interactor.message_opened.connect(func(text: String) -> void:
-		_ui.show_message(_interactor.speaker(), text, _portrait_of(_interactor.reading()))
+		_ui.show_message(_interactor.speaker(), text, _portrait_of(_interactor.reading()) if _interactor.speaker() else null)
 		_hud.set_reading(true))
 	_interactor.message_closed.connect(func() -> void:
 		_ui.hide_message()
@@ -38,12 +46,18 @@ func _ready() -> void:
 			for step: StringName in _tutorial.STEPS:
 				_tutorial.complete(step))
 	_add_extras()
+	_time.connect(&"minute_changed", _hud.show_time)
+	_hud.show_time(_time.call("hour"), _time.call("minute"))
+	_environment.call("setup", _time, $Weather, $Atmosphere/Grade)
 	_enter(first_area, &"Start")
 	if play_intro:
 		var intro := (load("res://scenes/cinematic/intro.tscn") as PackedScene).instantiate()
 		intro.name = "Intro"
 		add_child(intro)
 		_fade.color.a = 0.0
+		# The clock starts when Raka does.
+		_time.call("pause")
+		intro.connect(&"finished", func() -> void: _time.call("resume"))
 		intro.call("play", self)
 	else:
 		_fade_to(0.0)
@@ -56,16 +70,22 @@ func _add_extras() -> void:
 	inventory.set_script(load("res://scripts/ui/inventory_ui.gd"))
 	add_child(inventory)
 	inventory.call("setup", _player, _interactor, _hud)
+	var settings := CanvasLayer.new()
+	settings.name = "Settings"
+	settings.set_script(load("res://scripts/ui/settings_menu.gd"))
+	add_child(settings)
+	settings.call("setup", self, _interactor, inventory)
 	var footsteps := Node.new()
 	footsteps.name = "Footsteps"
 	footsteps.set_script(load("res://scripts/player/footsteps.gd"))
 	_player.add_child(footsteps)
 	footsteps.call("setup", _player)
-	# Some things answer being talked to, such as the cat.
-	_interactor.message_opened.connect(func(_text: String) -> void:
-		var target := _interactor.reading()
-		if target and target.has_meta("tells"):
-			target.get_node(target.get_meta("tells") as NodePath).call("interacted"))
+	if OS.is_debug_build():
+		var panel := CanvasLayer.new()
+		panel.name = "VisualDebug"
+		panel.set_script(load("res://scripts/dev/visual_debug.gd"))
+		add_child(panel)
+		panel.call("setup", _time, $Weather, _environment)
 
 
 func has_flag(flag: StringName) -> bool:
@@ -74,6 +94,14 @@ func has_flag(flag: StringName) -> bool:
 
 func set_flag(flag: StringName) -> void:
 	_flags[flag] = true
+
+
+func clear_flag(flag: StringName) -> void:
+	_flags.erase(flag)
+
+
+func mission(title: String, detail: String) -> void:
+	_hud.mission(title, detail)
 
 
 ## The face of whoever owns the interactable, if it is a person.
@@ -93,10 +121,12 @@ func change_area(scene_path: String, spawn_name: StringName) -> void:
 		return
 	is_transitioning = true
 	_player.process_mode = Node.PROCESS_MODE_DISABLED
+	get_tree().call_group(&"area_audio", &"fade_out", FADE_TIME)
 	await _fade_to(1.0)
 	remove_child(area)
 	area.queue_free()
 	_enter(load(scene_path) as PackedScene, spawn_name)
+	_interactor.settle(FADE_TIME + SETTLE_TIME)
 	_player.process_mode = Node.PROCESS_MODE_INHERIT
 	await _fade_to(0.0)
 	is_transitioning = false
@@ -111,16 +141,54 @@ func _enter(scene: PackedScene, spawn_name: StringName) -> void:
 	_player.velocity = Vector2.ZERO
 	_player.set_camera_limits(area.bounds)
 	(_player.get_node("Camera2D") as Camera2D).reset_smoothing()
+	_arrive()
 	for exit in area.find_children("*", "Area2D", true, false):
-		if exit is ExitPoint:
-			exit.exit_reached.connect(_on_exit_reached)
+		# A walk-in ExitPoint or a door_point.gd.
+		if exit.has_signal(&"exit_reached"):
+			exit.connect(&"exit_reached", _on_exit_reached)
+	_environment.call("enter", area)
 	area_changed.emit(area)
 
 
-func _on_exit_reached(exit: ExitPoint) -> void:
-	if exit.done_flag:
-		set_flag(exit.done_flag)
-	change_area.call_deferred(exit.target_scene, exit.target_spawn)
+## The way here may take until evening, and may give Raka something new to do.
+func _arrive() -> void:
+	var hour: float = float(_time.get("minutes")) / 60.0
+	var told := StringName("told_" + area.scene_file_path)
+	# Only the first time; the small hours belong to the night before.
+	if not has_flag(told) and area.arrive_at >= 0.0 and hour >= 5.0 and hour < area.arrive_at:
+		_time.set("minutes", area.arrive_at * 60.0)
+	if area.mission.size() == 2 and not has_flag(told):
+		set_flag(told)
+		_hud.mission(area.mission[0], area.mission[1])
+
+
+## Fades out, does something that should not be watched, and fades back in. `wait` is how
+## long it is watched first.
+func blink(during: Callable, wait: float = 0.0) -> void:
+	if is_transitioning:
+		return
+	is_transitioning = true
+	_player.velocity = Vector2.ZERO
+	_player.process_mode = Node.PROCESS_MODE_DISABLED
+	if wait > 0.0:
+		await get_tree().create_timer(wait).timeout
+	await _fade_to(1.0)
+	during.call()
+	await _fade_to(0.0)
+	_player.process_mode = Node.PROCESS_MODE_INHERIT
+	_interactor.settle(SETTLE_TIME)
+	is_transitioning = false
+
+
+func notice(text: String) -> void:
+	_hud.notice(text)
+
+
+func _on_exit_reached(exit: Area2D) -> void:
+	var flag: StringName = exit.get("done_flag")
+	if flag:
+		set_flag(flag)
+	change_area.call_deferred(exit.get("target_scene"), exit.get("target_spawn"))
 
 
 func _fade_to(alpha: float) -> void:

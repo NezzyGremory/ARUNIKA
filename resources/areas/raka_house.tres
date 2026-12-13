@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/area_profile.gd" id="1"]
+[ext_resource type="Resource" path="res://resources/atmosphere/home_evening.tres" id="2"]
+[ext_resource type="Resource" path="res://resources/atmosphere/home_morning.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+morning = ExtResource("3")
+golden = ExtResource("2")
+night = ExtResource("2")
+wind = 0.0
+weathers = Array[StringName]([])

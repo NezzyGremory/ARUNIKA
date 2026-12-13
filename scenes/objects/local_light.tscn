@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/local_light.gd" id="1"]
+
+[sub_resource type="Gradient" id="steps"]
+offsets = PackedFloat32Array(0, 0.12, 0.25, 0.4, 0.55, 0.7, 0.85, 1)
+colors = PackedColorArray(1.000, 1.000, 1.000, 1, 0.774, 0.774, 0.774, 1, 0.562, 0.562, 0.562, 1, 0.360, 0.360, 0.360, 1, 0.202, 0.202, 0.202, 1, 0.090, 0.090, 0.090, 1, 0.023, 0.023, 0.023, 1, 0.000, 0.000, 0.000, 1)
+
+[sub_resource type="GradientTexture2D" id="disc"]
+gradient = SubResource("steps")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="LocalLight" type="PointLight2D"]
+color = Color(1, 0.74, 0.4, 1)
+range_z_min = -6
+range_z_max = 4
+texture = SubResource("disc")
+script = ExtResource("1")

@@ -1,0 +1,464 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/area.gd" id="1_nfaqp"]
+[ext_resource type="Resource" path="res://resources/areas/raka_house.tres" id="2_18qcd"]
+[ext_resource type="Shader" path="res://shaders/lighting/window_glow.gdshader" id="3_tbarq"]
+[ext_resource type="Texture2D" path="res://assets/environments/raka_house/exports/rumah_atas.png" id="4_0nvsb"]
+[ext_resource type="PackedScene" path="res://scenes/objects/interactable.tscn" id="5_hkn3r"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="6_xbc2k"]
+[ext_resource type="Script" path="res://scripts/interaction/door_point.gd" id="7_m51wc"]
+[ext_resource type="Script" path="res://scripts/interaction/sleep_point.gd" id="8_htvmi"]
+[ext_resource type="Script" path="res://scripts/interaction/wardrobe_point.gd" id="9_2w8gq"]
+[ext_resource type="Script" path="res://scripts/world/chatter.gd" id="10_v40v8"]
+[ext_resource type="PackedScene" path="res://scenes/objects/local_light.tscn" id="11_6axvi"]
+[ext_resource type="Script" path="res://scripts/world/local_light.gd" id="12_dn1xa"]
+[ext_resource type="Script" path="res://scripts/world/place_audio.gd" id="13_ci2pq"]
+[ext_resource type="AudioStream" path="res://assets/audio/desa_pendek/morning.wav" id="14_ln6kw"]
+[ext_resource type="AudioStream" path="res://assets/audio/desa_pendek/music_pagi.wav" id="15_c0s8v"]
+[ext_resource type="AudioStream" path="res://assets/audio/desa_pendek/night.wav" id="16_dhd5a"]
+[ext_resource type="Script" path="res://scripts/world/cast_shadows.gd" id="17_j3o1s"]
+[ext_resource type="Script" path="res://scripts/world/sun_beams.gd" id="18_rhg0w"]
+[ext_resource type="Shader" path="res://shaders/lighting/sunbeam.gdshader" id="19_k00g5"]
+[ext_resource type="Texture2D" path="res://assets/environments/desa_pendek/exports/tidur.png" id="20_g1wo7"]
+[ext_resource type="Script" path="res://scripts/world/late_night.gd" id="21_sj5iy"]
+[ext_resource type="Script" path="res://scripts/world/morning.gd" id="22_ex88l"]
+[ext_resource type="Texture2D" path="res://assets/environments/raka_house/exports/pagi_atas.png" id="23_dc0yf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hctyo"]
+shader = ExtResource("3_tbarq")
+shader_parameter/level = null
+shader_parameter/ambient = null
+shader_parameter/lights = PackedColorArray(0.95686275, 0.83137256, 0.57254905, 1, 0.9490196, 0.8352941, 0.5411765, 1, 1, 0.9529412, 0.76862746, 1, 0.95686275, 0.9098039, 0.6901961, 1)
+shader_parameter/light_count = 4
+shader_parameter/panes = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+shader_parameter/pane_count = 0
+shader_parameter/lit = null
+shader_parameter/houses = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/house_count = 0
+shader_parameter/at_home = null
+shader_parameter/depth_shade = null
+shader_parameter/ground = null
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_klnt7"]
+size = Vector2(576, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h6sv5"]
+size = Vector2(16, 240)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ef6fu"]
+size = Vector2(16, 240)
+
+[sub_resource type="Gradient" id="steps"]
+offsets = PackedFloat32Array(0, 0.12, 0.25, 0.4, 0.55, 0.7, 0.85, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.774, 0.774, 0.774, 1, 0.562, 0.562, 0.562, 1, 0.36, 0.36, 0.36, 1, 0.202, 0.202, 0.202, 1, 0.09, 0.09, 0.09, 1, 0.023, 0.023, 0.023, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="disc"]
+gradient = SubResource("steps")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gwgnm"]
+shader = ExtResource("19_k00g5")
+shader_parameter/size = Vector2(170, 88)
+shader_parameter/mouth = 26.0
+shader_parameter/slant = null
+shader_parameter/strength = null
+shader_parameter/sun = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6smgi"]
+shader = ExtResource("19_k00g5")
+shader_parameter/size = Vector2(170, 61)
+shader_parameter/mouth = 16.0
+shader_parameter/slant = null
+shader_parameter/strength = null
+shader_parameter/sun = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ddb4l"]
+shader = ExtResource("19_k00g5")
+shader_parameter/size = Vector2(170, 88)
+shader_parameter/mouth = 26.0
+shader_parameter/slant = null
+shader_parameter/strength = null
+shader_parameter/sun = null
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_het3l"]
+atlas = ExtResource("20_g1wo7")
+region = Rect2(0, 32, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vkstk"]
+atlas = ExtResource("20_g1wo7")
+region = Rect2(64, 32, 64, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i6du7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_het3l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vkstk")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 0.6
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7ud4"]
+atlas = ExtResource("20_g1wo7")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0lwlb"]
+atlas = ExtResource("20_g1wo7")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_agb8x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7ud4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0lwlb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 0.6
+}]
+
+[node name="RakaUpperFloor" type="Node2D" unique_id=1338831279]
+script = ExtResource("1_nfaqp")
+profile = ExtResource("2_18qcd")
+mission = PackedStringArray()
+bounds = Rect2(0, 0, 576, 240)
+
+[node name="Room" type="Sprite2D" parent="." unique_id=572748899]
+z_index = -5
+material = SubResource("ShaderMaterial_hctyo")
+texture = ExtResource("4_0nvsb")
+centered = false
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=2133079674]
+
+[node name="Floor" type="CollisionShape2D" parent="Ground" unique_id=162801724]
+position = Vector2(288, 216)
+shape = SubResource("RectangleShape2D_klnt7")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Ground" unique_id=1742800555]
+position = Vector2(8, 120)
+shape = SubResource("RectangleShape2D_h6sv5")
+
+[node name="RightWall" type="CollisionShape2D" parent="Ground" unique_id=1005720961]
+position = Vector2(568, 120)
+shape = SubResource("RectangleShape2D_ef6fu")
+
+[node name="Interactables" type="Node2D" parent="." unique_id=1115464371]
+
+[node name="MathPosters" type="Area2D" parent="Interactables" unique_id=1240214215 instance=ExtResource("5_hkn3r")]
+position = Vector2(84, 192)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_xbc2k")
+prompt_text = "Lihat poster rumus"
+message = "Pythagoras sama turunan. Ditempel waktu mau ujian, terus lupa dicopot."
+extra_lines = PackedStringArray()
+again_lines = PackedStringArray()
+
+[node name="Bag" type="Area2D" parent="Interactables" unique_id=947018090 instance=ExtResource("5_hkn3r")]
+position = Vector2(122, 192)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_xbc2k")
+prompt_text = "Lihat tas"
+message = "Buku semester lalu, masih numpuk di situ. Nanti aja beresinnya."
+extra_lines = PackedStringArray()
+again_lines = PackedStringArray()
+
+[node name="Books" type="Area2D" parent="Interactables" unique_id=1825898667 instance=ExtResource("5_hkn3r")]
+position = Vector2(166, 192)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_xbc2k")
+prompt_text = "Lihat rak buku"
+message = "Kalkulus, aljabar linear, algoritma. Yang tipis paling bawah malah komik."
+extra_lines = PackedStringArray()
+again_lines = PackedStringArray()
+
+[node name="Desk" type="Area2D" parent="Interactables" unique_id=905302944 instance=ExtResource("5_hkn3r")]
+position = Vector2(212, 192)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_xbc2k")
+prompt_text = "Lihat meja belajar"
+message = "Programnya masih kebuka. 'Hello, world.' Dulu segini aja udah bangga."
+extra_lines = PackedStringArray()
+again_lines = PackedStringArray()
+
+[node name="Trophy" type="Area2D" parent="Interactables" unique_id=1791712557 instance=ExtResource("5_hkn3r")]
+position = Vector2(128, 192)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_xbc2k")
+prompt_text = "Lihat piala"
+message = "Juara tiga olimpiade matematika kabupaten. Yang perunggu paling bangga, gara-gara Bapak nangis."
+extra_lines = PackedStringArray()
+again_lines = PackedStringArray()
+
+[node name="Headphones" type="Area2D" parent="Interactables" unique_id=1823002092 instance=ExtResource("5_hkn3r")]
+position = Vector2(200, 192)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_xbc2k")
+prompt_text = "Lihat headset"
+message = "Busanya udah ngelupas. Masih nyala sebelah."
+extra_lines = PackedStringArray()
+again_lines = PackedStringArray()
+
+[node name="Guitar" type="Area2D" parent="Interactables" unique_id=29216270 instance=ExtResource("5_hkn3r")]
+position = Vector2(76, 192)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_xbc2k")
+prompt_text = "Lihat gitar"
+message = "Senarnya putus satu dari zaman kapan. Janjinya mau diganti."
+extra_lines = PackedStringArray()
+again_lines = PackedStringArray()
+
+[node name="Balcony" type="Area2D" parent="Interactables" unique_id=699170139 instance=ExtResource("5_hkn3r")]
+position = Vector2(311, 192)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_xbc2k")
+prompt_text = "Lihat ke luar"
+message = "Dari sini lampu kampung keliatan semua. Asap satenya juga."
+extra_lines = PackedStringArray()
+again_lines = PackedStringArray()
+
+[node name="SisterDrawings" type="Area2D" parent="Interactables" unique_id=1218104597 instance=ExtResource("5_hkn3r")]
+position = Vector2(380, 192)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_xbc2k")
+prompt_text = "Lihat gambar Adik"
+message = "Kereta, laut, sama dua orang main layangan. Yang tinggi kayaknya gua."
+extra_lines = PackedStringArray()
+again_lines = PackedStringArray()
+
+[node name="SisterBooks" type="Area2D" parent="Interactables" unique_id=1092367264 instance=ExtResource("5_hkn3r")]
+position = Vector2(420, 192)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_xbc2k")
+prompt_text = "Lihat rak Adik"
+message = "Buku gambar semua. Buku PR-nya diselipin paling bawah."
+extra_lines = PackedStringArray()
+again_lines = PackedStringArray()
+
+[node name="SisterBed" type="Area2D" parent="Interactables" unique_id=1304795721 instance=ExtResource("5_hkn3r")]
+position = Vector2(520, 192)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_xbc2k")
+prompt_text = "Lihat kasur Adik"
+message = "Rapi. Berarti baru dimarahin."
+extra_lines = PackedStringArray()
+again_lines = PackedStringArray()
+
+[node name="StairsDown" type="Area2D" parent="Interactables" unique_id=1115648756 instance=ExtResource("5_hkn3r")]
+position = Vector2(268, 192)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("7_m51wc")
+target_scene = "res://scenes/areas/raka_house/ground_floor.tscn"
+target_spawn = &"FromUpstairs"
+prompt_text = "Turun ke bawah"
+extra_lines = PackedStringArray()
+again_lines = PackedStringArray()
+
+[node name="Bed" type="Area2D" parent="Interactables" unique_id=872906277 instance=ExtResource("5_hkn3r")]
+position = Vector2(46, 192)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_htvmi")
+lump = NodePath("../../Sleepers/Raka")
+prompt_text = "Tidur"
+extra_lines = PackedStringArray()
+again_lines = PackedStringArray()
+
+[node name="Wardrobe" type="Area2D" parent="Interactables" unique_id=32064866 instance=ExtResource("5_hkn3r")]
+position = Vector2(101, 192)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("9_2w8gq")
+prompt_text = "Ganti baju"
+extra_lines = PackedStringArray()
+again_lines = PackedStringArray()
+
+[node name="Chatter" type="Node2D" parent="." unique_id=558187478]
+z_index = 4
+script = ExtResource("10_v40v8")
+
+[node name="Lights" type="Node2D" parent="." unique_id=643553019]
+
+[node name="Raka" type="PointLight2D" parent="Lights" unique_id=1360466806 instance=ExtResource("11_6axvi")]
+position = Vector2(86, 104)
+color = Color(1, 0.74, 0.4, 1)
+range_z_min = -6
+range_z_max = 4
+texture = SubResource("disc")
+texture_scale = 1.5
+script = ExtResource("12_dn1xa")
+strength = 0.5
+
+[node name="Landing" type="PointLight2D" parent="Lights" unique_id=847503704 instance=ExtResource("11_6axvi")]
+position = Vector2(290, 104)
+color = Color(1, 0.74, 0.4, 1)
+range_z_min = -6
+range_z_max = 4
+texture = SubResource("disc")
+texture_scale = 1.3125
+script = ExtResource("12_dn1xa")
+strength = 0.5
+
+[node name="Sister" type="PointLight2D" parent="Lights" unique_id=565184106 instance=ExtResource("11_6axvi")]
+position = Vector2(446, 104)
+color = Color(1, 0.74, 0.4, 1)
+range_z_min = -6
+range_z_max = 4
+texture = SubResource("disc")
+texture_scale = 1.5625
+script = ExtResource("12_dn1xa")
+strength = 0.5
+
+[node name="Desk" type="PointLight2D" parent="Lights" unique_id=255261484 instance=ExtResource("11_6axvi")]
+position = Vector2(224, 158)
+color = Color(1, 0.74, 0.4, 1)
+range_z_min = -6
+range_z_max = 4
+texture = SubResource("disc")
+texture_scale = 0.625
+script = ExtResource("12_dn1xa")
+strength = 0.7
+
+[node name="Monitor" type="PointLight2D" parent="Lights" unique_id=2116643137 instance=ExtResource("11_6axvi")]
+position = Vector2(212, 154)
+color = Color(0.55, 0.85, 1, 1)
+range_z_min = -6
+range_z_max = 4
+texture = SubResource("disc")
+texture_scale = 0.46875
+script = ExtResource("12_dn1xa")
+strength = 0.45
+
+[node name="Sound" type="Node" parent="." unique_id=1972525539]
+script = ExtResource("13_ci2pq")
+day_ambience = ExtResource("14_ln6kw")
+day_music = ExtResource("15_c0s8v")
+night_only = PackedStringArray()
+ambience = ExtResource("16_dhd5a")
+ambience_volume = -25.0
+
+[node name="Shadows" type="Node2D" parent="." unique_id=2116960843]
+z_index = -2
+script = ExtResource("17_j3o1s")
+minimum_strength = 0.7
+
+[node name="SunBeams" type="Node2D" parent="." unique_id=970843664]
+visible = false
+z_index = 3
+script = ExtResource("18_rhg0w")
+
+[node name="Beam1" type="ColorRect" parent="SunBeams" unique_id=161134019]
+material = SubResource("ShaderMaterial_gwgnm")
+offset_left = 117.0
+offset_top = 108.0
+offset_right = 287.0
+offset_bottom = 196.0
+mouse_filter = 2
+
+[node name="Beam2" type="ColorRect" parent="SunBeams" unique_id=365003665]
+material = SubResource("ShaderMaterial_6smgi")
+offset_left = 304.0
+offset_top = 135.0
+offset_right = 474.0
+offset_bottom = 196.0
+mouse_filter = 2
+
+[node name="Beam3" type="ColorRect" parent="SunBeams" unique_id=15845942]
+material = SubResource("ShaderMaterial_ddb4l")
+offset_left = 439.0
+offset_top = 108.0
+offset_right = 609.0
+offset_bottom = 196.0
+mouse_filter = 2
+
+[node name="Sleepers" type="Node2D" parent="." unique_id=1414354382]
+z_index = -2
+
+[node name="Adik" type="Node2D" parent="Sleepers" unique_id=1077540416]
+visible = false
+position = Vector2(516, 192)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Sleepers/Adik" unique_id=1640044686]
+position = Vector2(0, -28)
+sprite_frames = SubResource("SpriteFrames_i6du7")
+autoplay = "default"
+
+[node name="Talk" type="Area2D" parent="Sleepers/Adik" unique_id=1490126439 instance=ExtResource("5_hkn3r")]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_xbc2k")
+enabled = false
+prompt_text = "Lihat Adik"
+message = "Adik udah pules, ketutup selimut sampai kepala. Besok aja bongkar oleh-olehnya."
+extra_lines = PackedStringArray()
+again_lines = PackedStringArray()
+
+[node name="Raka" type="Node2D" parent="Sleepers" unique_id=63366888]
+visible = false
+position = Vector2(52, 192)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Sleepers/Raka" unique_id=1702427685]
+position = Vector2(0, -28)
+sprite_frames = SubResource("SpriteFrames_agb8x")
+autoplay = "default"
+
+[node name="LateNight" type="Node" parent="." unique_id=1233744758]
+script = ExtResource("21_sj5iy")
+sleepers = [["Sleepers/Adik", "", "Interactables/SisterBed"]]
+strays = PackedStringArray()
+smoke = PackedStringArray()
+sounds = PackedStringArray()
+
+[node name="Morning" type="Node" parent="." unique_id=1027164489]
+script = ExtResource("22_ex88l")
+laid = PackedStringArray("DayWindows")
+cleared = PackedStringArray()
+
+[node name="DayWindows" type="Sprite2D" parent="." unique_id=786691492]
+visible = false
+z_index = -4
+texture = ExtResource("23_dc0yf")
+centered = false
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=239823810]
+
+[node name="Start" type="Marker2D" parent="SpawnPoints" unique_id=2023937071]
+position = Vector2(268, 192)

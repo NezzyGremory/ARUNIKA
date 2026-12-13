@@ -7,12 +7,25 @@ const DATA := "res://assets/characters/raka/exports/raka_sheet.json"
 const OUT := "res://resources/characters/raka_frames.tres"
 # The id player.tscn refers to; saving from a script would otherwise drop it.
 const OUT_UID := "uid://ds0q1napfkajh"
+## What he wears at home: [sheet, data, resource]. Made by build_santai.lua.
+const HOME := ["res://assets/characters/raka/exports/raka_santai_sheet.png",
+		"res://assets/characters/raka/exports/raka_santai_sheet.json", "res://resources/characters/raka_santai_frames.tres"]
 const PLAY_ONCE: Array[String] = ["jump", "interact", "fidget"]
 
 
 func _init() -> void:
-	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DATA))
-	var sheet := load(SHEET) as Texture2D
+	var error := _build(SHEET, DATA, OUT)
+	if error == OK:
+		error = ResourceSaver.set_uid(OUT, ResourceUID.text_to_id(OUT_UID))
+	if error == OK and FileAccess.file_exists(HOME[1]):
+		error = _build(HOME[0], HOME[1], HOME[2])
+	print("SPRITE_FRAMES=", error_string(error))
+	quit(0 if error == OK else 1)
+
+
+func _build(sheet_path: String, data_path: String, out: String) -> Error:
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(data_path))
+	var sheet := load(sheet_path) as Texture2D
 	var cells: Array = data["frames"]
 	var sprite_frames := SpriteFrames.new()
 	sprite_frames.remove_animation(&"default")
@@ -28,8 +41,4 @@ func _init() -> void:
 			texture.atlas = sheet
 			texture.region = Rect2(rect["x"], rect["y"], rect["w"], rect["h"])
 			sprite_frames.add_frame(animation, texture, float(cells[i]["duration"]) / base_ms)
-	var error := ResourceSaver.save(sprite_frames, OUT)
-	if error == OK:
-		error = ResourceSaver.set_uid(OUT, ResourceUID.text_to_id(OUT_UID))
-	print("SPRITE_FRAMES=", error_string(error))
-	quit(0 if error == OK else 1)
+	return ResourceSaver.save(sprite_frames, out)

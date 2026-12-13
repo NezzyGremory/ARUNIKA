@@ -3,7 +3,7 @@ extends SceneTree
 
 const GAME := "res://scenes/world/game.tscn"
 const STATION := "res://scenes/areas/station_arunika/station_arunika.tscn"
-const HOUSE := "res://scenes/areas/raka_house/raka_house_placeholder.tscn"
+const VILLAGE := "res://scenes/areas/desa_pendek/desa_pendek.tscn"
 const WIDTH := 1536.0
 const FLOOR_Y := 192.0
 
@@ -75,6 +75,10 @@ func _run() -> void:
 			await process_frame
 		_game = null
 	print("RESULT: %d passed, %d failed" % [_passed, _failed])
+	# Real time, not frames: the sound thread lets go of stopped sounds at its own pace.
+	for i in 5:
+		OS.delay_msec(60)
+		await process_frame
 	quit(1 if _failed > 0 else 0)
 
 
@@ -344,7 +348,7 @@ func test_exit_changes_area() -> bool:
 	Input.action_release("run")
 	await _frames(60)
 	var area := _node("Area")
-	_check(area != null and area.scene_file_path == HOUSE, "exit leads to the house placeholder")
+	_check(area != null and area.scene_file_path == VILLAGE, "exit leads to Desa Pendek")
 	_check(not is_instance_valid(station), "the station is unloaded")
 	_check(root.find_children("*", "CharacterBody2D", true, false).size() == 1, "there is only one player")
 	_check(player.get_instance_id() == player_id and player.get_parent() == _game, "the same player carries over")
@@ -644,8 +648,10 @@ func test_nobody_walks_through() -> bool:
 				var gap := absf(npc.position.x - other.position.x)
 				if gap < 22.0:
 					_check(false, "%s and %s stand inside each other (%.0f px)" % [npc.name, other.name, gap])
-	# A random event would bring the cat visitor, who has a test of their own.
+	# A random event would bring the cat visitor, who has a test of their own, and travellers
+	# speak up as they pass Raka.
 	_node("Area/Events").process_mode = Node.PROCESS_MODE_DISABLED
+	_node("Area/Travellers").process_mode = Node.PROCESS_MODE_DISABLED
 	await _move(player, 700.0)
 	Engine.time_scale = 8.0
 	await _frames(300)
@@ -718,7 +724,8 @@ func test_cat_petting_and_chatter() -> bool:
 	_node("Area/Events").call("trigger", &"cat")
 	Engine.time_scale = 6.0
 	var petting := false
-	for i in 300:
+	# They walk all the way from beyond the edge of the screen.
+	for i in 900:
 		await _frames(1)
 		for walker: Node2D in _node("Area/Crowd").get_children():
 			for child in walker.get_children():
@@ -801,6 +808,8 @@ func test_opening_cinematic() -> bool:
 	await _frames(20)
 	Input.action_release("move_right")
 	_check(player.position.x == from, "Raka cannot be moved during it")
+	for part in ["Area", "Player", "Atmosphere"]:
+		_check(not bool(_node(part).get("visible")), "%s is not drawn behind the carriage" % part)
 
 	var seen := ""
 	Engine.time_scale = 8.0
@@ -841,6 +850,8 @@ func test_opening_can_be_skipped() -> bool:
 func _check_ready_to_play(player: CharacterBody2D) -> void:
 	_check(absf(player.position.x - 120.0) < 2.0, "Raka stands on the platform (%.0f)" % player.position.x)
 	_check((_node("HUD") as CanvasLayer).visible, "the HUD is back")
+	for part in ["Area", "Player", "Atmosphere"]:
+		_check(bool(_node(part).get("visible")), "%s is drawn again" % part)
 	_check(not (_node("InteractionUI/MessagePanel") as Control).visible, "no line is left open")
 	var mission := _node("HUD/Mission") as Control
 	_check(mission != null and mission.visible, "a mission is shown")
@@ -1231,7 +1242,7 @@ func test_wind_in_the_trees() -> bool:
 	await _open_ready()
 	for tree: Sprite2D in _node("Area/Effects/Trees").get_children():
 		var material := tree.material as ShaderMaterial
-		_check(material != null and material.shader.resource_path.ends_with("wind.gdshader"), "%s moves in the wind" % tree.name)
+		_check(material != null and material.shader.resource_path.ends_with("foliage_wind.gdshader"), "%s moves in the wind" % tree.name)
 		if material:
 			_check(float(material.get_shader_parameter("bend")) >= 5.0, "%s: far enough to see" % tree.name)
 			_check(not material.shader.code.contains("floor("), "%s: glides instead of hopping pixel by pixel" % tree.name)

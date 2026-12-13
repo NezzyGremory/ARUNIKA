@@ -1,159 +1,106 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="1_5bpgy"]
+[ext_resource type="PackedScene" path="res://scenes/objects/interactable.tscn" id="1_4sq1v"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="2_edpri"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4sq1v"]
-size = Vector2(24, 28)
+[node name="Interactables" type="Node2D" unique_id=1467012009]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_edpri"]
-size = Vector2(24, 28)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_txe5u"]
-size = Vector2(24, 28)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5p8iy"]
-size = Vector2(24, 28)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_carcb"]
-size = Vector2(24, 28)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2xpr"]
-size = Vector2(24, 28)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_12rij"]
-size = Vector2(24, 28)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_67kyw"]
-size = Vector2(24, 28)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3byja"]
-size = Vector2(24, 28)
-
-[node name="Interactables" type="Node2D" unique_id=296029769]
-
-[node name="Train" type="Area2D" parent="." unique_id=508557513]
+[node name="Train" type="Area2D" parent="." unique_id=509195717 instance=ExtResource("1_4sq1v")]
 position = Vector2(164, 192)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("1_5bpgy")
+script = ExtResource("2_edpri")
 prompt_text = "Lihat kereta"
 message = "Ini kereta yang bawa gua pulang. Bentar lagi juga jalan lagi."
 extra_lines = PackedStringArray()
 
-[node name="Range" type="CollisionShape2D" parent="Train" unique_id=857041819]
-position = Vector2(0, -14)
-shape = SubResource("RectangleShape2D_4sq1v")
-
-[node name="InfoBoard" type="Area2D" parent="." unique_id=1573227256]
+[node name="InfoBoard" type="Area2D" parent="." unique_id=233274589 instance=ExtResource("1_4sq1v")]
 position = Vector2(392, 192)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("1_5bpgy")
+script = ExtResource("2_edpri")
 prompt_text = "Baca papan"
 message = "'Selamat datang di Stasiun Arunika.' Hehe, disambut papan doang."
 extra_lines = PackedStringArray()
 
-[node name="Range" type="CollisionShape2D" parent="InfoBoard" unique_id=1682434403]
-position = Vector2(0, -14)
-shape = SubResource("RectangleShape2D_edpri")
-
-[node name="ScheduleBoard" type="Area2D" parent="." unique_id=1558861077]
+[node name="ScheduleBoard" type="Area2D" parent="." unique_id=421638042 instance=ExtResource("1_4sq1v")]
 position = Vector2(560, 192)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("1_5bpgy")
+script = ExtResource("2_edpri")
 prompt_text = "Periksa jadwal"
 message = "Keretanya cuma dikit sehari. Yang terakhir berangkat sebelum maghrib."
 extra_lines = PackedStringArray()
 
-[node name="Range" type="CollisionShape2D" parent="ScheduleBoard" unique_id=1339424627]
-position = Vector2(0, -14)
-shape = SubResource("RectangleShape2D_txe5u")
-
-[node name="Clock" type="Area2D" parent="." unique_id=907453112]
+[node name="Clock" type="Area2D" parent="." unique_id=1498918085 instance=ExtResource("1_4sq1v")]
 position = Vector2(640, 192)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("1_5bpgy")
+script = ExtResource("2_edpri")
 prompt_text = "Lihat jam"
 message = "Baru jam empat lewat dikit. Sorenya masih anget."
 extra_lines = PackedStringArray()
 
-[node name="Range" type="CollisionShape2D" parent="Clock" unique_id=308191576]
-position = Vector2(0, -14)
-shape = SubResource("RectangleShape2D_5p8iy")
+[node name="Bench" type="Area2D" parent="." unique_id=223223774 instance=ExtResource("1_4sq1v")]
+position = Vector2(700, 192)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_edpri")
+prompt_text = "Lihat bangku"
+message = "Penuh bangkunya. Ya udah, berdiri aja."
+extra_lines = PackedStringArray()
 
-[node name="TrashBin" type="Area2D" parent="." unique_id=1046120561]
+[node name="TrashBin" type="Area2D" parent="." unique_id=592544568 instance=ExtResource("1_4sq1v")]
 position = Vector2(752, 192)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("1_5bpgy")
+script = ExtResource("2_edpri")
 prompt_text = "Periksa"
 message = "Bungkus Roti A numpuk. Laku banget kayaknya."
 extra_lines = PackedStringArray()
 
-[node name="Range" type="CollisionShape2D" parent="TrashBin" unique_id=995119234]
-position = Vector2(0, -14)
-shape = SubResource("RectangleShape2D_carcb")
-
-[node name="DisplayCase" type="Area2D" parent="." unique_id=562982120]
+[node name="DisplayCase" type="Area2D" parent="." unique_id=523120730 instance=ExtResource("1_4sq1v")]
 position = Vector2(944, 192)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("1_5bpgy")
+script = ExtResource("2_edpri")
 prompt_text = "Lihat etalase"
 message = "Rotinya masih ngebul. Wanginya bikin laper."
 extra_lines = PackedStringArray()
 
-[node name="Range" type="CollisionShape2D" parent="DisplayCase" unique_id=166592204]
-position = Vector2(0, -14)
-shape = SubResource("RectangleShape2D_g2xpr")
-
-[node name="TicketInfo" type="Area2D" parent="." unique_id=326475149]
+[node name="TicketInfo" type="Area2D" parent="." unique_id=1671575672 instance=ExtResource("1_4sq1v")]
 position = Vector2(1112, 192)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("1_5bpgy")
+script = ExtResource("2_edpri")
 prompt_text = "Baca informasi"
 message = "'Antre di loket, siapkan uang pas.' Dari dulu ya gitu."
 extra_lines = PackedStringArray()
 
-[node name="Range" type="CollisionShape2D" parent="TicketInfo" unique_id=178456286]
-position = Vector2(0, -14)
-shape = SubResource("RectangleShape2D_12rij")
-
-[node name="DirectionSign" type="Area2D" parent="." unique_id=1009982993]
+[node name="DirectionSign" type="Area2D" parent="." unique_id=1362413746 instance=ExtResource("1_4sq1v")]
 position = Vector2(1400, 192)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("1_5bpgy")
+script = ExtResource("2_edpri")
 prompt_text = "Baca petunjuk"
 message = "Keluar lewat timur. Naik angkot, terus jalan dikit nyampe kampung."
 extra_lines = PackedStringArray()
 
-[node name="Range" type="CollisionShape2D" parent="DirectionSign" unique_id=496678756]
-position = Vector2(0, -14)
-shape = SubResource("RectangleShape2D_67kyw")
-
-[node name="PetCat" type="Area2D" parent="." unique_id=2146574671]
+[node name="PetCat" type="Area2D" parent="." unique_id=301762438 instance=ExtResource("1_4sq1v")]
 position = Vector2(444, 192)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("1_5bpgy")
+script = ExtResource("2_edpri")
 prompt_text = "Elus kucing"
 message = "Pus, pus... sini. Ih, alus banget bulumu."
 extra_lines = PackedStringArray()
-metadata/tells = NodePath("../../Effects/Cat")
-
-[node name="Range" type="CollisionShape2D" parent="PetCat" unique_id=848156317]
-position = Vector2(0, -14)
-shape = SubResource("RectangleShape2D_3byja")
