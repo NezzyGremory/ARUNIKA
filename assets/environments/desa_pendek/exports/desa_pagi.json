@@ -1,0 +1,28 @@
+{ "frames": [
+   {
+    "filename": "desa_pagi.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 132, "h": 44 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 132, "h": 44 },
+    "sourceSize": { "w": 132, "h": 44 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.14-beta1-x64",
+  "image": "desa_pagi.png",
+  "format": "RGBA8888",
+  "size": { "w": 132, "h": 44 },
+  "scale": "1",
+  "slices": [
+   { "name": "pintu_buka", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 0, "w": 56, "h": 44 } }] },
+   { "name": "lingkaran", "keys": [{ "frame": 0, "bounds": {"x": 58, "y": 0, "w": 48, "h": 14 } }] },
+   { "name": "kelereng_a", "keys": [{ "frame": 0, "bounds": {"x": 108, "y": 0, "w": 4, "h": 4 } }] },
+   { "name": "kelereng_b", "keys": [{ "frame": 0, "bounds": {"x": 114, "y": 0, "w": 4, "h": 4 } }] },
+   { "name": "kelereng_c", "keys": [{ "frame": 0, "bounds": {"x": 120, "y": 0, "w": 4, "h": 4 } }] },
+   { "name": "kelereng_d", "keys": [{ "frame": 0, "bounds": {"x": 126, "y": 0, "w": 4, "h": 4 } }] }
+  ]
+ }
+}

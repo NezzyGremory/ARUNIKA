@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = PackedStringArray("raka_batin | | Mereka ngalangin jalannya. Dia jelas nggak nyaman.", "cue | ragu", "raka_batin | | Aku harus gimana? Mereka berlima...", "pause | 0.7", "cue | anjing", "raka_batin | | Anjing kampung itu malah tenang banget. Sarapan.", "cue | gugup", "raka_batin | | Jangan diem aja, Raka. Pikir.", "cue | kaleng", "cue | sadar", "raka_batin | | Tumpukan kaleng kosong... kesenggol dikit aja pasti berisik satu gang.", "raka_batin | | Maaf ya, Guk. Bakal agak kaget.", "cue | nekat", "raka_batin | | Begitu mereka nengok, lari ke dia. Oke. Sekarang.")

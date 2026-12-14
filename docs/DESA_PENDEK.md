@@ -156,11 +156,12 @@ terbuka, Esc menutup itu dulu.
 
 - Pukul 05.00 sampai 18.00 suara jangkrik diganti burung (`morning.wav`); suara orang di pos ronda diam.
 - Setelah bangun, sepeda di depan rumah (06.00 sampai 10.00): E untuk mengantar Adik, berangkat pukul 07.00
-  (`bike_point.gd`, `school_ride.gd`). Adik lalu tidak ada di rumah sampai 13.00.
+  (`bike_point.gd`, `school_ride.gd`). Sepeda berhenti dekat kedai dan mereka jalan
+  kaki ke gerbang (`SCENE_3.md`). Adik lalu tidak ada di rumah sampai 13.00.
 - Raka bersepeda dipotong dari sprite Raka sendiri (`build_bonceng.lua`), Adik dari lembar warga.
 - Jalan buntu di ujung timur menuju sekolah pada siang hari (`day_door.gd`).
-- `tools/build_sekolah.gd`: sekolah, gerbang, kedai "Janji Jawa", pedagang, murid lalu lalang
-  (`traffic.gd`, tanpa kendaraan lain), pohon rindang, daun gugur dan angin (`wind_gusts.gd`).
+- `tools/build_sekolah.gd`: sekolah, gerbang, kedai "Janji Jawa", pedagang, kegiatan pagi murid
+  (`pupil.gd`, lihat `SCENE_3.md`), sepeda di lajurnya, pohon rindang, daun gugur dan angin (`wind_gusts.gd`).
 - `meal_truck.gd`: sekali per sesi truk "Makan Bareng Guys" datang, membagikan makanan, jengat, lalu kabur.
 - Suara jalan sekolah: `music_sekolah.wav` dan `ambient_sekolah.wav`, tanpa suara kerumunan.
 - Setelah truk pergi, bel masuk berbunyi (`school_bell.gd`) dan semua murid lari masuk gerbang. Di luar

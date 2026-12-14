@@ -16,6 +16,8 @@ var _portrait: TextureRect
 var _name_plate: PanelContainer
 var _name: Label
 var _arrow: TextureRect
+## The large portrait beside the box, for those who have one.
+var _bust: PanelContainer
 
 @onready var _prompt: Label = $Prompt
 @onready var _panel: Panel = $MessagePanel
@@ -67,6 +69,43 @@ func show_message(speaker: String, text: String, portrait: Texture2D = null) -> 
 	_name_plate.reset_size()
 	_panel.show()
 	_refresh_prompt()
+
+
+func is_typing() -> bool:
+	return _reading and int(_shown) < _text.text.length()
+
+
+func finish_typing() -> void:
+	_shown = _text.text.length()
+	_breath = 0.0
+
+
+## Stays up through a conversation, a little darker while somebody else is talking.
+func show_bust(picture: Texture2D) -> void:
+	if _bust == null:
+		_bust = PanelContainer.new()
+		_bust.name = "Bust"
+		_bust.add_theme_stylebox_override("panel", PixelStyle.box("panel", 5, Vector4(4, 4, 4, 4)))
+		_bust.position = Vector2(342, 60)
+		_bust.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var art := PixelStyle.picture(null, Rect2(0, 0, 72, 72))
+		art.name = "Art"
+		art.custom_minimum_size = Vector2(72, 72)
+		_bust.add_child(art)
+		add_child(_bust)
+	(_bust.get_node("Art") as TextureRect).texture = picture
+	_bust.modulate = Color.WHITE
+	_bust.show()
+
+
+func dim_bust() -> void:
+	if _bust:
+		_bust.modulate = Color(0.62, 0.6, 0.7)
+
+
+func hide_bust() -> void:
+	if _bust:
+		_bust.hide()
 
 
 func hide_message() -> void:

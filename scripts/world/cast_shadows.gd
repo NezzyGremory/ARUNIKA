@@ -40,7 +40,7 @@ func _ready() -> void:
 	_flat.set_shader_parameter("flutter", 0.0)
 	_flat.set_shader_parameter("silhouette", true)
 	var area := get_parent()
-	for path: String in ["Scenery", "Counters", "Effects/Trees", "NPCs", "Walkers", "Dogs"]:
+	for path: String in ["Scenery", "Counters", "Effects/Trees", "NPCs", "Walkers", "Dogs", "Escort"]:
 		var group := area.get_node_or_null(path)
 		if group:
 			for caster: Node2D in group.get_children():

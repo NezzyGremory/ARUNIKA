@@ -12,10 +12,10 @@ function Export-Art([string]$Name, [string[]]$Options) {
     if ($LASTEXITCODE -ne 0) { Write-Output "Aseprite failed: $Name"; exit 1 }
 }
 
-foreach ($name in 'desa_rumah', 'desa_gerobak', 'desa_benda', 'desa_sampah', 'desa_flora', 'desa_sekolah') {
+foreach ($name in 'desa_rumah', 'desa_gerobak', 'desa_benda', 'desa_sampah', 'desa_flora', 'desa_sekolah', 'desa_pagi') {
     Export-Art $name '--data', "$out\$name.json", '--format', 'json-array', '--list-slices'
 }
-foreach ($name in 'desa_jalan', 'desa_mid', 'asap', 'anjing', 'tidur') { Export-Art $name @() }
+foreach ($name in 'desa_jalan', 'desa_mid', 'asap', 'anjing', 'anjing_gang', 'tidur') { Export-Art $name @() }
 Export-Art 'desa_warga' '--sheet-type', 'rows', '--sheet-columns', '16'
 Export-Art 'bonceng' '--sheet-type', 'rows', '--sheet-columns', '8'
 Export-Art 'kucing_abu' '--sheet-type', 'horizontal'

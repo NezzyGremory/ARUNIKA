@@ -34,6 +34,7 @@ func _sleep(visitor: Node2D) -> void:
 		# A new school morning: the meals come again and the bell has not rung.
 		world.call("clear_flag", &"bell_rung")
 		world.call("clear_flag", &"mbg_done")
+		world.call("clear_flag", &"bike_at_school")
 		blanket.visible = false
 		visitor.visible = true
 		enabled = true

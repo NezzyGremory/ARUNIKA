@@ -14,8 +14,8 @@ const STAIRS := 268.0
 const TIDUR := "res://assets/environments/desa_pendek/exports/tidur.png"
 ## Sheet rows of the family.
 const MOTHER := 5
-const SISTER := 6
-const UNIFORM := 23
+const SISTER := preload("res://resources/characters/anak_adikrumah_frames.tres")
+const UNIFORM := preload("res://resources/characters/anak_adikpagi_frames.tres")
 
 ## [node name, x, prompt, text]
 const DOWNSTAIRS := [
@@ -73,7 +73,7 @@ func _ground_floor() -> Node:
 
 	var walkers := _node(Node2D.new(), "Walkers", root) as Node2D
 	walkers.z_index = -1
-	var sister := _person(walkers, "Adik", _person_frames(PEOPLE_SHEET, SISTER, 3.0), 360, "res://scripts/characters/walker.gd", ["Adik", [
+	var sister := _person(walkers, "Adik", SISTER, 360, "res://scripts/characters/walker.gd", ["Adik", [
 		"Mas Raka! Oleh-olehku endi?",
 		"Raka: Baru juga masuk, udah ditodong.",
 		"Roti A, lho. Kan wis janji!",
@@ -193,10 +193,10 @@ func _morning(root: Node) -> void:
 			"Raka: Nggih, Bu. Wangine tekan ndhuwur.",
 			"Adimu kae kandhani, ojo ngalamun wae. Selak telat.",
 			"Raka: Siap, Bu."]},
-		{"path": "Walkers/Adik", "gone": &"took_sister", "greeting": "Mas, tangi tenan?", "frames": _person_frames(PEOPLE_SHEET, UNIFORM, 2.0),
+		{"path": "Walkers/Adik", "gone": &"took_sister", "greeting": "Mas, tangi tenan?", "frames": UNIFORM,
 			"stops": [[440.0, 16.0, "act", false], [392.0, 4.0, "idle", false, "Sepatuku endi, yo?"], [440.0, 14.0, "act", false]],
 			"lines": [
-				"Mas, cepet! Aku arep mangkat sekolah.",
+				"Mas, cepet! Nyong arep mangkat sekolah.",
 				"Raka: Yo sarapane dientekke sik.",
 				"Mengko Mas sing ngeterke sekolah, yo? Numpak sepeda!",
 				"Raka: Iyo, iyo."]},

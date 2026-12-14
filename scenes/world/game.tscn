@@ -1,72 +1,81 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dtpim1wit0t41"]
 
-[ext_resource type="Script" path="res://scripts/world/world_manager.gd" id="1"]
+[ext_resource type="Script" uid="uid://h5ltwgdl8s1t" path="res://scripts/world/world_manager.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/areas/station_arunika/station_arunika.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://da841rauxoap2" path="res://scenes/player/player.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/dialogue/interaction_ui.tscn" id="4"]
-[ext_resource type="Script" path="res://scripts/ui/tutorial_ui.gd" id="5"]
-[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="7"]
-
-[ext_resource type="Shader" path="res://shaders/lighting/atmospheric_tint.gdshader" id="6"]
-
-[ext_resource type="Script" path="res://scripts/world/world_time.gd" id="8"]
-[ext_resource type="Script" path="res://scripts/world/weather.gd" id="9"]
-[ext_resource type="Script" path="res://scripts/world/environment_director.gd" id="10"]
+[ext_resource type="Script" uid="uid://u0qeothyuj46" path="res://scripts/ui/tutorial_ui.gd" id="5"]
+[ext_resource type="Shader" uid="uid://c4jc26j8ljcga" path="res://shaders/lighting/atmospheric_tint.gdshader" id="6"]
+[ext_resource type="Script" uid="uid://bhrpgaq1hx1wj" path="res://scripts/ui/hud.gd" id="7"]
+[ext_resource type="Script" uid="uid://cwicttmf4ysab" path="res://scripts/world/world_time.gd" id="8"]
+[ext_resource type="Script" uid="uid://c8tb8ratcywyv" path="res://scripts/world/weather.gd" id="9"]
+[ext_resource type="Script" uid="uid://3up3wt7lfp6o" path="res://scripts/world/environment_director.gd" id="10"]
 
 [sub_resource type="ShaderMaterial" id="grade"]
 shader = ExtResource("6")
+shader_parameter/intensity = 1.0
+shader_parameter/shade_tint = Vector4(1, 1, 1, 1)
+shader_parameter/light_tint = Vector4(1, 1, 1, 1)
+shader_parameter/saturation = 1.0
+shader_parameter/bloom = 0.0
+shader_parameter/vignette = 0.0
+shader_parameter/sunlight = Vector4(1, 1, 1, 1)
+shader_parameter/sun = Vector2(0.86, -0.12)
+shader_parameter/rays = 0.0
+shader_parameter/glow = 0.0
 
-[node name="Game" type="Node2D"]
+[node name="Game" type="Node2D" unique_id=1412017419]
 script = ExtResource("1")
 first_area = ExtResource("2")
 
-[node name="Player" parent="." instance=ExtResource("3")]
+[node name="Player" parent="." unique_id=282143618 instance=ExtResource("3")]
 
-[node name="WorldTime" type="Node" parent="."]
+[node name="WorldTime" type="Node" parent="." unique_id=1010161448]
 script = ExtResource("8")
 
-[node name="Weather" type="Node2D" parent="."]
+[node name="Weather" type="Node2D" parent="." unique_id=1402876115]
 script = ExtResource("9")
 
-[node name="Environment" type="CanvasModulate" parent="."]
+[node name="Environment" type="CanvasModulate" parent="." unique_id=169160622]
 script = ExtResource("10")
 
-[node name="Atmosphere" type="CanvasLayer" parent="."]
-layer = 1
+[node name="Atmosphere" type="CanvasLayer" parent="." unique_id=2055365881]
 
-[node name="Grade" type="ColorRect" parent="Atmosphere"]
+[node name="Grade" type="ColorRect" parent="Atmosphere" unique_id=439402204]
 material = SubResource("grade")
 offset_right = 426.0
 offset_bottom = 240.0
 mouse_filter = 2
 
-[node name="InteractionUI" parent="." instance=ExtResource("4")]
+[node name="InteractionUI" parent="." unique_id=1583186140 instance=ExtResource("4")]
 layer = 2
 
-[node name="TutorialUI" type="CanvasLayer" parent="."]
+[node name="TutorialUI" type="CanvasLayer" parent="." unique_id=1585085429]
 layer = 2
 script = ExtResource("5")
 
-[node name="Panel" type="PanelContainer" parent="TutorialUI"]
+[node name="Panel" type="PanelContainer" parent="TutorialUI" unique_id=862721303]
 offset_left = 93.0
 offset_top = 8.0
 offset_right = 333.0
 offset_bottom = 24.0
 mouse_filter = 2
 
-[node name="Text" type="Label" parent="TutorialUI/Panel"]
+[node name="Text" type="Label" parent="TutorialUI/Panel" unique_id=587237531]
 layout_mode = 2
 horizontal_alignment = 1
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=92076273]
 layer = 2
 script = ExtResource("7")
 
-[node name="Fade" type="CanvasLayer" parent="."]
+[node name="Fade" type="CanvasLayer" parent="." unique_id=1368609667]
 layer = 10
 
-[node name="Black" type="ColorRect" parent="Fade"]
-offset_right = 426.0
-offset_bottom = 240.0
+[node name="Black" type="ColorRect" parent="Fade" unique_id=1507625440]
+offset_left = 36.0
+offset_top = 19.0
+offset_right = 462.0
+offset_bottom = 259.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)

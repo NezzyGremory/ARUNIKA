@@ -118,8 +118,7 @@ local function ride(p, pose, step, pal)
   leg(turn, pal.P, p.shorts and pal.S or pal.P)
   T.stamp(T.sleeve(T.ARM_BENT, p), 20, top + 20)
   T.line(29, top + 25, 33, 35, pal.S); T.line(29, top + 26, 33, 36, pal.s)
-  T.stamp(p.hat, 15, top)
-  T.features(p, top, pose ~= "walk" and step == 3)
+  T.head(p, top, pose, step)
   return true
 end
 
@@ -194,7 +193,7 @@ local WARGA = {
   { head = "bun", torso = "shirt", A = "d9b25a", a = "a47a39", D2 = "efd58a", C = "f4f4ec", c = "c4c6c0", D = "ffffff",
     P = "c02c30", p = "8c1c24", skirt = true, short = true, small = true, face = 11, tone = TONE.brown, act = "wave" },
   { head = "short", torso = "shirt", A = "5a6a8a", a = "3f4f6e", D2 = "8090b0", C = "f4f4ec", c = "c4c6c0", D = "ffffff",
-    P = "c02c30", p = "8c1c24", shorts = true, short = true, small = true, face = 1, tone = TONE.light, act = "wave" },
+    P = "c02c30", p = "8c1c24", shorts = true, short = true, small = true, face = 8, tone = TONE.light, act = "wave" },
   -- 28: sells toys. 29: hands out the meals. 30: was nearly run over.
   { head = "caping", torso = "kaos", A = "8b6440", a = "64452f", D2 = "ad8457", C = "4a7a5a", c = "33583f", D = "72a67c",
     P = "4d4848", p = "34333b", sandals = true, short = true, face = 9, tone = TONE.brown, act = "proud" },
@@ -210,11 +209,14 @@ local WARGA = {
   { head = "kuncir", torso = "shirt", A = "f2b84a", a = "c48a30", D2 = "f2b84a", C = "f4f4ec", c = "c4c6c0", D = "ffffff",
     P = "c02c30", p = "8c1c24", skirt = true, short = true, small = true, carry = "tas", satchel = true, face = 2, tone = TONE.brown, act = "wave" },
   { head = "short", torso = "shirt", A = "5a6a8a", a = "3f4f6e", D2 = "5a6a8a", C = "f4f4ec", c = "c4c6c0", D = "ffffff",
-    P = "c02c30", p = "8c1c24", shorts = true, short = true, small = true, carry = "tas", satchel = true, face = 6, tone = TONE.tan, act = "wave" },
+    P = "c02c30", p = "8c1c24", shorts = true, short = true, small = true, carry = "tas", satchel = true, face = 3, tone = TONE.tan, act = "wave" },
   { head = "bun", torso = "shirt", A = "d9b25a", a = "a47a39", D2 = "d9b25a", C = "f4f4ec", c = "c4c6c0", D = "ffffff",
     P = "c02c30", p = "8c1c24", skirt = true, short = true, small = true, carry = "tas", satchel = true, face = 5, tone = TONE.light, act = "wave" },
   { head = "peci", torso = "shirt", A = "34333b", a = "24232b", D2 = "34333b", C = "f4f4ec", c = "c4c6c0", D = "ffffff",
-    P = "c02c30", p = "8c1c24", shorts = true, short = true, small = true, carry = "tas", satchel = true, face = 7, tone = TONE.brown, act = "wave" },
+    P = "c02c30", p = "8c1c24", shorts = true, short = true, small = true, carry = "tas", satchel = true, face = 8, tone = TONE.brown, act = "wave" },
+  -- 37: a teacher in her khaki uniform, at the gate every morning.
+  { head = "hijab", torso = "tunic", A = "8a6a48", a = "684e34", D2 = "b09068", C = "c8a870", c = "9c8050", D = "e4cc98",
+    P = "c8a870", p = "9c8050", skirt = true, face = 2, tone = TONE.light, act = "wave" },
 }
 
 local traits = {}
@@ -224,17 +226,10 @@ KIT = {
   path = DIR .. "/desa_warga.aseprite",
   people = WARGA,
   traits = traits,
-  extend = function(heads, head, faces, torsos, activities, tools)
+  extend = function(torsos, activities, tools)
     T = tools
     T.disc = function(cx, cy, r) T.rect(cx - r, cy - r, r * 2 + 1, r * 2 + 1, T.hex("f4e8b0")) end
     for name, act in pairs(ACT) do activities[name] = act end
-    -- Two bunches tied with ribbons.
-    heads.kuncir = head({
-      "..................", "......HHHHHH......", "....HHhhGGhhHH....", "...HhhGGhhhhhhH...",
-      "..Hhhhhhhhhhhhh H..", ".AAhhhhhhhhhhhhAA.", "HHAhhhhHhhhHhhhAHH", "HhHhHhhHsHhHhhhHhH",
-      "HhHHhHsSSSsHhhHhhH", ".HHhHsSSSSSSsHhHH.",
-    })
-    for j, row in ipairs(heads.kuncir) do heads.kuncir[j] = row:gsub(" ", "h"):sub(1, 18) end
     -- Plain T-shirt with a round neck and a small print.
     torsos.kaos = {
       "......ssSs......", "....cCsSSsCc....", "..cCCCCssCCCCc..", ".cCDCCCCCCCCCDc.", ".cCDCCCCCCCCCDc.",
@@ -257,7 +252,7 @@ KIT = {
       ".cCCCCCYCCCCCCc.", ".cCCCCCYCCCCCCc.", "................",
     }
     for _, p in ipairs(WARGA) do
-      if p.act == "ride" then p.rows, p.hat = torsos[p.torso], heads[p.head] end
+      if p.act == "ride" then p.rows = torsos[p.torso] end
     end
   end,
   draw = function(p, pose, step, pal)

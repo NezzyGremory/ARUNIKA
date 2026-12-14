@@ -200,6 +200,15 @@ func _spawns(root: Node, places: Dictionary) -> void:
 		(_node(Marker2D.new(), place, spawns) as Marker2D).position = Vector2(places[place], FLOOR)
 
 
+## The soft footfall of an actor.gd person.
+func _steps(actor: Node) -> void:
+	var steps := _node(AudioStreamPlayer2D.new(), "Steps", actor) as AudioStreamPlayer2D
+	steps.stream = load("res://assets/audio/station/step2.wav")
+	steps.bus = &"SFX"
+	steps.volume_db = -20.0
+	steps.max_distance = 420.0
+
+
 ## A shader drawn on a plain rectangle that knows its own size.
 func _rect(parent: Node, node_name: String, rect: Rect2, shader: String) -> ColorRect:
 	var area := _node(ColorRect.new(), node_name, parent) as ColorRect

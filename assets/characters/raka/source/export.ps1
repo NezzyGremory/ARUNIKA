@@ -23,6 +23,13 @@ foreach ($tag in (& $Aseprite -b --list-tags "$PSScriptRoot\raka.aseprite" | Out
     if ($LASTEXITCODE -ne 0) { exit 1 }
 }
 
+# His acting for directed scenes; tools/build_scene3_cast.gd turns it into SpriteFrames.
+if (Test-Path "$PSScriptRoot\raka_adegan.aseprite") {
+    & $Aseprite -b "$PSScriptRoot\raka_adegan.aseprite" --sheet "$raka\exports\raka_adegan_sheet.png" `
+        --sheet-type horizontal --data "$raka\exports\raka_adegan_sheet.json" --format json-array --list-tags | Out-String | Out-Null
+    if ($LASTEXITCODE -ne 0) { exit 1 }
+}
+
 # The clothes he wears at home, if they have been made.
 if (Test-Path "$PSScriptRoot\raka_santai.aseprite") {
     & $Aseprite -b "$PSScriptRoot\raka_santai.aseprite" --sheet "$raka\exports\raka_santai_sheet.png" `

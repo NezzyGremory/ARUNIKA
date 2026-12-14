@@ -1,24 +1,27 @@
 extends Node2D
 ## Raka pedalling his sister to school. In the village it carries them off the east end; in
-## the school street it brings them to the gate, where she hops off and goes in. The player
+## the school street it stops short of the gate, and they walk the rest. The player
 ## goes along unseen, so the camera follows.
 
 const SPEED := 95.0
-const SHEET := preload("res://assets/environments/desa_pendek/exports/desa_warga.png")
 ## Raka on the bicycle, cut from his own sprite: with her in the jacket, with her at home
 ## clothes, then the same two on his own.
 const BIKE := preload("res://assets/environments/desa_pendek/exports/bonceng.png")
-const SISTER_ROW := 23
 const PICK_UP := 110.0
 const ROAD := 200.0
+
+## The lane they ride in, and how far from the end they draw in to the kerb.
+@export var lane: float = ROAD
+const DRAWS_IN := 100.0
 
 ## Where the ride ends here.
 @export var to_x: float = 0.0
 ## The next street; empty where the ride ends at the school.
 @export_file("*.tscn") var next: String = ""
-## The gate she walks to.
-@export var gate_x: float = 0.0
+## The bicycle standing where they got off, and its shade.
+@export var parked: Array[NodePath] = []
 
+var _checked := false
 var _riding := false
 var _stage := 0
 var _bike: AnimatedSprite2D
@@ -33,7 +36,7 @@ func _ready() -> void:
 func start(from_x: float = NAN) -> void:
 	var player := get_tree().get_first_node_in_group(&"player") as Node2D
 	# Out on the road, not up on the kerb.
-	position = Vector2(player.position.x if is_nan(from_x) else from_x, ROAD)
+	position = Vector2(player.position.x if is_nan(from_x) else from_x, lane)
 	var santai := (player.get_node("AnimatedSprite2D") as AnimatedSprite2D).sprite_frames.resource_path.contains("santai")
 	_bike = AnimatedSprite2D.new()
 	_row = 1 if santai else 0
@@ -51,6 +54,9 @@ func _process(delta: float) -> void:
 	if world == null:
 		return
 	var player := get_tree().get_first_node_in_group(&"player") as Node2D
+	if not _checked:
+		_checked = true
+		_show_parked(world)
 	if _stage == 0 and next == "" and not _riding and world.call("has_flag", &"riding"):
 		start(30.0)
 		player.position.x = position.x
@@ -62,9 +68,13 @@ func _process(delta: float) -> void:
 	_hold(player)
 	# Gathers speed, and eases off before stopping at the gate.
 	var goal := SPEED if next != "" else clampf((to_x - position.x) * 2.0, 22.0, SPEED)
+	if lane != ROAD and to_x - position.x < DRAWS_IN + 30.0 and _someone_at_kerb():
+		goal = 0.0
 	_speed = move_toward(_speed, goal, PICK_UP * delta)
 	_bike.speed_scale = _speed / SPEED
 	position.x = move_toward(position.x, to_x, _speed * delta)
+	if lane != ROAD:
+		position.y = lerpf(ROAD, lane, smoothstep(0.0, DRAWS_IN, to_x - position.x))
 	player.position.x = position.x
 	if position.x != to_x or bool(world.get("is_transitioning")):
 		return
@@ -73,7 +83,14 @@ func _process(delta: float) -> void:
 		world.call("change_area", next, &"Start")
 	else:
 		_stage = 1
-		_drop_off(world)
+		_get_off(world)
+
+
+## Nobody is ridden into: they wait in their lane until the children have passed.
+func _someone_at_kerb() -> bool:
+	return get_tree().get_nodes_in_group(&"street").any(func(who: Node2D) -> bool:
+		return who.visible and who.position.y > 197.0 and who.position.y < 214.0 \
+				and who.position.x > position.x - 44.0 and who.position.x < to_x + 44.0)
 
 
 func _hold(player: Node2D) -> void:
@@ -81,35 +98,24 @@ func _hold(player: Node2D) -> void:
 	player.process_mode = Node.PROCESS_MODE_DISABLED
 
 
-## She gets down, says goodbye and walks in at the gate.
-func _drop_off(world: Node) -> void:
+## They lean the bicycle there and go on by foot; school_escort.gd takes over.
+func _get_off(world: Node) -> void:
 	_bike.stop()
-	_bike.sprite_frames = _bike_frames(_row + 2)
-	var sister := AnimatedSprite2D.new()
-	sister.sprite_frames = _frames(SISTER_ROW)
-	sister.position = Vector2(-24, -32)
-	add_child(sister)
-	sister.play(&"act")
-	var chatter := get_node_or_null("../Chatter")
-	if chatter:
-		chatter.call("remark", self, "Dadah, Mas! Ati-ati mulihe.")
-	var walk := create_tween()
-	walk.tween_interval(2.2)
-	walk.tween_callback(func() -> void:
-		sister.flip_h = gate_x < position.x - 18.0
-		sister.play(&"walk"))
-	walk.tween_property(sister, "position:x", gate_x - position.x, absf(gate_x - position.x + 18.0) / 34.0)
-	walk.tween_property(sister, "modulate:a", 0.0, 0.5)
-	walk.parallel().tween_property(sister, "position:y", -44.0, 0.5)
-	walk.tween_callback(func() -> void:
-		sister.queue_free()
-		_stage = 2
-		visible = false
-		var player := get_tree().get_first_node_in_group(&"player") as Node2D
-		player.visible = true
-		player.process_mode = Node.PROCESS_MODE_INHERIT
-		world.call("set_flag", &"took_sister")
-		world.call("clear_flag", &"riding"))
+	var player := get_tree().get_first_node_in_group(&"player") as Node2D
+	await get_tree().create_timer(0.35, false).timeout
+	_stage = 2
+	visible = false
+	player.visible = true
+	player.process_mode = Node.PROCESS_MODE_INHERIT
+	world.call("clear_flag", &"riding")
+	world.call("set_flag", &"bike_at_school")
+	_show_parked(world)
+	get_node("../Escort").call("begin", player.position.x)
+
+
+func _show_parked(world: Node) -> void:
+	for path in parked:
+		(get_node(path) as CanvasItem).visible = world.call("has_flag", &"bike_at_school")
 
 
 func _bike_frames(row: int) -> SpriteFrames:
@@ -120,20 +126,4 @@ func _bike_frames(row: int) -> SpriteFrames:
 		texture.atlas = BIKE
 		texture.region = Rect2(i * 80, row * 74, 80, 74)
 		frames.add_frame(&"default", texture)
-	return frames
-
-
-func _frames(row: int) -> SpriteFrames:
-	var frames := SpriteFrames.new()
-	frames.remove_animation(&"default")
-	var column := 0
-	for spec: Array in [[&"idle", 2.6], [&"walk", 10.0], [&"sit", 1.6], [&"act", 4.0]]:
-		frames.add_animation(spec[0])
-		frames.set_animation_speed(spec[0], spec[1])
-		for i in 4:
-			var texture := AtlasTexture.new()
-			texture.atlas = SHEET
-			texture.region = Rect2(column * 48, row * 64, 48, 64)
-			frames.add_frame(spec[0], texture)
-			column += 1
 	return frames

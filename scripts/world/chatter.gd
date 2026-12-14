@@ -88,6 +88,11 @@ func remark(speaker: Node2D, line: String) -> void:
 	_say([speaker], [line])
 
 
+## A short exchange between these people, in turn.
+func talk(who: Array, lines: Array) -> void:
+	_say(who, lines)
+
+
 func _process(delta: float) -> void:
 	if not is_talking():
 		_wait -= delta
@@ -109,7 +114,9 @@ func _process(delta: float) -> void:
 	_bubble.position.x = roundf(speaker.position.x)
 	# Nothing competes with a real conversation.
 	var interactor := get_tree().get_first_node_in_group(&"interactor") as Interactor
-	_bubble.visible = interactor == null or not interactor.is_reading()
+	var dialogue := get_node_or_null("../Dialogue")
+	_bubble.visible = (interactor == null or not interactor.is_reading()) \
+			and (dialogue == null or not dialogue.call("is_playing"))
 
 
 func _say(who: Array, lines: Array) -> void:

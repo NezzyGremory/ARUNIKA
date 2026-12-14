@@ -1,5 +1,5 @@
 -- Raka on his old bicycle with his little sister on the carrier. Raka is cut from his own
--- frames (raka.aseprite and raka_santai.aseprite) and she from the village sheet, so both look
+-- frames (raka.aseprite and raka_santai.aseprite) and she from the sheet of the school children, so both look
 -- exactly as they do on foot; only the legs, arms on the bars and the bicycle are drawn here.
 -- The character files are only read. Never overwrites bonceng.aseprite.
 --   Aseprite.exe -b --script-param dir=<this folder> --script build_bonceng.lua
@@ -35,13 +35,14 @@ local function frames(path)
 end
 
 local raka = app.fs.joinPath(DIR, "../../../characters/raka/source/")
-local people = app.open(app.fs.joinPath(DIR, "desa_warga.aseprite"))
-assert(people, "build desa_warga first")
--- Row 23 is the sister in uniform; her sitting frames are the third group of four.
+local people = app.open(app.fs.joinPath(DIR, "../../../characters/anak_sd/source/anak_sd.aseprite"))
+assert(people, "build anak_sd first")
+local seat
+for _, tag in ipairs(people.tags) do if tag.name == "adik_sit" then seat = tag.fromFrame.frameNumber end end
 local sister = {}
 for i = 0, 3 do
   local img = Image(people.width, people.height, ColorMode.RGB)
-  img:drawSprite(people, 23 * 16 + 8 + i + 1)
+  img:drawSprite(people, seat + i)
   sister[i + 1] = img
 end
 people:close()

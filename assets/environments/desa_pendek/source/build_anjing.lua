@@ -1,14 +1,17 @@
 -- The strays: long low dogs with floppy ears, facing right, 48 x 32 a cell, paws on the
 -- bottom row. Columns: idle 4, sit 4, walk 8, bark 4, sleep 4; one row a coat.
--- Never overwrites an existing file.
+-- Never overwrites an existing file. Another script may set DOG = {file, coats, poses(tools)}
+-- before running this one; see build_anjing_gang.lua.
 --   Aseprite.exe -b --script-param dir=<this folder> --script build_anjing.lua
 
 local DIR = app.params["dir"]
 assert(DIR, "pass --script-param dir=<source folder>")
-local OUT = app.fs.joinPath(DIR, "anjing.aseprite")
-if app.fs.isFile(OUT) then print("kept anjing") return end
+local NAME = DOG and DOG.file or "anjing"
+local OUT = app.fs.joinPath(DIR, NAME .. ".aseprite")
+if app.fs.isFile(OUT) then print("kept " .. NAME) return end
 
 local W, H, COLUMNS = 48, 32, 24
+local poses
 local function hex(h)
   return app.pixelColor.rgba(tonumber(h:sub(1, 2), 16), tonumber(h:sub(3, 4), 16), tonumber(h:sub(5, 6), 16), 255)
 end
@@ -142,8 +145,14 @@ local function sleep(f)
   rect(36, 30, 8, 1, tan)
 end
 
+poses = { { idle, 4 }, { sit, 4 }, { walk, 8 }, { bark, 4 }, { sleep, 4 } }
+if DOG then
+  poses = DOG.poses({ idle = idle, sit = sit, stand = stand, rest = REST, px = px, rect = rect, shape = shape, hex = hex })
+  COATS = DOG.coats(COATS)
+  COLUMNS = 0
+  for _, p in ipairs(poses) do COLUMNS = COLUMNS + p[2] end
+end
 local image = Image(W * COLUMNS, H * #COATS, ColorMode.RGB)
-local poses = { { idle, 4 }, { sit, 4 }, { walk, 8 }, { bark, 4 }, { sleep, 4 } }
 for row, c in ipairs(COATS) do
   coat, shade, light, tan, tanD = hex(c[1]), hex(c[2]), hex(c[3]), hex(c[4]), hex(c[5])
   local column = 0
@@ -169,4 +178,4 @@ local sprite = Sprite(W * COLUMNS, H * #COATS, ColorMode.RGB)
 sprite.layers[1].name = "anjing"
 sprite:newCel(sprite.layers[1], 1, image, Point(0, 0))
 sprite:saveAs(OUT)
-print("made anjing")
+print("made " .. NAME)

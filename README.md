@@ -56,6 +56,13 @@ yang bersiap sekolah. Rinciannya di [`DESA_PENDEK.md`](docs/DESA_PENDEK.md).
 
 ![Desa Pendek](docs/screenshots/desa_pendek/desa6.png)
 
+## Gang Kenanga
+
+Pagi berikutnya Raka mengantar Adik sampai gerbang SDN 1 Arunika, lalu lewat Gang Kenanga dan
+bertemu lagi dengan Fillya, teman SMA-nya. Rinciannya di [`SCENE_3.md`](docs/SCENE_3.md).
+
+![Gang Kenanga](docs/screenshots/scene3/16_tendang.png)
+
 ## Kontrol
 
 | Aksi | Tombol |

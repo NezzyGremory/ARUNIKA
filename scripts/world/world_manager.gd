@@ -33,9 +33,15 @@ func _ready() -> void:
 	_interactor.target_changed.connect(_ui.set_target)
 	_interactor.message_opened.connect(func(text: String) -> void:
 		_ui.show_message(_interactor.speaker(), text, _portrait_of(_interactor.reading()) if _interactor.speaker() else null)
-		_hud.set_reading(true))
+		_hud.set_reading(true)
+		var who := _interactor.reading().get_parent() if _interactor.reading() else null
+		if who and who.has_method(&"portrait") and _interactor.speaker():
+			_ui.show_bust(who.call(&"portrait"))
+		else:
+			_ui.dim_bust())
 	_interactor.message_closed.connect(func() -> void:
 		_ui.hide_message()
+		_ui.hide_bust()
 		_hud.set_reading(false))
 	_tutorial.setup(self, _player, _interactor)
 	area_changed.connect(func(entered: Area) -> void:
@@ -178,6 +184,36 @@ func blink(during: Callable, wait: float = 0.0) -> void:
 	_player.process_mode = Node.PROCESS_MODE_INHERIT
 	_interactor.settle(SETTLE_TIME)
 	is_transitioning = false
+
+
+## Takes the player's hands off Raka for a scene, and gives them back. He stands still and
+## can be moved by whoever asked.
+func hold(on: bool) -> void:
+	_player.velocity = Vector2.ZERO
+	_player.set_physics_process(not on)
+	_interactor.set_physics_process(not on)
+	if on:
+		_ui.set_target(null)
+		if _player.state != Player.State.IDLE:
+			_player.state = Player.State.IDLE
+			_player.state_changed.emit(_player.state)
+	else:
+		_interactor.settle(SETTLE_TIME)
+
+
+func face_player(x: float) -> void:
+	_player._update_facing(signf(x - _player.position.x))
+
+
+## Walks Raka to x while he is held, or runs him there.
+func walk_player(x: float, pace: float) -> void:
+	var sprite := _player.get_node("AnimatedSprite2D") as AnimatedSprite2D
+	face_player(x)
+	sprite.play(&"run" if pace > 60.0 else &"walk")
+	while _player.position.x != x:
+		_player.position.x = move_toward(_player.position.x, x, pace * get_physics_process_delta_time())
+		await get_tree().physics_frame
+	sprite.play(&"idle")
 
 
 func notice(text: String) -> void:

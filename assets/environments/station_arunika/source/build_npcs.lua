@@ -4,7 +4,7 @@
 -- idle 4 (breathing, wind, blink), walk 4, sit 4, act 4 (what that person is busy with). Never overwrites an existing file.
 
 -- Another area draws its own people with this script by setting the global KIT first:
---   path, people, traits, and extend(heads, head, faces, torsos, activities, tools).
+--   path, people, traits, and extend(torsos, activities, tools).
 -- See assets/environments/desa_pendek/source/build_warga.lua.
 
 local DIR = app.params["dir"]
@@ -24,171 +24,6 @@ local BASE = {
 }
 
 ---------------------------------------------------------------- heads (18 wide, 18 tall)
-
-local FACE = {
-  "..HhsSSSSSSSSSs...",
-  "..HhsSSSSSSSSSS...",
-  "..HhsSSSSSSSSSS...",
-  "..HhsSSSSSSSSSS...",
-  "...LsSSSSSSSSSS...",
-  "...ssSSSSSSSSSs...",
-  "....sSSSSSSSSs....",
-  ".....ssSSSSSs.....",
-}
-
--- Ten columns by six rows: brows, two eye rows, nose, mouth, chin.
--- z stubble, r lips, g spectacle frame, e iris, n laugh line.
-local FACES = {
-  -- 0: stubble, heavy brows, narrow eyes.
-  { "..HHH..HHH", "..EWE..EWE", "..s.....s.", "......ss..", "..zzMMMzz.", "...zzzzz.." },
-  -- 1: long lashes, warm smile, rosy cheeks.
-  { "...hh...hh", "..EEE..EEE", "..We....We", ".BB...s.BB", "...rrrr...", "....rr...." },
-  -- 2: big round eyes and a wide grin.
-  { "..hhh..hhh", "..EWE..EWE", "..EeE..EeE", "......s...", "...MWWWM..", "....MMM..." },
-  -- 3: slanted almond eyes, small red mouth, a mole.
-  { ".hhh....hh", "..EEEE..EE", "...We...We", "......s..K", ".....rr...", ".........." },
-  -- 4: eyes closed in a laugh, open smile.
-  { "..hhh..hhh", "...EE...EE", "..E..E.E.E", ".BBn..snBB", "...MrrrM..", "....MMM..." },
-  -- 5: straight brows, square jaw, set mouth.
-  { ".EEEE.EEEE", "..WE...WE.", "..ss...ss.", "......ss..", "....MMMM..", "..s.....s." },
-  -- 6: spectacles, white brows and moustache, wrinkles.
-  { "..XXX..XXX", ".gggg.gggg", ".gWEgggWEg", "..gg.ss.gg", ".nXXXXXXXn", "...x.MM.x." },
-  -- 7: large bright eyes, tiny mouth.
-  { "...h....h.", "..EEE..EEE", "..WEE..WEE", "..eWe..eWe", ".BB..s..BB", ".....rr..." },
-  -- 8: full moustache, deep-set eyes, lined face.
-  { "..HHHH.HHH", "..ss....ss", "..EW....EW", ".n....ss.n", "..HHHHHHH.", "....nMM..." },
-  -- 10 to 15: more faces.
-  { "...HH...HH", "..EE....EE", "..EWE..EWE", "......s...", "....MM....", ".........." },
-  { "..hh....hh", ".hEEE.hEEE", "..eWe..eWe", ".BB..ss.BB", "...MrrM...", ".........." },
-  { "..HHH..HHH", "..........", "..EEE..EEE", "......ss..", "..nMMMMn..", "....zz...." },
-  { "...h....h.", "..We....We", "..Ee....Ee", "......s...", "...MWWM...", ".........." },
-  { ".gggg.gggg", ".gWEggWEg.", ".gggg.gggg", "......ss..", "....rrr...", ".........." },
-  { "..HH....HH", "..EE....EE", "...E.....E", ".z....ss.z", "..zMMMMz..", "..zzzzzz.." },
-  -- 16 to 19: the seller and the homecomers.
-  { ".hh.....hh", "h..h...h..", "..EE...EE.", "BBB.....BB", "..rWWWWr..", "...rrrr..." },
-  { ".HHHH.HHHH", "..EE...EE.", ".s..s.s..s", "....ssss..", ".zMMWWMMz.", ".zzzzzzzz." },
-  { "..........", ".EEEE.EEEE", ".EWeE.EWeE", ".EEEE.EEEE", "......s...", "....rr...." },
-  { ".XXX...XXX", "XX......XX", "..s.E..E.s", ".nn.sss.nn", "..XXXXXX..", "...XXXX..." },
-}
-
-local function head(top)
-  local rows = {}
-  for _, r in ipairs(top) do rows[#rows + 1] = r end
-  for _, r in ipairs(FACE) do rows[#rows + 1] = r end
-  return rows
-end
-
-local HEADS = {
-  cap = head({
-    "..................",
-    "......AAAAAA......",
-    "....AADDDAAAAA....",
-    "...AADDAAAAAAAA...",
-    "...ADAAAAAAAAAaa..",
-    "..aAAAAAAXXAAAAa..",
-    "..aaaaaaaaaaaaaaaa",
-    "..HhhhHHHaaaaaaaa.",
-    "..HhGhHHhhHhhH....",
-    "..HhhhHsSSSHsS....",
-  }),
-  short = head({
-    ".......H..H.......",
-    ".....HHhHHhHH.....",
-    "...HHhhGGhhhhHH...",
-    "..HhhGGhhhhGGhhH..",
-    ".HhhGhhhhhhhhGhH..",
-    ".HhhhhhHhhhhhhhhH.",
-    "..HhhHhhhhHhhhhH..",
-    ".HhhHhhHhhhHhhHh..",
-    "..HhhhHsHhhsHhhH..",
-    "..HhhHsSSHsSSHh...",
-  }),
-  bun = head({
-    "..................",
-    "......HHHHHH......",
-    "....HHhhGGhhHH....",
-    "..hhHhGGhhhhhhH...",
-    ".hGhhhhhhhhGGhhH..",
-    "hGhhHhhhhhhhhhhH..",
-    "hhhHHhhhHhhhhhhhH.",
-    "hhHHhhhHsHhhhhhhH.",
-    ".HHhhhHsSSHHhhhH..",
-    "..HhhHsSSSSSSHhH..",
-  }),
-  bob = head({
-    "..................",
-    "......HHHHHHH.....",
-    "....HHhhhGGhhH....",
-    "...HhhGGGhhhhhH...",
-    "..HhGGhhhhhhhhhH..",
-    "..HhhhhhhhhhAAhhH.",
-    ".HhhhhhhhhhhaahhH.",
-    ".HhhHhhhhHhhhhhhH.",
-    ".HhhhHhhhhhhhhhhH.",
-    ".HhhHsSSSSSSSSHhH.",
-  }),
-  peci = head({
-    "..................",
-    "..................",
-    ".....KKKKKKKK.....",
-    "....KHHHHhhHHK....",
-    "....KHHHHHHHhhK...",
-    "....KHHHHHHHHHK...",
-    "...KKKKKKKKKKKKK..",
-    "..xXxxsSSSSSSSs...",
-    "..XxxsSSSSSSSSS...",
-    "..xXxsSSssSSSss...",
-  }),
-  officer = head({
-    "..................",
-    ".....AAAAAAAA.....",
-    "...AADDDDDAAAAA...",
-    "..ADDAAAAAAAAAAA..",
-    "..aAAAAAAYYAAAAa..",
-    "...aaaaaaYyaaaaa..",
-    "...YyYyYyYyYyYy...",
-    "..HHKKKKKKKKKKKKK.",
-    "..HhHHsSSSSSsKKK..",
-    "..HhhHsSSSSSSSs...",
-  }),
-}
-
-local HIJAB = {
-  "..................",
-  "......AAAAAA......",
-  "....AADDDAAAAA....",
-  "...ADDAAAAAAAAA...",
-  "..ADAAAAAAAAAAAa..",
-  "..AAAaaaaaaaaAAa..",
-  ".AAAaXXsssssssAa..",
-  ".AAaasSSSSSSSSaA..",
-  ".AAaSSSSSSSSSSaa..",
-  ".AAaSSSSSSSSSSaa..",
-  ".AAaSSSSSSSSSSa...",
-  ".AAaSSSSSSSSSSa...",
-  ".AAaLSSSSSSSSSa...",
-  ".AAAaSSSSSSSSa....",
-  ".AAAAaaSSSSSaa....",
-  "..AAAAaassaaAA....",
-  "..AADAAAAAAAAAa...",
-  "..aADAAAAAAAAAaa..",
-}
-
-HEADS.bald = head({
-  "..................", "..................", "..................", "......SSSSSS......",
-  "....SSSLLLSSSS....", "...SSSSLSSSSSSs...", "..sSSSSSSSSSSSSs..", "..HSSSSSSSSSSSs...",
-  "..HHSSSSSSSSSSs...", "..HHsSSSSSSSSSs...",
-})
-HEADS.caping = head({
-  "..................", "........yy........", "......yyYYyy......", "....yyYYYYYYyy....",
-  "..yyYYyYYYyYYYyy..", "yyYYYYyYYYyYYYYYYy", "yyyyyyyyyyyyyyyyyy", "..HhsssssssssSs...",
-  "..HhsSSSSSSSSSS...", "..HhsSSSSSSSSSS...",
-})
-HEADS.pony = head({
-  "..................", "......HHHHHH......", "....HHhhGGhhHH....", "...HhhGGhhhhhhH...",
-  "..AAhhhhhhhGhhhH..", ".HAAhhhhhhhhhhhH..", "HHHhhHhhhhHhhhhH..", "HH.HhhhHsHhhhhhH..",
-  "H..HhhHsSSHhhhhH..", "...HhHsSSSSSSHhH..",
-})
 
 ---------------------------------------------------------------- torsos (16 wide, 18 tall)
 
@@ -562,7 +397,9 @@ local function outline()
       for _, d in ipairs({ { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }) do
         local nx, ny = x + d[1], y + d[2]
         if nx >= 0 and ny >= 0 and nx < img.width and ny < img.height
-            and app.pixelColor.rgbaA(img:getPixel(nx, ny)) > 0 then
+            and app.pixelColor.rgbaA(img:getPixel(nx, ny)) > 0
+            -- A head that brings its own outline gets no second one.
+            and img:getPixel(nx, ny) ~= pal.K then
           edge[#edge + 1] = { x, y }
           break
         end
@@ -594,16 +431,20 @@ local function line(x0, y0, x1, y1, c)
   end
 end
 
-local function features(p, top, blink)
-  local rows = FACES[p.face]
-  local oy = top + (p.head == "hijab" and 9 or 11)
-  if blink then
-    local lid = rows[2]:gsub("[^E]", "."):gsub("E", "E")
-    rows = { rows[1], "..........", lid, rows[4], rows[5], rows[6] }
-  end
-  local extra = { z = hex("8a6a62"), r = hex("b5544c"), g = hex("5a5560"), e = hex("6a4a34"), n = pal.s }
-  for k, v in pairs(extra) do pal[k] = v end
-  stamp(rows, 20, oy)
+-- Round heads shared with the village and the school.
+local SHARED = app.fs.joinPath(DIR, "../../../characters/shared")
+local kepala = dofile(app.fs.joinPath(SHARED, "kepala.lua"))({ ink = BASE.K, skin = {}, hair = { "231f2c", "3a3444", "565064" },
+  px = function(x, y, c) if c then px(x, y, hex(c)) end end, rect = function(x, y, w, h, c) if c then rect(x, y, w, h, hex(c)) end end })
+local wajah = dofile(app.fs.joinPath(SHARED, "wajah.lua"))
+
+local function face_and_hair(p, top, pose, step)
+  local l = p.look
+  local eyes, mouth = l.eyes or "buka", l.mouth or "diam"
+  -- A blink now and then; the smile comes and goes.
+  if pose ~= "walk" and step == 3 then eyes = "kedip" end
+  if mouth ~= "diam" and step % 2 == 1 and pose ~= "act" then mouth = "diam"; if eyes == "senang" then eyes = "buka" end end
+  if p.act == "eat" or p.act == "coffee" or p.act == "drink" then mouth = pose == "act" and (step == 1 or step == 2) and "o" or "diam" end
+  kepala(l, 24, top + 8, { eyes, mouth, (pose == "idle" and step == 2) and 1 or 0 })
 end
 
 -- What the near arm is doing while the person is busy. Returns false if it just hangs.
@@ -702,7 +543,6 @@ local function draw(p, pose, step)
   if p.pack and not sit then
     stamp({ ".AAAa", "AD2AAa", "AAAAAa", "AAaaAa", "AAAAAa", "AaAAaa", "AAAAaa", "AAAAaa", ".aaaa" }, 12, top + 19, { ["2"] = "A" })
   end
-  if p.head == "bun" or p.head == "bob" then streamer(18, top + 11, gust, 1, pal.h, pal.H) end
   if p.head == "hijab" then streamer(18, top + 17, gust + 2, 2, pal.A, pal.a) end
 
   -- Far arm, peeking out behind the chest.
@@ -766,14 +606,7 @@ local function draw(p, pose, step)
       line(hx + 2, top + 33, hx + 4, top + 30, pal.K); line(hx + 7, top + 33, hx + 4, top + 30, pal.K)
     end
   end
-  local headRows = p.head == "hijab" and HIJAB or HEADS[p.head]
-  stamp(headRows, 15, top)
-
-  local blink = pose ~= "walk" and step == 3
-  features(p, top, blink)
-  if p.head == "short" or p.head == "cap" then
-    for n = 0, gust - 2 do px(16 - n, top + 7, pal.H); px(16 - n, top + 8, pal.h) end
-  end
+  face_and_hair(p, top, pose, step)
   if p.torso == "jacket" or p.torso == "shirt" or p.torso == "batik" then
     if not sit and gust > 2 then streamer(18, top + 28, gust - 1, -1, pal.C, pal.c) end
   end
@@ -782,9 +615,9 @@ local function draw(p, pose, step)
 end
 
 if KIT then
-  KIT.extend(HEADS, head, FACES, TORSOS, ACTIVITIES, {
+  KIT.extend(TORSOS, ACTIVITIES, {
     px = px, rect = rect, line = line, hex = hex, sleeve = sleeve, stamp = stamp,
-    ARM = ARM, ARM_BENT = ARM_BENT, ARM_UP = ARM_UP, HIJAB = HIJAB, features = features, outline = outline,
+    ARM = ARM, ARM_BENT = ARM_BENT, ARM_UP = ARM_UP, head = face_and_hair, outline = outline,
   })
 end
 
@@ -796,30 +629,21 @@ for n, p in ipairs(PEOPLE) do
   for k, v in pairs(BASE) do pal[k] = hex(v) end
   local trait = TRAITS[n]
   p.face, p.act, p.seated = trait.face or n, trait.act, trait.seated
+  p.look = wajah(p, n, trait.tone)
   local tone = TONES[trait.tone]
   pal.S, pal.s, pal.L = hex(tone[1]), hex(tone[2]), hex(tone[3])
   for _, k in ipairs({ "A", "a", "C", "c", "D", "P", "p" }) do pal[k] = hex(p[k]) end
   pal.D2 = hex(p.D2)
-  -- Highlights on caps and hijabs use the accessory's own light tone.
-  local accessoryLight = pal.D2
   for _, spec in ipairs({ { "idle", 500 }, { "walk", 160 }, { "sit", 650 }, { "act", 420 } }) do
     local first = frame + 1
     for step = 0, 3 do
       frame = frame + 1
       if frame > 1 then s:newEmptyFrame(frame) end
       img = Image(48, 64)
-      local clothLight = pal.D
       if KIT and KIT.draw and KIT.draw(p, spec[1], step, pal) then
         outline()
       else
         draw(p, spec[1], step)
-      end
-      -- D inside a head grid means the accessory, not the shirt.
-      if p.head == "cap" or p.head == "officer" or p.head == "hijab" then
-        local top = 13 + ((spec[1] == "sit" or (spec[1] == "act" and p.seated)) and 6 or 0)
-        for y = 0, top + 6 do for x = 0, 47 do
-          if img:getPixel(x, y) == clothLight then img:drawPixel(x, y, accessoryLight) end
-        end end
       end
       s:newCel(s.layers[1], frame, img, Point(0, 0))
       s.frames[frame].duration = spec[2] / 1000

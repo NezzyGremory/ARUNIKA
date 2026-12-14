@@ -9,6 +9,8 @@ const WHEEL := 14.0
 
 ## Whether the man by the road has shouted.
 var startled := false
+## Set from the moment it wants to come until it has gone: bicycles keep off the road.
+var is_about := false
 var _running := false
 var _moving := false
 var _time := 0.0
@@ -45,7 +47,12 @@ func _process(delta: float) -> void:
 	if _running or world == null or bool(world.get("is_transitioning")):
 		return
 	var hour := int(world.get_node("WorldTime").call("hour"))
-	if hour < 6 or hour >= 10 or world.call("has_flag", &"riding") or world.call("has_flag", &"mbg_done"):
+	if hour < 6 or hour >= 10 or world.call("has_flag", &"riding") or world.call("has_flag", &"escorting") or world.call("has_flag", &"mbg_done"):
+		return
+	is_about = true
+	# Lets whoever is on the road get off it first.
+	if get_tree().get_nodes_in_group(&"bicycle").any(func(bicycle: Node2D) -> bool: return bicycle.visible) \
+			or get_tree().get_nodes_in_group(&"street").any(func(who: Node2D) -> bool: return who.visible and who.position.y > 210.0 and who.position.y < 250.0):
 		return
 	_running = true
 	_deliver(world)
@@ -151,6 +158,7 @@ func _take_off() -> void:
 	land.tween_property(_truck, "rotation", 0.0, 0.12)
 	await off.finished
 	_truck.visible = false
+	is_about = false
 	_moving = false
 	_dust.emitting = false
 	_smoke.emitting = false

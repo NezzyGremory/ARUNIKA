@@ -23,15 +23,23 @@ uniform float at_home : hint_range(0.0, 1.0) = 0.75;
 uniform float depth_shade : hint_range(0.0, 1.0) = 0.0;
 // Where the ground is, in the sprite's own pixels: 0 when its origin is at its foot.
 uniform float ground = 0.0;
+// Shade thrown over the whole place by what stands opposite: opaque where the sun does not
+// reach. As large as the area, one pixel to one. 0 for none.
+uniform sampler2D roof_mask : filter_nearest, repeat_disable;
+uniform float roof_strength : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 roof_shade = vec3(0.62, 0.64, 0.84);
+uniform vec3 roof_sun = vec3(1.2, 1.1, 0.9);
 
 varying vec4 tint;
 varying vec2 place;
 varying float across;
+varying vec2 world;
 
 void vertex() {
 	tint = COLOR;
 	place = VERTEX;
-	across = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).x;
+	world = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
+	across = world.x;
 }
 
 bool same(vec3 a, vec3 b) {
@@ -80,6 +88,10 @@ void fragment() {
 		float cloud = sin(across * 0.021 + TIME * 0.22) + sin(across * 0.008 - TIME * 0.13);
 		wash *= 1.0 - 0.07 * smoothstep(0.2, 1.6, cloud);
 		colour.rgb *= mix(vec3(1.0), wash, depth_shade);
+	}
+	if (roof_strength > 0.0) {
+		float covered = texture(roof_mask, (floor(world) + 0.5) / vec2(textureSize(roof_mask, 0))).a;
+		colour.rgb *= mix(vec3(1.0), mix(roof_sun, roof_shade, covered), roof_strength);
 	}
 	COLOR = colour * tint;
 }

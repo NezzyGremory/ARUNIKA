@@ -63,6 +63,8 @@ const FAR_EDGES := [0, 118, 214, 344, 432, 556, 660, 796, 894]
 const PANES: Array[Color] = [Color("3b4a66"), Color("5d6a80"), Color("4c576c"), Color("5f7394")]
 
 ## Frames per second of each villager's activity, in sheet row order.
+## Drawn with the school children.
+const CHILD := preload("res://resources/characters/anak_bocah_frames.tres")
 const ACT_SPEEDS: Array[float] = [0.6, 0.45, 1.0, 0.8, 1.6, 3.0, 3.0, 4.0, 6.0, 1.4, 1.0, 1.2,
 		1.0, 0.7, 1.2, 1.0, 4.0, 4.0, 4.0, 5.0, 3.0, 7.0, 5.0]
 
@@ -73,7 +75,7 @@ const PEOPLE := [
 	["Catur1", "sitting", 0, 352, false, "chess", "", ["Pemain Catur", [
 		"Skak! Eh, Raka, to? Sik, yo, iki lagi gawat.",
 		"Raka: Nggih, Pak. Monggo diterusake.",
-		"Wis telung wengi aku kalah terus. Bengi iki kudu menang."],
+		"Wis telung wengi nyong kalah terus. Bengi iki kudu menang."],
 		["Ssst. Lagi mikir."]]],
 	["Catur2", "sitting", 1, 398, true, "chess", "", []],
 	["Kopi", "sitting", 2, 426, true, "coffee", "Loh, Raka! Muleh jam semene?", []],
@@ -132,7 +134,7 @@ const WALKERS := [
 		[474.0, 4.0, "act", true, "Duluan, Pak. Nggih."], [WEST, 17.0, "idle", false],
 		[1108.0, 6.0, "idle", false, "Sinyale apik nang kene."], [EAST, 13.0, "idle", true]]],
 	["Pesepeda", 21, 1020.0, 224.0, 62.0, true, "", [[WEST, 19.0, "idle", false], [EAST, 16.0, "idle", true]]],
-	["PakSepeda", 22, 130.0, 230.0, 44.0, true, "", [[EAST, 21.0, "idle", true], [WEST, 24.0, "idle", false]]],
+	["PakSepeda", 22, 130.0, 237.0, 44.0, true, "", [[EAST, 21.0, "idle", true], [WEST, 24.0, "idle", false]]],
 ]
 
 ## [node name, x, prompt, text]
@@ -413,7 +415,7 @@ func _walkers(root: Node) -> void:
 	var walkers := _node(Node2D.new(), "Walkers", root) as Node2D
 	walkers.y_sort_enabled = true
 	for spec: Array in WALKERS:
-		var walker := _person(walkers, spec[0], _look(spec[1]), spec[2], WALKER)
+		var walker := _person(walkers, spec[0], CHILD if spec[0] == "Bocah" else _look(spec[1]), spec[2], WALKER)
 		walker.position.y = spec[3]
 		# On the road they pass in front of Raka, on the porches behind him.
 		walker.z_index = 1 if spec[3] > FLOOR else -1

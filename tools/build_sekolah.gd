@@ -9,7 +9,11 @@ const SOUND := "res://assets/audio/desa_pendek/"
 const NPC := "res://scripts/characters/npc.gd"
 const WALKER := "res://scripts/characters/walker.gd"
 const VILLAGE := "res://scenes/areas/desa_pendek/desa_pendek.tscn"
+const LANE := "res://scenes/areas/gang/gang.tscn"
+const LANE_EXPORTS := "res://assets/environments/gang/exports/"
 const WIDTH := 1280
+## Where Raka and his sister leave the bicycle and walk on.
+const BIKE := 412.0
 const GATE := 760.0
 
 ## [art slice, centre x, node name]
@@ -20,27 +24,55 @@ const FENCES := [460, 524, 588, 680, 840, 904, 968, 1018]
 const CARTS := [["gerobak_mainan", 530], ["gerobak_teci", 648]]
 ## Big shade trees: centre x. Each drops its own leaves.
 const TREES := [34, 500, 1000, 1214]
-## [node name, sheet row, x, faces left, activity, what they call out]
+## Grown-ups: [node name, sheet row, x, faces left, activity, what they call out]
 const PEOPLE := [
 	["PedagangMainan", 28, 528, false, "act", "Mainane, Le! Balon limang ewu!"],
-	["MuridMainan1", 24, 596, true, "", ""], ["MuridMainan2", 26, 620, false, "act", "Aku sing abang!"],
-	["IbuNgobrol1", 3, 1062, false, "", ""], ["IbuNgobrol2", 5, 1090, true, "", ""],
-	["BapakAntar", 1, 196, false, "", ""], ["BapakNgobrol", 7, 224, true, "", ""],
-	["PenjualTeci", 9, 690, true, "act", "Teci, cilok, anget-anget!"],
-	["MuridTeci", 25, 724, true, "", ""],
-	["Murid1", 24, 812, false, "act", "PR-mu wis rampung durung?"], ["Murid2", 27, 838, true, "act", ""],
-	["Murid3", 25, 962, false, "", "Ayo mlebu, meh bel!"], ["Murid4", 26, 990, true, "", ""],
-	["IbuAntar", 15, 868, true, "", "Sing sregep yo, Nduk."],
+	["IbuNgobrol1", 3, 1122, false, "", "Pie kabare, Ka? Suwi ora ketemu!"], ["IbuNgobrol2", 5, 1150, true, "", ""],
+	["BapakAntar", 1, 196, false, "", ""], ["BapakNgobrol", 7, 224, true, "", "Lho, Raka! Nyong kira wis ora neng kene."],
+	["PenjualTeci", 9, 684, true, "act", "Teci, cilok, anget-anget!"],
+	["BuGuru", 37, 812, true, "act", "Ayo, masuk yang rapi, ya. Salim dulu!"],
 	["Barista", 20, 250, false, "act", ""], ["Ngopi1", 11, 330, true, "act", ""], ["Ngopi2", 10, 386, true, "", "Es kopi susune enak, lho."],
 ]
-## Pupils to and fro: [sheet row, lane, pace, how many, first x]. One pace a lane, so nobody
-## walks through anybody.
-const WALKERS := [
-	[[24, 31, 32, 25, 33, 34, 26, 35, 36, 27], 199.0, 24.0, 7, -60.0],
-	[[36, 25, 34, 24, 32, 27, 31, 26, 33], 205.0, -21.0, 6, 20.0],
-	[[33, 26, 35, 27, 25, 31, 24], 211.0, 31.0, 5, 90.0],
-	[[32, 24, 36, 34], 238.0, -26.0, 3, 200.0],
+## What the children do, in words pupil.gd understands.
+const IDLE := 0
+const WAITING := 1
+const SOCIAL := 2
+const PLAYING := 3
+const WALKING := 4
+const GREETING := 5
+const KERB := 204.0
+## Children with a place of their own: [name, look, x, y, what they call out, steps in turn].
+## A step: [state, seconds, animation, faces left]
+const CHILDREN := [
+	["MuridMainan1", "joko", 584, 192, "", [[WAITING, 3.1, "idle", true], [WAITING, 2.0, "talk", true], [WAITING, 2.6, "idle", true], [WAITING, 1.3, "laugh", false]]],
+	["MuridMainan2", "mega", 608, 192, "Nyong sing abang!", [[WAITING, 2.3, "talk", true], [WAITING, 3.4, "idle", true], [WAITING, 1.6, "laugh", true]]],
+	["Murid1", "bima", 838, 192, "PR-mu wis rampung durung?", [[SOCIAL, 2.8, "talk", false], [SOCIAL, 2.4, "idle", false], [SOCIAL, 1.5, "laugh", false], [SOCIAL, 1.9, "bag", false]]],
+	["Murid2", "laras", 862, 193, "", [[SOCIAL, 2.2, "idle", true], [SOCIAL, 2.5, "talk", true], [SOCIAL, 2.0, "idle", false], [SOCIAL, 1.7, "laugh", true]]],
+	["Murid3", "udin", 886, 192, "", [[SOCIAL, 3.2, "idle", true], [SOCIAL, 1.8, "laugh", true], [SOCIAL, 2.7, "talk", true]]],
+	["MuridTunggu", "sari", 720, 193, "Suwe temen, to...", [[WAITING, 3.5, "idle", true], [WAITING, 1.6, "bag", true], [WAITING, 2.8, "idle", false], [WAITING, 2.2, "idle", true]]],
+	["MuridPamit", "dika", 172, 192, "", [[SOCIAL, 2.6, "talk", false], [SOCIAL, 3.0, "idle", false], [GREETING, 1.4, "greet", false], [SOCIAL, 3.6, "idle", false]]],
+	["MuridDuduk1", "wulan", 1036, 190, "", [[SOCIAL, 4.1, "sit", false]]], ["MuridDuduk2", "dika", 1060, 190, "", [[SOCIAL, 3.3, "sit", true]]],
+	["MuridKelereng1", "udin", 944, 193, "", []], ["MuridKelereng2", "joko", 966, 190, "Ayo, giliranmu!", []], ["MuridKelereng3", "bima", 1004, 193, "", []],
 ]
+const MARBLES := 975.0
+## Children on their way in: [look, sets out after, from the east, pace, steps before going in]
+## A step: [state, x, seconds, animation, runs there]
+const ARRIVALS := [
+	["mega", 0.1, false, 27.0, [[GREETING, 700, 1.3, "greet"]]],
+	["wulan", 1.0, false, 27.0, []],
+	["dika", 12.0, false, 24.0, [[WAITING, 540, 1.8, "bag"]]],
+	["bima", 21.0, false, 25.0, [[WALKING, 480, 0.0, "run", true], [GREETING, 660, 1.2, "laugh"]]],
+	["laras", 32.0, false, 26.0, [[GREETING, 690, 1.4, "greet"]]],
+	["udin", 0.1, true, 26.0, [[GREETING, 880, 1.3, "greet"]]],
+	["sari", 9.0, true, 24.0, []],
+	["joko", 10.2, true, 24.0, [[WAITING, 900, 1.6, "bag"]]],
+	["laras", 24.0, true, 27.0, [[WALKING, 1010, 0.0, "run", true]]],
+]
+## Those who live across the road: [look, sets out after]
+const CROSSING := [["sari", 4.0], ["dika", 19.0], ["mega", 34.0]]
+## [node name, sheet row, pace, seconds before the first, lanes: from x, to x, y]
+const CYCLISTS := [["Pesepeda", 21, 62.0, 5.0, [[-70.0, 1350.0, 226.0], [1350.0, -70.0, 234.0]]],
+	["PakSepeda", 22, 48.0, 22.0, [[1350.0, -70.0, 234.0], [-70.0, 1350.0, 226.0]]]]
 const EXAMINE := [
 	["Kafe", 294, "Lihat kafe", "Janji Jawa. Wangi kopinya sampai ke jalan. Nanti mampir, ah."],
 	["Gerbang", 760, "Lihat sekolah", "SDN 1 Arunika. Dulu aku juga lari-larian di halaman ini."],
@@ -49,8 +81,8 @@ const EXAMINE := [
 ]
 const CHATTER_PAIRS := [["Wis sarapan durung?", "Uwis, sego goreng!"], ["Sesuk olahraga, lho.", "Wah, lali nggawa kaos."],
 	["Jajan dhisik, yuk.", "Meh bel, cepet!"], ["PR matematika wis?", "Durung. Nyontek... eh."],
-	["Kucinge lucu, ya!", "Ojo digendong, mengko telat."], ["Aku duwe setip anyar.", "Wangi ora?"],
-	["Mengko istirahat bal-balan.", "Aku dadi kiper!"], ["Upacara dina apa?", "Senin, to. Topine ojo lali."]]
+	["Kucinge lucu, ya!", "Ojo digendong, mengko telat."], ["Nyong duwe setip anyar.", "Wangi ora?"],
+	["Mengko istirahat bal-balan.", "Nyong dadi kiper!"], ["Upacara dina apa?", "Senin, to. Topine ojo lali."]]
 ## Talks that belong to particular people, keyed by the one standing on the left.
 const OWN_TALKS := {
 	"IbuNgobrol1": [["Lombok saiki larang, Bu.", "Iyo, sambele irit wae."], ["Anakku angel tangi.", "Podo wae, Bu."]],
@@ -59,12 +91,19 @@ const OWN_TALKS := {
 	"PenjualTeci": [["Teci telu, Pak.", "Siap, Le. Anget-anget."]],
 }
 ## [node name, coat, x, height above the floor, the cat's one spot to be stroked]
-const CATS := [["Kucing1", "kucing_putih", 452, 2, true], ["Kucing2", "cat", 1048, 13, false], ["Kucing3", "kucing_abu", 932, 15, false]]
+const CATS := [["Kucing1", "kucing_putih", 452, 2, true], ["Kucing2", "cat", 1048, 13, false], ["Kucing3", "kucing_abu", 1178, 1, false]]
 ## [slice, x, y of its foot, node name] laid flat on the road.
 const DECALS := [["zebra", 760, 238, "zebra"], ["genangan1", 238, 232, "genangan1"], ["genangan2", 600, 222, "genangan2"],
 	["genangan1", 934, 234, "genangan3"], ["genangan3", 640, 236, "genangan4"], ["genangan2", 1160, 228, "genangan5"],
 	["genangan3", 120, 216, "genangan6"], ["retak", 370, 224, "retak1"], ["retak", 860, 214, "retak2"], ["retak", 1080, 236, "retak3"],
 	["got", 468, 214, "got1"], ["got", 1190, 216, "got2"]]
+
+
+## What they say on the way to the gate: [how far along, who starts, lines in turn]
+const WAY_TALKS := [[0.02, "adik", "Alon-alon to, Mas.", "Kamu yang kecepetan ngomong."],
+	[0.3, "adik", "Mas, mengko sore nang pantai, yo?", "Kalau PR-mu beres, ayo."],
+	[0.62, "raka", "Dulu Mas juga sekolah di sini, lho.", "Wis tau critane ping satus!"],
+	[0.88, "adik", "Wis cedhak gerbange!"]]
 
 
 func _init() -> void:
@@ -74,8 +113,11 @@ func _init() -> void:
 		quit(1)
 		return
 	exports = EXPORTS
-	for sheet: String in ["desa_sekolah", "desa_flora"]:
+	for sheet: String in ["desa_sekolah", "desa_flora", "desa_pagi"]:
 		_load_slices(sheet)
+	exports = LANE_EXPORTS
+	_load_slices("gang_kenanga")
+	exports = EXPORTS
 	var ok := _save(_street(), "sekolah")
 	print("SCHOOL=", "OK" if ok else "FAILED")
 	quit(0 if ok else 1)
@@ -107,14 +149,20 @@ func _street() -> Node:
 	bell.position = Vector2(GATE, FLOOR)
 	bell.set_script(load("res://scripts/world/school_bell.gd"))
 	_door(points, "KeDesa", 28.0, "Pulang ke desa", VILLAGE, &"FromSchool")
-	_walkers(root)
+	_door(points, "KeGang", 1254.0, "Masuk Gang Kenanga", LANE, &"Start")
+	_gate(root)
+	_children(root)
+	_marbles(root)
+	_cyclists(root)
 	_meal_truck(root)
 	_leaves(root)
 	var ride := _node(Node2D.new(), "Ride", root) as Node2D
-	ride.z_index = 1
+	ride.z_index = 3
+	ride.set("lane", 228.0)
 	ride.set_script(load("res://scripts/cinematic/school_ride.gd"))
-	ride.set("to_x", GATE - 70.0)
-	ride.set("gate_x", GATE)
+	ride.set("to_x", BIKE - 12.0)
+	ride.set("parked", [NodePath("../Scenery/Sepeda"), NodePath("../Scenery/SepedaShade")] as Array[NodePath])
+	_escort(root, points)
 	var chatter := _node(Node2D.new(), "Chatter", root) as Node2D
 	chatter.set_script(load("res://scripts/world/chatter.gd"))
 	chatter.z_index = 6
@@ -123,8 +171,25 @@ func _street() -> Node:
 	chatter.set("own_talks", OWN_TALKS)
 	chatter.set("every", Vector2(2.0, 5.0))
 	_sound(root)
-	_spawns(root, {"Start": 56.0})
+	_spawns(root, {"Start": 56.0, "FromGang": 1226.0})
 	return root
+
+
+func _escort(root: Node, points: Node) -> void:
+	var gate := _interactable(points, "AntarAdik", "Antar Adik masuk", "")
+	gate.position = Vector2(GATE, FLOOR)
+	gate.enabled = false
+	var talk := _node(Node.new(), "Dialogue", root)
+	talk.set_script(load("res://scripts/dialogue/dialogue_player.gd"))
+	var escort := _node(Node2D.new(), "Escort", root) as Node2D
+	escort.set_script(load("res://scripts/cinematic/school_escort.gd"))
+	escort.set("talks", WAY_TALKS)
+	escort.set("goodbye", load("res://resources/dialogue/scene3/pamit.tres"))
+	escort.set("gate", NodePath("../Interactables/AntarAdik"))
+	escort.set("closed", [NodePath("../Interactables/KeDesa"), NodePath("../Interactables/KeGang"),
+			NodePath("../Interactables/Gerbang")] as Array[NodePath])
+	escort.set("next_mission", PackedStringArray(["Adik sudah di sekolah", "Jalan kaki sebentar lewat Gang Kenanga."]))
+	_steps(_person(escort, "Adik", load("res://resources/characters/anak_adik_frames.tres"), BIKE, "res://scripts/characters/actor.gd"))
 
 
 func _background(root: Node) -> void:
@@ -182,6 +247,9 @@ func _scenery(root: Node) -> void:
 	for i in 2:
 		_slice(scenery, "lampu_jalan", [380, 1020][i], FLOOR, "lampu%d" % (i + 1))
 	_slice(scenery, "lonceng", GATE + 36.0, FLOOR - 62.0)
+	_slice(scenery, "plang", 1252, FLOOR).z_index = 2
+	_slice(scenery, "ao_bulat", BIKE, FLOOR + 5.0, "SepedaShade").visible = false
+	_slice(scenery, "sepeda", BIKE, FLOOR, "Sepeda").visible = false
 	for spec: Array in CARTS:
 		_slice(scenery, spec[0], spec[1])
 
@@ -256,28 +324,85 @@ func _people(root: Node) -> void:
 		person.set("greeting", spec[5])
 
 
-func _walkers(root: Node) -> void:
+## The open doors, and who may go in at them.
+func _gate(root: Node) -> void:
+	var gate := _node(Node2D.new(), "Gate", root) as Node2D
+	gate.position = Vector2(GATE, FLOOR)
+	gate.z_index = -5
+	gate.set_script(load("res://scripts/world/school_gate.gd"))
+	_slice(gate, "pintu_buka", 0.0, 0.0, "Doors")
+	# Over the shut doors, which are part of the building.
+	root.move_child(gate, root.get_node("Scenery").get_index() + 1)
+
+
+func _pupil(parent: Node, node_name: String, look: String, at: Vector2) -> Node2D:
+	var child := _person(parent, node_name, load("res://resources/characters/anak_%s_frames.tres" % look), at.x, "res://scripts/characters/pupil.gd")
+	child.position = at
+	return child
+
+
+func _children(root: Node) -> void:
+	var people := root.get_node("NPCs")
+	for spec: Array in CHILDREN:
+		var at := Vector2(spec[2], spec[3])
+		var child := _pupil(people, spec[0], spec[1], at)
+		child.set("greeting", spec[4])
+		child.set("again", true)
+		var plan := []
+		for step: Array in spec[5]:
+			plan.append([step[0], at, step[1], StringName(step[2]), step[3]])
+		# A squatting child's turn is called by the game, not by a plan.
+		if plan.is_empty():
+			plan.append([PLAYING, at, 1.0e9, &"jongkok", at.x > MARBLES])
+		child.set("plan", plan)
 	var walkers := _node(Node2D.new(), "Walkers", root) as Node2D
-	walkers.set_script(load("res://scripts/world/traffic.gd"))
-	walkers.set("width", float(WIDTH))
 	var n := 0
-	for lane: Array in WALKERS:
-		var apart: float = (WIDTH + 180.0) / lane[3]
-		for i in int(lane[3]):
-			n += 1
-			var rows: Array = lane[0]
-			var pupil := _node(Node2D.new(), "Murid%d" % n, walkers) as Node2D
-			pupil.position = Vector2(lane[4] + apart * i + (i % 3) * 11.0, lane[1])
-			pupil.z_index = 3 if lane[1] > 220.0 else 1
-			pupil.set_meta(&"pace", lane[2])
-			_shadow(pupil)
-			var sprite := _node(AnimatedSprite2D.new(), "Sprite", pupil) as AnimatedSprite2D
-			sprite.sprite_frames = _look(rows[i % rows.size()])
-			sprite.position = Vector2(0, -32)
-			sprite.animation = &"walk"
-			sprite.autoplay = "walk"
-			sprite.frame = i % 4
-			sprite.flip_h = lane[2] < 0.0
+	for spec: Array in ARRIVALS:
+		n += 1
+		var child := _pupil(walkers, "MuridDatang%d" % n, spec[0], Vector2(WIDTH + 40.0 if spec[2] else -40.0, KERB))
+		child.set("sets_out", spec[1])
+		child.set("pace", spec[3])
+		child.set("comes_back", 46.0)
+		var plan := []
+		for step: Array in spec[4]:
+			plan.append([step[0], Vector2(step[1], KERB), step[2], StringName(step[3]), spec[2], step.size() > 4])
+		child.set("plan", plan)
+	n = 0
+	for spec: Array in CROSSING:
+		n += 1
+		var child := _pupil(walkers, "MuridSeberang%d" % n, spec[0], Vector2(GATE, 296.0))
+		child.set("sets_out", spec[1])
+		child.set("crosses", true)
+		child.set("comes_back", 40.0)
+		child.set("plan", [[WALKING, Vector2(GATE, 214.0), 0.0, &"masuk", false]])
+
+
+func _marbles(root: Node) -> void:
+	var game := _node(Node2D.new(), "Marbles", root) as Node2D
+	game.position = Vector2(MARBLES + 10.0, FLOOR + 1.0)
+	game.set_script(load("res://scripts/world/marbles.gd"))
+	game.set("players", [NodePath("../NPCs/MuridKelereng1"), NodePath("../NPCs/MuridKelereng3"), NodePath("../NPCs/MuridKelereng2")] as Array[NodePath])
+	_slice(game, "lingkaran", 0.0, 6.0, "Ring").z_index = -2
+	var rest := _node(Node2D.new(), "Rest", game)
+	for spec: Array in [["kelereng_b", -6, 1], ["kelereng_c", 4, 3], ["kelereng_d", 8, -1]]:
+		_slice(rest, spec[0], spec[1], spec[2])
+	_slice(game, "kelereng_a", 0.0, 0.0, "Shot")
+
+
+func _cyclists(root: Node) -> void:
+	var riders := _node(Node2D.new(), "Cyclists", root) as Node2D
+	riders.z_index = 3
+	for spec: Array in CYCLISTS:
+		var rider := _person(riders, spec[0], _look(spec[1]), spec[4][0][0], "res://scripts/characters/cyclist.gd")
+		rider.visible = false
+		rider.set("pace", spec[2])
+		rider.set("first", spec[3])
+		rider.set("runs", spec[4])
+		var bell := _node(AudioStreamPlayer2D.new(), "Bell", rider) as AudioStreamPlayer2D
+		bell.stream = load(SOUND + "bicycle_bell.wav")
+		bell.bus = &"SFX"
+		bell.volume_db = -14.0
+		bell.max_distance = 420.0
 
 
 func _meal_truck(root: Node) -> void:
@@ -315,7 +440,7 @@ func _meal_truck(root: Node) -> void:
 	lines.initial_velocity_min = 180.0
 	lines.initial_velocity_max = 320.0
 	lines.local_coords = false
-	for spec: Array in [["Officer", 29, Vector2(780, 174)], ["Angry", 30, Vector2(1056, 174)]]:
+	for spec: Array in [["Officer", 29, Vector2(780, 174)], ["Angry", 30, Vector2(1088, 174)]]:
 		var person := _node(AnimatedSprite2D.new(), spec[0], mbg) as AnimatedSprite2D
 		person.sprite_frames = _look(spec[1])
 		person.animation = &"idle"

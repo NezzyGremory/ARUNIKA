@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = PackedStringArray("selempang | | Buru-buru amat, Mbak. Mau ke mana, sih?", "ketua | | Ngobrol sebentar sama kita, lah. Masa nggak mau?", "cewek | annoyed | Maaf, aku udah telat. Permisi, aku mau lewat.", "tudung | | Lewat ya lewat. Tapi sebutin nama dulu.", "cewek | scared | Aku bilang permisi...")

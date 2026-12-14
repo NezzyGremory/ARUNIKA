@@ -24,6 +24,8 @@ $output += & $Godot --headless --path $project --fixed-fps 60 --script res://tes
 if ($LASTEXITCODE -ne 0) { $testCode = $LASTEXITCODE }
 $output += & $Godot --headless --path $project --fixed-fps 60 --script res://tests/test_school.gd 2>&1 | ForEach-Object { "$_" }
 if ($LASTEXITCODE -ne 0) { $testCode = $LASTEXITCODE }
+$output += & $Godot --headless --path $project --fixed-fps 60 --script res://tests/test_scene3.gd 2>&1 | ForEach-Object { "$_" }
+if ($LASTEXITCODE -ne 0) { $testCode = $LASTEXITCODE }
 $output
 
 $errors = @($output | Where-Object { $_ -match 'SCRIPT ERROR|Parse Error|^ERROR:' })
