@@ -5,6 +5,11 @@ extends Node
 const FROM := 6
 const UNTIL := 10
 
+## The windows show daylight from morning until the sun is going down, not only at breakfast.
+const DAYLIGHT_UNTIL := 18
+
+## Shown by day, from FROM until DAYLIGHT_UNTIL.
+@export var day_windows: PackedStringArray = []
 ## Shown only in the morning, and hidden then.
 @export var laid: PackedStringArray = []
 @export var cleared: PackedStringArray = []
@@ -26,6 +31,9 @@ func _process(_delta: float) -> void:
 		return
 	var hour := int(world.get_node("WorldTime").call("hour"))
 	_school(world, hour)
+	var light := hour >= FROM and hour < DAYLIGHT_UNTIL
+	for path in day_windows:
+		(get_parent().get_node(path) as CanvasItem).visible = light
 	var now := hour >= FROM and hour < UNTIL
 	if _started and now == _morning:
 		return
@@ -49,7 +57,8 @@ func _school(world: Node, hour: int) -> void:
 		if not entry.has("gone"):
 			continue
 		var person := get_parent().get_node(entry["path"]) as Node2D
-		var away: bool = world.call("has_flag", entry["gone"]) and hour >= FROM and hour < 13
+		var away: bool = world.call("has_flag", entry["gone"]) and hour >= FROM and hour < 13 \
+				and not world.call("has_flag", &"pickup_done")
 		if away == person.has_meta(&"away"):
 			continue
 		if away:

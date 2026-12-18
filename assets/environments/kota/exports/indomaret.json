@@ -1,0 +1,26 @@
+{ "frames": [
+   {
+    "filename": "indomaret.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 840, "h": 423 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 840, "h": 423 },
+    "sourceSize": { "w": 840, "h": 423 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.14-beta1-x64",
+  "image": "indomaret.png",
+  "format": "RGBA8888",
+  "size": { "w": 840, "h": 423 },
+  "scale": "1",
+  "slices": [
+   { "name": "dalam", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 0, "w": 426, "h": 240 } }] },
+   { "name": "indomaret", "keys": [{ "frame": 0, "bounds": {"x": 427, "y": 0, "w": 410, "h": 182 } }] },
+   { "name": "indomaret_nyala", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 241, "w": 410, "h": 182 } }] },
+   { "name": "parkiran", "keys": [{ "frame": 0, "bounds": {"x": 411, "y": 241, "w": 410, "h": 12 } }] }
+  ]
+ }
+}

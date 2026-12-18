@@ -1,0 +1,9 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/game.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/dev/dev_mode.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/areas/desa_pendek/desa_pendek.tscn" id="3"]
+
+[node name="DevMode" instance=ExtResource("1")]
+script = ExtResource("2")
+first_area = ExtResource("3")

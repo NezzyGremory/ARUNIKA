@@ -3,9 +3,9 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/interactable.tscn" id="1_4sq1v"]
 [ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="2_edpri"]
 
-[node name="Interactables" type="Node2D" unique_id=1467012009]
+[node name="Interactables" type="Node2D" unique_id=790088356]
 
-[node name="Train" type="Area2D" parent="." unique_id=509195717 instance=ExtResource("1_4sq1v")]
+[node name="Train" type="Area2D" parent="." unique_id=1959789557 instance=ExtResource("1_4sq1v")]
 position = Vector2(164, 192)
 collision_layer = 4
 collision_mask = 0
@@ -14,8 +14,9 @@ script = ExtResource("2_edpri")
 prompt_text = "Lihat kereta"
 message = "Ini kereta yang bawa gua pulang. Bentar lagi juga jalan lagi."
 extra_lines = PackedStringArray()
+again_lines = PackedStringArray()
 
-[node name="InfoBoard" type="Area2D" parent="." unique_id=233274589 instance=ExtResource("1_4sq1v")]
+[node name="InfoBoard" type="Area2D" parent="." unique_id=1816333048 instance=ExtResource("1_4sq1v")]
 position = Vector2(392, 192)
 collision_layer = 4
 collision_mask = 0
@@ -24,8 +25,9 @@ script = ExtResource("2_edpri")
 prompt_text = "Baca papan"
 message = "'Selamat datang di Stasiun Arunika.' Hehe, disambut papan doang."
 extra_lines = PackedStringArray()
+again_lines = PackedStringArray()
 
-[node name="ScheduleBoard" type="Area2D" parent="." unique_id=421638042 instance=ExtResource("1_4sq1v")]
+[node name="ScheduleBoard" type="Area2D" parent="." unique_id=1283974598 instance=ExtResource("1_4sq1v")]
 position = Vector2(560, 192)
 collision_layer = 4
 collision_mask = 0
@@ -34,8 +36,9 @@ script = ExtResource("2_edpri")
 prompt_text = "Periksa jadwal"
 message = "Keretanya cuma dikit sehari. Yang terakhir berangkat sebelum maghrib."
 extra_lines = PackedStringArray()
+again_lines = PackedStringArray()
 
-[node name="Clock" type="Area2D" parent="." unique_id=1498918085 instance=ExtResource("1_4sq1v")]
+[node name="Clock" type="Area2D" parent="." unique_id=1650252410 instance=ExtResource("1_4sq1v")]
 position = Vector2(640, 192)
 collision_layer = 4
 collision_mask = 0
@@ -44,8 +47,9 @@ script = ExtResource("2_edpri")
 prompt_text = "Lihat jam"
 message = "Baru jam empat lewat dikit. Sorenya masih anget."
 extra_lines = PackedStringArray()
+again_lines = PackedStringArray()
 
-[node name="Bench" type="Area2D" parent="." unique_id=223223774 instance=ExtResource("1_4sq1v")]
+[node name="Bench" type="Area2D" parent="." unique_id=1018368138 instance=ExtResource("1_4sq1v")]
 position = Vector2(700, 192)
 collision_layer = 4
 collision_mask = 0
@@ -54,8 +58,9 @@ script = ExtResource("2_edpri")
 prompt_text = "Lihat bangku"
 message = "Penuh bangkunya. Ya udah, berdiri aja."
 extra_lines = PackedStringArray()
+again_lines = PackedStringArray()
 
-[node name="TrashBin" type="Area2D" parent="." unique_id=592544568 instance=ExtResource("1_4sq1v")]
+[node name="TrashBin" type="Area2D" parent="." unique_id=567983526 instance=ExtResource("1_4sq1v")]
 position = Vector2(752, 192)
 collision_layer = 4
 collision_mask = 0
@@ -64,8 +69,9 @@ script = ExtResource("2_edpri")
 prompt_text = "Periksa"
 message = "Bungkus Roti A numpuk. Laku banget kayaknya."
 extra_lines = PackedStringArray()
+again_lines = PackedStringArray()
 
-[node name="DisplayCase" type="Area2D" parent="." unique_id=523120730 instance=ExtResource("1_4sq1v")]
+[node name="DisplayCase" type="Area2D" parent="." unique_id=1407142110 instance=ExtResource("1_4sq1v")]
 position = Vector2(944, 192)
 collision_layer = 4
 collision_mask = 0
@@ -74,8 +80,9 @@ script = ExtResource("2_edpri")
 prompt_text = "Lihat etalase"
 message = "Rotinya masih ngebul. Wanginya bikin laper."
 extra_lines = PackedStringArray()
+again_lines = PackedStringArray()
 
-[node name="TicketInfo" type="Area2D" parent="." unique_id=1671575672 instance=ExtResource("1_4sq1v")]
+[node name="TicketInfo" type="Area2D" parent="." unique_id=1015502336 instance=ExtResource("1_4sq1v")]
 position = Vector2(1112, 192)
 collision_layer = 4
 collision_mask = 0
@@ -84,8 +91,9 @@ script = ExtResource("2_edpri")
 prompt_text = "Baca informasi"
 message = "'Antre di loket, siapkan uang pas.' Dari dulu ya gitu."
 extra_lines = PackedStringArray()
+again_lines = PackedStringArray()
 
-[node name="DirectionSign" type="Area2D" parent="." unique_id=1362413746 instance=ExtResource("1_4sq1v")]
+[node name="DirectionSign" type="Area2D" parent="." unique_id=465995929 instance=ExtResource("1_4sq1v")]
 position = Vector2(1400, 192)
 collision_layer = 4
 collision_mask = 0
@@ -94,8 +102,9 @@ script = ExtResource("2_edpri")
 prompt_text = "Baca petunjuk"
 message = "Keluar lewat timur. Naik angkot, terus jalan dikit nyampe kampung."
 extra_lines = PackedStringArray()
+again_lines = PackedStringArray()
 
-[node name="PetCat" type="Area2D" parent="." unique_id=301762438 instance=ExtResource("1_4sq1v")]
+[node name="PetCat" type="Area2D" parent="." unique_id=1993226760 instance=ExtResource("1_4sq1v")]
 position = Vector2(444, 192)
 collision_layer = 4
 collision_mask = 0
@@ -104,3 +113,4 @@ script = ExtResource("2_edpri")
 prompt_text = "Elus kucing"
 message = "Pus, pus... sini. Ih, alus banget bulumu."
 extra_lines = PackedStringArray()
+again_lines = PackedStringArray()

@@ -3,9 +3,15 @@ extends Node2D
 
 signal area_changed(area: Area)
 
-const FADE_TIME := 0.25
+const FADE_TIME := 0.35
+## Frames kept black after an area has come in: the camera finds its place and the first
+## pictures are drawn where nobody sees them.
+const SETTLE_FRAMES := 4
 ## Seconds after arriving before a door can be used.
 const SETTLE_TIME := 0.5
+## Story-free wandering after the ending.
+const FREE_ROAM := preload("res://scripts/world/free_roam.gd")
+const HOME := "res://scenes/areas/desa_pendek/desa_pendek.tscn"
 
 @export var first_area: PackedScene
 ## The opening cinematic. Tests and tools turn it off.
@@ -28,6 +34,8 @@ var _flags: Dictionary = {}
 func _ready() -> void:
 	# How the things inside an area find the lasting parts, without searching the tree.
 	add_to_group(&"world")
+	# Over the whole screen, whatever the editor was last left at.
+	_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_player.add_to_group(&"player")
 	_interactor.add_to_group(&"interactor")
 	_interactor.target_changed.connect(_ui.set_target)
@@ -86,6 +94,15 @@ func _add_extras() -> void:
 	footsteps.set_script(load("res://scripts/player/footsteps.gd"))
 	_player.add_child(footsteps)
 	footsteps.call("setup", _player)
+	var expressions := Node.new()
+	expressions.name = "Expressions"
+	expressions.set_script(load("res://scripts/player/expressions.gd"))
+	_player.add_child(expressions)
+	expressions.call("setup", _player, _interactor)
+	var shadow := Sprite2D.new()
+	shadow.name = "GroundShadow"
+	shadow.set_script(load("res://scripts/world/ground_shadow.gd"))
+	_player.add_child(shadow)
 	if OS.is_debug_build():
 		var panel := CanvasLayer.new()
 		panel.name = "VisualDebug"
@@ -128,10 +145,20 @@ func change_area(scene_path: String, spawn_name: StringName) -> void:
 	is_transitioning = true
 	_player.process_mode = Node.PROCESS_MODE_DISABLED
 	get_tree().call_group(&"area_audio", &"fade_out", FADE_TIME)
+	# Read from disk while the screen darkens, so the picture does not stop half way.
+	ResourceLoader.load_threaded_request(scene_path)
 	await _fade_to(1.0)
+	# A slow disk costs Raka no time.
+	_time.process_mode = Node.PROCESS_MODE_DISABLED
+	while ResourceLoader.load_threaded_get_status(scene_path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		await get_tree().process_frame
+	_time.process_mode = Node.PROCESS_MODE_INHERIT
+	var next := ResourceLoader.load_threaded_get(scene_path) as PackedScene
 	remove_child(area)
 	area.queue_free()
-	_enter(load(scene_path) as PackedScene, spawn_name)
+	_enter(next, spawn_name)
+	for i in SETTLE_FRAMES:
+		await get_tree().process_frame
 	_interactor.settle(FADE_TIME + SETTLE_TIME)
 	_player.process_mode = Node.PROCESS_MODE_INHERIT
 	await _fade_to(0.0)
@@ -141,12 +168,16 @@ func change_area(scene_path: String, spawn_name: StringName) -> void:
 func _enter(scene: PackedScene, spawn_name: StringName) -> void:
 	area = scene.instantiate() as Area
 	area.name = "Area"
+	if has_flag(FREE_ROAM.FLAG):
+		FREE_ROAM.clear_story(area)
 	add_child(area)
 	move_child(area, 0)
 	_player.position = area.spawn_position(spawn_name)
 	_player.velocity = Vector2.ZERO
 	_player.set_camera_limits(area.bounds)
-	(_player.get_node("Camera2D") as Camera2D).reset_smoothing()
+	var camera := _player.get_node("Camera2D") as Camera2D
+	camera.zoom = Vector2.ONE * area.camera_zoom
+	camera.reset_smoothing()
 	_arrive()
 	for exit in area.find_children("*", "Area2D", true, false):
 		# A walk-in ExitPoint or a door_point.gd.
@@ -158,6 +189,8 @@ func _enter(scene: PackedScene, spawn_name: StringName) -> void:
 
 ## The way here may take until evening, and may give Raka something new to do.
 func _arrive() -> void:
+	if has_flag(FREE_ROAM.FLAG):
+		return
 	var hour: float = float(_time.get("minutes")) / 60.0
 	var told := StringName("told_" + area.scene_file_path)
 	# Only the first time; the small hours belong to the night before.
@@ -166,6 +199,30 @@ func _arrive() -> void:
 	if area.mission.size() == 2 and not has_flag(told):
 		set_flag(told)
 		_hud.mission(area.mission[0], area.mission[1])
+
+
+## The story is told: Raka is put back in the village, alone, with nothing he has to do.
+func start_free_roam() -> void:
+	if has_flag(FREE_ROAM.FLAG):
+		return
+	for flag: StringName in [FREE_ROAM.FLAG, &"station_arunika_done", &"took_sister", &"mbah_done"]:
+		set_flag(flag)
+	for flag: StringName in [&"riding", &"riding_home", &"bike_at_school"]:
+		clear_flag(flag)
+	_fade.color.a = 1.0
+	var roam := FREE_ROAM.new()
+	roam.name = "Jelajah"
+	add_child(roam)
+	roam.setup(self)
+	_hud.clear_mission()
+	_hud.visible = true
+	_time.set("minutes", 390.0)
+	_time.set("speed", FREE_ROAM.CLOCK)
+	_time.call("resume")
+	(_player.get_node("Camera2D") as Camera2D).offset = Vector2.ZERO
+	hold(false)
+	await change_area(HOME, &"FromHouse")
+	notice("Bebas menjelajah.  M: peta")
 
 
 ## Fades out, does something that should not be watched, and fades back in. `wait` is how
@@ -229,5 +286,5 @@ func _on_exit_reached(exit: Area2D) -> void:
 
 func _fade_to(alpha: float) -> void:
 	var tween := create_tween()
-	tween.tween_property(_fade, "color:a", alpha, FADE_TIME)
+	tween.tween_property(_fade, "color:a", alpha, FADE_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await tween.finished

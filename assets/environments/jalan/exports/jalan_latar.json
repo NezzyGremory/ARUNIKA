@@ -1,0 +1,28 @@
+{ "frames": [
+   {
+    "filename": "jalan_latar.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 1290, "h": 442 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 1290, "h": 442 },
+    "sourceSize": { "w": 1290, "h": 442 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.14-beta1-x64",
+  "image": "jalan_latar.png",
+  "format": "RGBA8888",
+  "size": { "w": 1290, "h": 442 },
+  "scale": "1",
+  "slices": [
+   { "name": "langit", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 0, "w": 426, "h": 170 } }] },
+   { "name": "gunung", "keys": [{ "frame": 0, "bounds": {"x": 427, "y": 0, "w": 700, "h": 134 } }] },
+   { "name": "gunung_jauh", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 171, "w": 900, "h": 90 } }] },
+   { "name": "bukit_jauh", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 262, "w": 900, "h": 72 } }] },
+   { "name": "bukit_dekat", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 335, "w": 1280, "h": 66 } }] },
+   { "name": "padi_jauh", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 402, "w": 1280, "h": 40 } }] }
+  ]
+ }
+}

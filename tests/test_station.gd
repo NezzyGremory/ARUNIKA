@@ -94,6 +94,14 @@ func _check(condition: bool, label: String) -> void:
 func _frames(count: int) -> void:
 	for i in count:
 		await physics_frame
+		await _loaded()
+
+
+## The next area is read from disk behind a black screen. That takes as long as the disk needs,
+## while frames without a window fly by, so they do not count as time that has passed.
+func _loaded() -> void:
+	while is_instance_valid(_game) and bool(_game.get("is_transitioning")) and (_game.get_node("Fade/Black") as ColorRect).color.a >= 1.0:
+		await process_frame
 
 
 func _tap(action: String) -> void:
@@ -137,7 +145,8 @@ func _step() -> StringName:
 
 
 func test_project_starts_in_the_game_scene() -> bool:
-	_check(ProjectSettings.get_setting("application/run/main_scene", "") == GAME, "project starts in game.tscn")
+	# The main menu comes first; its Play button opens GAME (test_main_menu.gd).
+	_check(ProjectSettings.get_setting("application/run/main_scene", "") == "res://scenes/menu/main_menu.tscn", "project starts in the main menu")
 	return true
 
 
@@ -484,8 +493,11 @@ func test_city_cat_and_details() -> bool:
 	_check(seen.size() >= 3, "the cat moves on to other things (saw %d)" % seen.size())
 	for piece in ["becak", "bicycle", "luggage", "newsstand", "batik_banner"]:
 		_check(_node("Area/Scenery/%s" % piece) != null, "scenery has a %s" % piece)
-	for part in ["LightPools", "StringLights", "WindowGlows", "Pigeons"]:
+	for part in ["StringLights", "WindowGlows", "Pigeons"]:
 		_check(_node("Area/Effects/%s" % part) != null, "effects include %s" % part)
+	# The pools under the lamps are the lamps' own light, not painted discs on top of it.
+	_check(_node("Area/Effects/LightPools") == null, "no painted light pools doubling the lamps")
+	_check(_node("Area/Effects/Lights").get_child_count() >= 6, "the lamps light the platform themselves")
 	return true
 
 

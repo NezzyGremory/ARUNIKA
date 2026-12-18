@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/lighting/window_glow.gdshader" id="1_lt2sq"]
+[ext_resource type="Texture2D" path="res://assets/environments/uniru/exports/gedung.png" id="2_bpnwu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k03g4"]
+shader = ExtResource("1_lt2sq")
+shader_parameter/level = null
+shader_parameter/ambient = null
+shader_parameter/lights = PackedColorArray(0.95686275, 0.83137256, 0.57254905, 1, 0.9490196, 0.8352941, 0.5411765, 1, 1, 0.9529412, 0.76862746, 1, 0.95686275, 0.9098039, 0.6901961, 1)
+shader_parameter/light_count = 4
+shader_parameter/panes = PackedColorArray(0.24705882, 0.38431373, 0.5882353, 1, 0.3529412, 0.53333336, 0.7372549, 1, 0.18431373, 0.28235295, 0.45490196, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+shader_parameter/pane_count = 3
+shader_parameter/lit = null
+shader_parameter/houses = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/house_count = 0
+shader_parameter/at_home = null
+shader_parameter/depth_shade = null
+shader_parameter/ground = null
+shader_parameter/roof_strength = null
+shader_parameter/roof_shade = null
+shader_parameter/roof_sun = null
+
+[node name="CampusBuilding" type="Node2D" unique_id=1377675190]
+
+[node name="GedungKuliah" type="Sprite2D" parent="." unique_id=348822352]
+material = SubResource("ShaderMaterial_k03g4")
+position = Vector2(457, 0)
+texture = ExtResource("2_bpnwu")
+centered = false
+offset = Vector2(-95, -124)
+region_enabled = true
+region_rect = Rect2(0, 151, 190, 124)
+
+[node name="GedungUtama" type="Sprite2D" parent="." unique_id=1350411667]
+material = SubResource("ShaderMaterial_k03g4")
+texture = ExtResource("2_bpnwu")
+centered = false
+offset = Vector2(-224, -150)
+region_enabled = true
+region_rect = Rect2(0, 0, 448, 150)
+
+[node name="GedungKuliah2" type="Sprite2D" parent="." unique_id=504089701]
+material = SubResource("ShaderMaterial_k03g4")
+position = Vector2(1160, 0)
+texture = ExtResource("2_bpnwu")
+centered = false
+offset = Vector2(-95, -124)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 151, 190, 124)

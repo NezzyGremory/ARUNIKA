@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/area_profile.gd" id="1"]
+[ext_resource type="Resource" path="res://resources/atmosphere/sawah_golden.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+morning = ExtResource("2")
+afternoon = ExtResource("2")
+golden = ExtResource("2")
+night = ExtResource("2")
+wind = 1.1
+cloud_speed = 1.2
+weathers = Array[StringName]([&"clear"])
+dust = 1.2
+dust_colour = Color(1, 0.86, 0.55, 1)

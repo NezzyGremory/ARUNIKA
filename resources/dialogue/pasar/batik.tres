@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = PackedStringArray("adik | happy | Mas, lihat! Yang kotak-kotak ada bintangnya itu, jlamprang!", "raka | | Betul. Kamu hafal benar.", "adik | | Yang ada bunga-bunganya itu buketan! Kayak buket di toko bunga!", "raka | | Boleh dipegang, tapi jangan ditarik-tarik. Nanti kainnya melar.", "adik | | Aku mau yang warnanya meriah. Tapi jangan yang mahal, ya.", "raka | | Nah, itu baru adik yang pengertian.", "adik | happy | Kalau jlamprang yang merah-biru itu boleh? Katanya batik dari Pekalongan, kan?", "raka | | Kamu pintar. Kalau mau, Mas belikan. Tanya Ibu penjualnya dulu.")

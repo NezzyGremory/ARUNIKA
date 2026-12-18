@@ -1,0 +1,5 @@
+# Big, and rebuilt by record.sh and edit.py.
+footage/
+__pycache__/
+*.mp4
+audio/

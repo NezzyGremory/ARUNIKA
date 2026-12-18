@@ -1,0 +1,34 @@
+{ "frames": [
+   {
+    "filename": "murkala.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 1200, "h": 124 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 1200, "h": 124 },
+    "sourceSize": { "w": 1200, "h": 124 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.14-beta1-x64",
+  "image": "murkala.png",
+  "format": "RGBA8888",
+  "size": { "w": 1200, "h": 124 },
+  "scale": "1",
+  "slices": [
+   { "name": "murkala_idle_0", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 0, "w": 100, "h": 124 } }] },
+   { "name": "murkala_idle_1", "keys": [{ "frame": 0, "bounds": {"x": 100, "y": 0, "w": 100, "h": 124 } }] },
+   { "name": "murkala_idle_2", "keys": [{ "frame": 0, "bounds": {"x": 200, "y": 0, "w": 100, "h": 124 } }] },
+   { "name": "murkala_idle_3", "keys": [{ "frame": 0, "bounds": {"x": 300, "y": 0, "w": 100, "h": 124 } }] },
+   { "name": "murkala_idle_4", "keys": [{ "frame": 0, "bounds": {"x": 400, "y": 0, "w": 100, "h": 124 } }] },
+   { "name": "murkala_idle_5", "keys": [{ "frame": 0, "bounds": {"x": 500, "y": 0, "w": 100, "h": 124 } }] },
+   { "name": "murkala_idle_6", "keys": [{ "frame": 0, "bounds": {"x": 600, "y": 0, "w": 100, "h": 124 } }] },
+   { "name": "murkala_idle_7", "keys": [{ "frame": 0, "bounds": {"x": 700, "y": 0, "w": 100, "h": 124 } }] },
+   { "name": "murkala_grab_0", "keys": [{ "frame": 0, "bounds": {"x": 800, "y": 0, "w": 100, "h": 124 } }] },
+   { "name": "murkala_grab_1", "keys": [{ "frame": 0, "bounds": {"x": 900, "y": 0, "w": 100, "h": 124 } }] },
+   { "name": "murkala_grab_2", "keys": [{ "frame": 0, "bounds": {"x": 1000, "y": 0, "w": 100, "h": 124 } }] },
+   { "name": "murkala_grab_3", "keys": [{ "frame": 0, "bounds": {"x": 1100, "y": 0, "w": 100, "h": 124 } }] }
+  ]
+ }
+}

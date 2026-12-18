@@ -8,6 +8,13 @@ ambient = Color(0.36, 0.42, 0.68, 1)
 lamps = 1.0
 saturation = 1.0
 bloom = 0.34
+bloom_threshold = 0.62
+light_clamp = 0.92
+dither = 0.35
+key_energy = 0.2
+key_height = 0.6
+contrast = 0.18
+filmic = 0.28
 vignette = 0.26
 sunlight = Color(0.6, 0.7, 1, 1)
 sun = Vector2(0.78, -0.1)

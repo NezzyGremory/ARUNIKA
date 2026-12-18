@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/main_menu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/menu/background.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/menu/sleeping_cat.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/menu/ambient_effects.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/menu/falling_leaves.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/menu/menu_ui.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/menu/settings_panel.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/menu/credits_panel.tscn" id="8"]
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Background" parent="." instance=ExtResource("2")]
+
+[node name="SleepingCat" parent="." instance=ExtResource("3")]
+
+[node name="Ambient" parent="." instance=ExtResource("4")]
+
+[node name="FallingLeaves" parent="." instance=ExtResource("5")]
+
+[node name="UI" parent="." instance=ExtResource("6")]
+
+[node name="SettingsPanel" parent="." instance=ExtResource("7")]
+
+[node name="CreditsPanel" parent="." instance=ExtResource("8")]

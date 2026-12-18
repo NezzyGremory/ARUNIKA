@@ -169,73 +169,16 @@ KIT = function(k)
 
   local function flagpole()
     rect(10, 8, 2, 154, hex("d8d8e0")); line(9, 8, 9, 161, INK); line(12, 8, 12, 161, hex("8b8f9a")); disc(10, 5, 3, hex("c09040")); px(9, 4, WHITE)
-    for i = 0, 25 do
-      local wave = math.floor(math.sin(i / 4.5) * 2 + 0.5)
-      line(13 + i, 10 + wave, 13 + i, 18 + wave, hex((i // 5) % 2 == 0 and "d8383c" or "b02830"))
-      line(13 + i, 19 + wave, 13 + i, 27 + wave, (i // 5) % 2 == 0 and WHITE or hex("d0d2cc"))
-      px(13 + i, 9 + wave, INK); px(13 + i, 28 + wave, INK)
-    end
+    -- The rope; the flag itself is bendera_kibar.aseprite, which waves.
+    line(14, 8, 14, 150, hex("e8e4dc")); for y = 12, 148, 9 do px(14, y, hex("a8a090")) end; rect(12, 140, 4, 2, hex("6a6a78"))
     box(2, 158, 18, 6, hex("a8aab2"), INK); box(0, 163, 22, 7, hex("8b8f9a"), INK)
   end
 
-  ---------------------------------------------------------------- Janji Jawa, 236 x 160
-  local function cafe()
-    local wood, dark, light = hex("6a4832"), hex("43302a"), hex("8c6244")
-    rect(6, 30, 224, 130, wood); line(6, 30, 6, 159, INK); line(229, 30, 229, 159, INK)
-    for x = 6, 229, 7 do line(x, 31, x, 159, dark); line(x + 1, 31, x + 1, 159, light) end
-    grain(6, 30, 224, 130, dark, 700)
-    box(2, 24, 232, 10, hex("2f2a2e"), INK); rect(4, 26, 228, 2, hex("5a5058"))
-    box(46, 2, 144, 30, hex("241c20"), INK); box(49, 5, 138, 24, hex("241c20"), hex("c09850"))
-    word(80, 9, "JANJI JAWA", 2, hex("a8782c")); word(79, 8, "JANJI JAWA", 2, hex("f6dc9a"))
-    text(100, 21, "KOPI SUSU", hex("c8a878"))
-    box(55, 14, 13, 10, hex("f3ead7"), INK); rect(68, 16, 3, 5, hex("f3ead7")); rect(56, 15, 11, 2, hex("6a3c24"))
-    for i = 0, 2 do px(58 + i * 3, 12, hex("c8a878")); px(59 + i * 3, 10, hex("c8a878")); px(58 + i * 3, 9, hex("8a7a68")) end
-    for i = 0, 223 do
-      local green = (i // 14) % 2 == 0
-      line(6 + i, 36, 6 + i, 50, green and hex("3f6a52") or hex("efe2c2"))
-      line(6 + i, 36, 6 + i, 38, green and hex("2c4c3c") or hex("cfc0a0"))
-      if i % 14 == 0 then line(6 + i, 36, 6 + i, 50, hex("2c4c3c")) end
-      local drop = 4 - math.abs(i % 14 - 7) // 2
-      line(6 + i, 51, 6 + i, 50 + drop, green and hex("3f6a52") or hex("efe2c2")); px(6 + i, 51 + drop, INK)
-    end
-    line(6, 35, 229, 35, INK); shade(8, 56, 220, 9, dark)
-    box(14, 66, 142, 86, hex("c99c5c"), INK); rect(16, 68, 138, 24, hex("e9bc72")); rect(16, 68, 138, 8, hex("f8dc9c"))
-    for _, y in ipairs({ 80, 96 }) do
-      line(18, y, 100, y, dark); line(18, y + 1, 100, y + 1, light)
-      for x = 20, 96, 7 do
-        local kind = rnd(3)
-        if kind == 0 then box(x, y - 9, 5, 9, hex("7a4a30"), INK); px(x + 1, y - 7, LAMP)
-        elseif kind == 1 then box(x, y - 6, 6, 6, WHITE, INK); px(x + 2, y - 3, hex("6a3c24"))
-        else box(x, y - 8, 5, 8, hex("5a7a6a"), INK); rect(x + 1, y - 6, 3, 2, CREAM) end
-      end
-    end
-    box(108, 74, 38, 30, hex("c6c9d0"), INK); rect(110, 76, 34, 5, hex("e8e8ee"))
-    box(112, 84, 12, 9, hex("2f2a2e"), INK); box(130, 84, 12, 9, hex("2f2a2e"), INK)
-    px(115, 80, RED); px(120, 80, hex("68b870")); line(117, 93, 117, 98, hex("5d6a80")); line(135, 93, 135, 98, hex("5d6a80"))
-    rect(114, 99, 7, 5, WHITE); rect(132, 99, 7, 5, WHITE)
-    rect(16, 110, 138, 40, hex("7c5236")); rect(16, 107, 138, 4, hex("c08a58")); line(16, 111, 153, 111, INK)
-    for x = 22, 148, 9 do line(x, 114, x, 148, hex("62402c")); line(x + 1, 114, x + 1, 148, hex("946444")) end
-    box(52, 118, 66, 22, hex("241c20"), hex("c09850")); word(63, 122, "JANJI JAWA", 1, hex("f6dc9a")); text(65, 131, "SEJAK PAGI", hex("c8a878"))
-    line(62, 67, 62, 106, dark); line(106, 67, 106, 106, dark)
-    for i = 0, 34 do px(52 - i // 2, 70 + i, hex("fff0cc")); px(98 - i // 2, 70 + i, hex("fff0cc")) end
-    for _, x in ipairs({ 38, 84, 128 }) do line(x, 66, x, 72, INK); rect(x - 4, 72, 9, 4, hex("2f2a2e")); rect(x - 2, 76, 5, 2, hex("fff3c4")) end
-    box(164, 70, 40, 90, hex("2f4a40"), INK); box(168, 74, 32, 82, hex("3f6a52"), hex("24382f"))
-    disc(184, 92, 11, INK); disc(184, 92, 10, hex("c99c5c")); disc(182, 90, 5, hex("f8dc9c")); line(184, 82, 184, 102, hex("24382f"))
-    box(172, 106, 25, 11, WHITE, INK); text(177, 109, "BUKA", RED); rect(195, 118, 3, 9, LAMP)
-    box(208, 86, 21, 36, hex("241c20"), hex("8c6244")); text(211, 90, "MENU", hex("f6dc9a"))
-    for y = 99, 117, 4 do line(211, y, 219, y, hex("a8a0a0")); line(223, y, 225, y, hex("e9b95a")) end
-    for x = 16, 220, 12 do
-      local y = 58 + ((x // 12) % 2) * 2
-      line(x - 6, 57, x, y, hex("2f2a2e")); rect(x - 1, y + 1, 3, 3, hex("fff3c4")); px(x, y + 4, hex("e9b95a"))
-    end
-    for _, x in ipairs({ 11, 160, 223 }) do
-      box(x - 5, 66, 11, 6, hex("a8603c"), INK)
-      for _ = 0, 26 do
-        local dx = rnd(13) - 6
-        rect(x + dx, 70 + rnd(16 - math.abs(dx)), 2, 2, hex(({ "356a3a", "52914a", "86bc5a" })[rnd(3) + 1]))
-      end
-    end
-    pot(12, 159, 20); pot(159, 159, 16); pot(216, 159, 22)
+  ---------------------------------------------------------------- Janji Jawa and the banner
+  -- Painted in their own files, on a canvas that can mix light over what is there.
+  local canvas = dofile(app.fs.joinPath(DIR, "kanvas.lua"))
+  local function painting(file)
+    return function() dofile(app.fs.joinPath(DIR, file))(k, canvas, rnd).flush(hex, px) end
   end
 
   ---------------------------------------------------------------- shops, 128 x 150
@@ -495,19 +438,6 @@ KIT = function(k)
     text(27, 15, "BANYAK", INK); text(27, 22, "ANAK", INK); text(27, 29, "SEKOLAH", INK)
   end
 
-  local function banner()
-    line(4, 4, 33, 79, hex("8b8f9a")); line(33, 4, 4, 79, hex("8b8f9a"))
-    box(2, 2, 34, 70, hex("f7f8f4"), INK); rect(3, 3, 32, 20, hex("d8383c")); rect(3, 23, 32, 2, hex("f2c230"))
-    text(11, 6, "STOP", WHITE); text(4, 15, "BULLYING", WHITE)
-    for i, c in ipairs({ "e8a070", "c48a68", "f4c69e" }) do
-      local cx = 3 + i * 8
-      disc(cx, 34, 3, hex(c)); rect(cx - 3, 30, 7, 3, hex("34242a")); px(cx - 1, 34, INK); px(cx + 1, 34, INK); line(cx - 1, 36, cx + 1, 36, INK)
-      rect(cx - 3, 38, 7, 8, hex(({ "5a9ad8", "68b870", "f08a48" })[i]))
-    end
-    line(8, 45, 30, 45, hex("f4c69e"))
-    text(9, 50, "KITA", hex("d8383c")); text(5, 57, "SEMUA", hex("1c48b0")); text(5, 64, "TEMAN", hex("1c48b0"))
-  end
-
   local function zebra()
     for i = 0, 5 do
       for y = 0, 41 do
@@ -622,13 +552,13 @@ KIT = function(k)
 
   local x, slices, list = 0, {}, {
     { "sdn", 384, 170, sdn }, { "pagar", 64, 52, fence }, { "gerbang", 104, 108, gate }, { "bendera", 40, 170, flagpole },
-    { "kafe", 236, 160, cafe }, { "toko_tulis", 128, 150, shop("ALAT TULIS", "c8d8c0", "a0b498", "4f6a5c", stationery) },
+    { "kafe", 264, 168, painting("kafe.lua") }, { "toko_tulis", 128, 150, shop("ALAT TULIS", "c8d8c0", "a0b498", "4f6a5c", stationery) },
     { "toko_roti", 128, 150, shop("ROTI HANGAT", "e8c8a0", "c8a478", "a9653f", bakery) },
     { "gerobak_mainan", 76, 88, toys }, { "gerobak_teci", 76, 86, teci }, { "truk", 176, 104, truck },
     { "roda_truk", 29, 29, truckWheel }, { "ompreng", 18, 15, trays }, { "papan_sdn", 64, 64, roadSign },
     { "sepeda", 52, 32, bicycle }, { "rindang", 190, 180, tree },
     { "daun_a", 6, 4, leafBit("74ac4e", "4c8844") }, { "daun_b", 6, 4, leafBit("d8b84c", "a8822c") }, { "daun_c", 6, 4, leafBit("c87a3c", "944e28") },
-    { "rambu_hati", 70, 96, caution }, { "banner_bully", 38, 80, banner }, { "zebra", 82, 44, zebra },
+    { "rambu_hati", 70, 96, caution }, { "banner_bully", 92, 112, painting("banner_bully.lua") }, { "zebra", 82, 44, zebra },
     { "genangan1", 58, 13, puddle(58, 13) }, { "genangan2", 40, 10, puddle(40, 10) }, { "genangan3", 26, 7, puddle(26, 7) },
     { "rumput1", 16, 10, tuft() }, { "rumput2", 16, 10, tuft("f4f4ec") }, { "rumput3", 16, 10, tuft("e86a9a") },
     { "retak", 52, 13, crack }, { "got", 28, 11, manhole }, { "bangku", 54, 31, bench }, { "tong_sampah", 36, 31, bins },

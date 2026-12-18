@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/area_profile.gd" id="1"]
+[ext_resource type="Resource" path="res://resources/atmosphere/fantasi_senja.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+morning = ExtResource("2")
+afternoon = ExtResource("2")
+golden = ExtResource("2")
+night = ExtResource("2")
+wind = 0.6
+cloud_speed = 1.5
+weathers = Array[StringName]([&"clear"])
+dust = 0.2
+dust_colour = Color(0.8, 0.78, 1, 1)

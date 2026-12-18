@@ -30,7 +30,6 @@ const UPSTAIRS := [
 	["MathPosters", 84, "Lihat poster rumus", "Pythagoras sama turunan. Ditempel waktu mau ujian, terus lupa dicopot."],
 	["Bag", 122, "Lihat tas", "Buku semester lalu, masih numpuk di situ. Nanti aja beresinnya."],
 	["Books", 166, "Lihat rak buku", "Kalkulus, aljabar linear, algoritma. Yang tipis paling bawah malah komik."],
-	["Desk", 212, "Lihat meja belajar", "Programnya masih kebuka. 'Hello, world.' Dulu segini aja udah bangga."],
 	["Trophy", 128, "Lihat piala", "Juara tiga olimpiade matematika kabupaten. Yang perunggu paling bangga, gara-gara Bapak nangis."],
 	["Headphones", 200, "Lihat headset", "Busanya udah ngelupas. Masih nyala sebelah."],
 	["Guitar", 76, "Lihat gitar", "Senarnya putus satu dari zaman kapan. Janjinya mau diganti."],
@@ -97,6 +96,7 @@ func _ground_floor() -> Node:
 		["Wajan", load(SOUND + "frying.wav"), Vector2(518, 160), -24.0, 150.0]])
 	_late_night(root, [["NPCs/Ibu", STAIRS], ["Walkers/Adik", STAIRS]], [], ["Sound/Wajan"])
 	_morning(root)
+	_lunch(root)
 	_spawns(root, {"Start": 60.0, "FromUpstairs": STAIRS})
 	return root
 
@@ -117,10 +117,15 @@ func _upper_floor() -> Node:
 	var points := root.get_node("Interactables")
 	_action(points, "Bed", 46.0, "Tidur", "sleep_point").set("lump", NodePath("../../Sleepers/Raka"))
 	_action(points, "Wardrobe", 101.0, "Ganti baju", "wardrobe_point")
+	var desk := _action(points, "Desk", 212.0, "Pakai komputer", "pc_point")
+	desk.set("message", "Programnya masih kebuka. 'Hello, world.' Dulu segini aja udah bangga.")
+	_afternoon(root)
 	var morning := _node(Node.new(), "Morning", root)
 	morning.set_script(load("res://scripts/world/morning.gd"))
 	_day_windows(root, "pagi_atas")
-	morning.set("laid", PackedStringArray(["DayWindows"]))
+	morning.set("laid", PackedStringArray())
+	morning.set("day_windows", PackedStringArray(["DayWindows"]))
+	_murkala(root)
 	_spawns(root, {"Start": STAIRS})
 	return root
 
@@ -185,7 +190,8 @@ func _morning(root: Node) -> void:
 	(breakfast as Node2D).z_index = -1
 	var morning := _node(Node.new(), "Morning", root)
 	morning.set_script(load("res://scripts/world/morning.gd"))
-	morning.set("laid", PackedStringArray(["Breakfast", "DayWindows"]))
+	morning.set("laid", PackedStringArray(["Breakfast"]))
+	morning.set("day_windows", PackedStringArray(["DayWindows"]))
 	morning.set("cleared", PackedStringArray(["Counters/Table"]))
 	morning.set("people", [
 		{"path": "NPCs/Ibu", "greeting": "Raka, ayo sarapan!", "lines": [
@@ -201,6 +207,54 @@ func _morning(root: Node) -> void:
 				"Mengko Mas sing ngeterke sekolah, yo? Numpak sepeda!",
 				"Raka: Iyo, iyo."]},
 	])
+
+
+## The sister coming up to ask for the market, once he is done at the computer.
+func _afternoon(root: Node) -> void:
+	var talk := _node(Node.new(), "Dialogue", root)
+	talk.set_script(load("res://scripts/dialogue/dialogue_player.gd"))
+	var visit := _node(Node2D.new(), "Visit", root) as Node2D
+	visit.set_script(load("res://scripts/cinematic/market_invite.gd"))
+	visit.set("market", "res://scenes/areas/jalan_sawah/jalan_sawah.tscn")
+	var sister := _person(visit, "Adik", SISTER, 330.0, "res://scripts/characters/actor.gd")
+	sister.z_index = -1
+	_steps(sister)
+
+
+## The talk in his room and the book of tales, after the blessed water.
+func _murkala(root: Node) -> void:
+	exports = "res://assets/environments/murkala/exports/"
+	_load_slices("murkala")
+	exports = EXPORTS
+	var scene := _node(Node2D.new(), "Murkala", root) as Node2D
+	scene.set_script(load("res://scripts/cinematic/murkala_story.gd"))
+	var seated := _node(AnimatedSprite2D.new(), "Duduk", scene) as AnimatedSprite2D
+	var frames := SpriteFrames.new()
+	frames.set_animation_speed(&"default", 1.4)
+	for i in 2:
+		frames.add_frame(&"default", _texture("raka_duduk_%d" % i))
+	seated.sprite_frames = frames
+	seated.position = Vector2(210, FLOOR - 32.0)
+	seated.visible = false
+	var talk := _node(Node.new(), "Dialogue", scene)
+	talk.set_script(load("res://scripts/dialogue/dialogue_player.gd"))
+
+
+## Lunch after school: a laid table over the plain one, and the scene that sits them down at it.
+func _lunch(root: Node) -> void:
+	var laid := _plain(root.get_node("Counters"), "Lunch", "makan_siang", 468)
+	laid.visible = false
+	laid.get_parent().remove_child(laid)
+	root.add_child(laid)
+	(laid as Node2D).z_index = -1
+	var talk := _node(Node.new(), "Dialogue", root)
+	talk.set_script(load("res://scripts/dialogue/dialogue_player.gd"))
+	var lunch := _node(Node.new(), "LunchScene", root)
+	lunch.set_script(load("res://scripts/cinematic/lunch_scene.gd"))
+	lunch.set("mother", NodePath("NPCs/Ibu"))
+	lunch.set("sister", NodePath("Walkers/Adik"))
+	lunch.set("plain_table", NodePath("Counters/Table"))
+	lunch.set("laid_table", NodePath("Lunch"))
 
 
 ## Someone under a blanket; no face shows. `at` is the middle of the blanket's foot.
@@ -261,7 +315,7 @@ func _floor(node_name: String, art: String, examine: Array) -> Area:
 
 func _lights(root: Node, lamps: Array) -> void:
 	for spec: Array in lamps:
-		_lamp(root.get_node("Lights"), spec[0], Vector2(spec[1], 104), spec[2], 0.5)
+		_lamp(root.get_node("Lights"), spec[0], Vector2(spec[1], 104), spec[2] + 12.0, 0.75)
 
 
 ## The night outside, heard through the walls, and whatever makes a sound in here.

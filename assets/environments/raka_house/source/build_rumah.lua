@@ -359,6 +359,23 @@ KIT = function(k)
     box(28, 8, 4, 6, hex("c8783c"), INK); rect(29, 9, 2, 1, hex("f3d8a8"))
     px(20, 1, hex("e8e8f0")); px(22, 0, hex("e8e8f0")); px(8, 5, hex("e8e8f0")); px(39, 4, hex("e8e8f0"))
   end } })
+  -- Lunch: three plates of rice, a bowl of tamarind soup with corn in it, fried tempeh, chilli paste.
+  k.save("makan_siang", 48, 34, { { "meja", function()
+    box(0, 14, 48, 5, WOOD_L, INK); rect(1, 15, 46, 1, hex("e0b888")); box(4, 19, 4, 15, WOOD, INK); box(40, 19, 4, 15, WOOD, INK)
+    for _, x in ipairs({ 1, 17, 34 }) do
+      rect(x, 12, 13, 2, hex("f3ead7")); line(x, 14, x + 12, 14, INK)
+      rect(x + 2, 8, 9, 4, hex("fbfbf0")); rect(x + 3, 7, 7, 1, hex("fbfbf0")); px(x + 4, 9, hex("e4dccb")); px(x + 8, 10, hex("e4dccb"))
+      rect(x + 8, 10, 4, 2, hex("c8843c")); px(x + 9, 10, hex("e8a858"))
+    end
+    -- The soup bowl, steaming, in the middle.
+    box(19, 5, 11, 8, hex("f3ead7"), INK); rect(20, 6, 9, 2, hex("d8803c")); px(22, 6, hex("f2c45a")); px(26, 7, hex("7cb050")); px(24, 6, hex("7cb050"))
+    rect(19, 12, 11, 1, hex("5a8a9e"))
+    px(23, 3, hex("e8e8f0")); px(25, 1, hex("e8e8f0")); px(24, 2, hex("e8e8f0")); px(22, 0, hex("e8e8f0"))
+    -- The mortar of chilli, a plate of tempeh, glasses.
+    box(2, 9, 7, 5, hex("7a6a60"), INK); rect(3, 9, 5, 2, hex("c8302c")); px(5, 9, hex("e86850"))
+    box(36, 10, 8, 4, hex("f3ead7"), INK); rect(37, 8, 3, 2, hex("c8843c")); rect(40, 8, 3, 2, hex("e8a858"))
+    box(31, 8, 4, 6, hex("bfe0ee"), INK); rect(32, 10, 2, 3, hex("e8f4f8"))
+  end } })
   k.save("rumah_bawah", W, 240, { { "ruang", bawah } })
   k.save("rumah_atas", W, 240, { { "ruang", atas } })
   k.save("meja_makan", 34, 34, { { "meja", function()

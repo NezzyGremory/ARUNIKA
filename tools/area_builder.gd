@@ -27,12 +27,66 @@ func _save(node: Node, file: String) -> bool:
 	return error == OK
 
 
-func _load_slices(sheet: String) -> void:
+## Texels per world pixel of each slice loaded so far: 1 for pixel art, more for a sheet painted
+## at a higher resolution (see assets/environments/hutan_fantasi/source/lukis.lua).
+var _texels := {}
+
+
+## One picture that is a single piece (a tree painted whole), found under the name of the slice
+## it stands in for.
+func _load_single(slice: String, path: String, texels: float) -> void:
+	var texture := _lit(path)
+	_slices[slice] = [texture, Rect2(Vector2.ZERO, texture.get_size())]
+	_texels[slice] = texels
+
+
+## texels: how many texels of this sheet make one world pixel (1 for pixel art).
+func _load_slices(sheet: String, texels: float = 1.0) -> void:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(exports + sheet + ".json"))
-	var texture := load(exports + sheet + ".png") as Texture2D
+	var texture := _lit(exports + sheet + ".png")
 	for slice: Dictionary in data["meta"]["slices"]:
 		var box: Dictionary = slice["keys"][0]["bounds"]
 		_slices[slice["name"]] = [texture, Rect2(box["x"], box["y"], box["w"], box["h"])]
+		_texels[slice["name"]] = texels
+
+
+## A sheet's texture, with its normal map when one was drawn (<sheet>_n.png beside it, see
+## assets/environments/shared/normal_forms.lua), so lights model it.
+func _lit(path: String) -> Texture2D:
+	var texture := load(path) as Texture2D
+	var normal_path := path.get_basename() + "_n.png"
+	if not ResourceLoader.exists(normal_path):
+		return texture
+	var both := CanvasTexture.new()
+	both.diffuse_texture = texture
+	both.normal_texture = load(normal_path) as Texture2D
+	return both
+
+
+## A light: lamp, window, fire or spirit (scripts/world/local_light.gd). radius in pixels.
+func _local_light(parent: Node, node_name: String, at: Vector2, radius: float, strength: float, colour: Color,
+		kind: int = 0, shadows: bool = false, glow: float = 0.0, shaft: float = 0.0) -> PointLight2D:
+	var light := (load("res://scenes/objects/local_light.tscn") as PackedScene).instantiate() as PointLight2D
+	_node(light, node_name, parent)
+	light.position = at.round()
+	light.color = colour
+	light.set("radius", radius)
+	light.set("strength", strength)
+	light.set("kind", kind)
+	light.set("casts_shadows", shadows)
+	light.set("glow", glow)
+	light.set("shaft", shaft)
+	return light
+
+
+## Lets a sprite glow through the dark (shaders/lighting/emissive.gdshader). from_luma: only
+## pixels at least this bright glow.
+func _emissive(item: CanvasItem, gain: float = 1.0, from_luma: float = 0.0) -> void:
+	var material := ShaderMaterial.new()
+	material.shader = load("res://shaders/lighting/emissive.gdshader") as Shader
+	material.set_shader_parameter("gain", gain)
+	material.set_shader_parameter("from_luma", from_luma)
+	item.material = material
 
 
 func _node(type: Node, node_name: String, parent: Node = null) -> Node:
@@ -72,7 +126,7 @@ func _shadow(parent: Node) -> void:
 
 
 func _strip(file: String, cell: Vector2i, speed: float) -> SpriteFrames:
-	var sheet := load(AMBIENCE + file + ".png") as Texture2D
+	var sheet := load(file if file.begins_with("res://") else AMBIENCE + file + ".png") as Texture2D
 	var frames := SpriteFrames.new()
 	frames.set_animation_speed(&"default", speed)
 	for i in floori(sheet.get_width() / float(cell.x)):
@@ -107,6 +161,46 @@ func _additive() -> CanvasItemMaterial:
 	var material := CanvasItemMaterial.new()
 	material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	return material
+
+
+## A piece of a sheet with its top left corner at (x, y).
+func _corner(parent: Node, slice: String, x: float, y: float, node_name: String = "") -> Sprite2D:
+	var sprite := _node(Sprite2D.new(), node_name if node_name else slice, parent) as Sprite2D
+	sprite.texture = _slices[slice][0]
+	sprite.region_enabled = true
+	sprite.region_rect = _slices[slice][1]
+	sprite.centered = false
+	sprite.position = Vector2(x, y)
+	return sprite
+
+
+func _parallax(parent: Node, node_name: String, scroll: Vector2, repeat: float = 0.0, times: int = 1) -> Parallax2D:
+	var layer := _node(Parallax2D.new(), node_name, parent) as Parallax2D
+	layer.scroll_scale = scroll
+	if repeat > 0.0:
+		layer.repeat_size = Vector2(repeat, 0)
+		layer.repeat_times = times
+	return layer
+
+
+func _fog(parent: Node, node_name: String, rect: Rect2, centre: float, spread: float, density: float,
+		speed: float, colour: Color) -> ColorRect:
+	var mist := _rect(parent, node_name, rect, "environment/ground_fog")
+	var material := mist.material as ShaderMaterial
+	material.set_shader_parameter("colour", colour)
+	material.set_shader_parameter("centre", centre)
+	material.set_shader_parameter("spread", spread)
+	material.set_shader_parameter("density", density)
+	material.set_shader_parameter("speed", speed)
+	return mist
+
+
+## A piece of a sheet as a texture of its own.
+func _texture(slice: String) -> AtlasTexture:
+	var texture := AtlasTexture.new()
+	texture.atlas = _slices[slice][0]
+	texture.region = _slices[slice][1]
+	return texture
 
 
 ## Painted lamps that shine at night and dark panes that light up, by palette colour.
@@ -153,6 +247,11 @@ func _slice(parent: Node, slice: String, x: float, bottom: float = FLOOR, node_n
 	sprite.centered = false
 	sprite.offset = Vector2(-part.size.x / 2.0, -part.size.y)
 	sprite.position = Vector2(x, bottom)
+	var texels: float = _texels.get(slice, 1.0)
+	sprite.set_meta(&"texels", texels)
+	if texels > 1.0:
+		# Drawn at a finer grid: shown smaller, same footprint, still nearest filtered.
+		sprite.scale = Vector2.ONE / texels
 	return sprite
 
 
@@ -174,12 +273,19 @@ func _person(parent: Node, node_name: String, frames: SpriteFrames, x: float, sc
 	return person
 
 
-func _lamp(parent: Node, node_name: String, at: Vector2, radius: float, strength: float) -> Node:
+## A lamp. shaft > 0 adds a cone of light falling from it to the ground (street lamps and
+## lanterns; not for lamps indoors).
+func _lamp(parent: Node, node_name: String, at: Vector2, radius: float, strength: float, shaft: float = 0.0) -> Node:
 	var light := (load("res://scenes/objects/local_light.tscn") as PackedScene).instantiate() as PointLight2D
 	_node(light, node_name, parent)
 	light.position = at
 	light.texture_scale = radius / 64.0
 	light.set("strength", strength)
+	if shaft > 0.0:
+		light.set("shaft", shaft)
+		light.set("glow", 0.3)
+		light.set("shaft_length", maxf(FLOOR + 2.0 - at.y, 16.0))
+		light.set("shaft_width", radius * 0.8)
 	return light
 
 
@@ -275,6 +381,59 @@ func _tagged(file: String, cell: Vector2i, tags: Dictionary) -> SpriteFrames:
 			texture.region = Rect2((tags[tag][0] + i) * cell.x, 0, cell.x, cell.y)
 			frames.add_frame(tag, texture)
 	return frames
+
+
+## Grass that bends when the player walks through it. Use on small ground-cover sprites.
+func _grass_interact(sprite: Sprite2D) -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = load("res://shaders/environment/grass_interact.gdshader") as Shader
+	material.set_shader_parameter("push_range", 22.0)
+	material.set_shader_parameter("max_bend", 5.0)
+	material.set_shader_parameter("root_line", 0.9)
+	# Painted at a higher resolution: the shader works in texels, the scene in world pixels.
+	material.set_shader_parameter("texels", float(sprite.get_meta(&"texels", 1.0)))
+	# A slice of an atlas: tell the shader which part of the texture is this clump.
+	if sprite.region_enabled and sprite.texture:
+		var sheet := sprite.texture.get_size()
+		var part := sprite.region_rect
+		material.set_shader_parameter("cell", Vector4(part.position.x / sheet.x, part.position.y / sheet.y,
+				part.end.x / sheet.x, part.end.y / sheet.y))
+		material.set_shader_parameter("root_line", 1.0)
+		material.set_shader_parameter("margin", 6.0)
+	return material
+
+
+## Ambient dust floating in the air; add one per area.
+func _dust(parent: Node) -> Node:
+	var dust := preload("res://scripts/world/ambient_dust.gd").new()
+	dust.name = "Dust"
+	parent.add_child(dust)
+	dust.owner = parent
+	return dust
+
+
+## A small oval shadow under the player's feet.
+func _ground_shadow(parent: Node) -> Node:
+	var shadow := preload("res://scripts/world/ground_shadow.gd").new()
+	shadow.name = "GroundShadow"
+	parent.add_child(shadow)
+	shadow.owner = parent
+	return shadow
+
+
+## God rays falling through a canopy or between buildings.
+func _god_rays(parent: Node, node_name: String, rect: Rect2, ray_count: int = 5, strength: float = 0.25) -> ColorRect:
+	var cr := _node(ColorRect.new(), node_name, parent) as ColorRect
+	cr.position = rect.position
+	cr.size = rect.size
+	cr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var material := ShaderMaterial.new()
+	material.shader = load("res://shaders/environment/god_rays.gdshader") as Shader
+	material.set_shader_parameter("size", rect.size)
+	material.set_shader_parameter("ray_count", ray_count)
+	material.set_shader_parameter("strength", strength)
+	cr.material = material
+	return cr
 
 
 func _smoke(parent: Node, node_name: String, at: Vector2) -> void:

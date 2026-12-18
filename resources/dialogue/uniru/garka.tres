@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = PackedStringArray("fillya | happy | Dan ini tempat kesukaan mahasiswa: GARKA!", "fillya | normal | Kopinya enak, tempat duduknya nyaman, colokannya banyak.", "raka | | Yang paling penting colokannya.", "fillya | happy | Betul sekali. Duduk di teras sebentar, yuk. Nanti aku—")

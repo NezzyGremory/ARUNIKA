@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = PackedStringArray("adik | | Mas, wangi sekali. Itu megono, ya? Yang nangka?", "raka | | Iya. Nangka muda dicacah, dibumbui kelapa. Di sini biasanya buat sarapan.", "adik | | Terus yang kuahnya cokelat itu?", "raka | | Tauto. Kuahnya pakai tauco. Nanti kalau sudah lapar, kita makan.", "adik | happy | Lapar sekarang juga boleh, Mas!")

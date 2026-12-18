@@ -22,6 +22,11 @@ func bark() -> void:
 		_bark.play()
 
 
+func _process(delta: float) -> void:
+	if visible and is_physics_processing() and not stops.is_empty() and _left <= 0.0:
+		position.x = move_toward(position.x, float(stops[_next][0]), pace * delta)
+
+
 func _physics_process(delta: float) -> void:
 	if not visible or stops.is_empty():
 		return
@@ -43,7 +48,6 @@ func _physics_process(delta: float) -> void:
 	if position.x != goal:
 		_sprite.flip_h = goal < position.x
 		_sprite.play(&"walk")
-		position.x = move_toward(position.x, goal, pace * delta)
 		return
 	_left = stop[1]
 	_until_bark = 0.0

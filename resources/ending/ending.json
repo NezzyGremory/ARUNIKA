@@ -1,0 +1,49 @@
+{
+	"narration": [
+		"Kesombongan sering menyamar sebagai keyakinan.",
+		"Keangkuhan membuat seseorang merasa tidak mungkin salah,\nsampai ia lupa bahwa setiap pilihan meninggalkan akibat.",
+		"Ada ambisi yang ingin menggenggam segalanya,\nlalu menyebut genggaman itu kebenaran.",
+		"Padahal kuasa hanya bisa membuat orang diam.\nIa tidak pernah bisa membuat yang salah menjadi benar.",
+		"Keinginan menguasai segalanya sering lahir\ndari kegagalan memahami diri sendiri.",
+		"Maka saat kita gagal, mungkin di situlah\nkita pertama kali benar-benar melihat.",
+		"Tidak semua hal harus ditaklukkan.",
+		"Dan tidak semua kemenangan berarti seseorang telah benar."
+	],
+	"title": "ARUNIKA — LANGIT YANG TERLUPAKAN",
+	"tagline": "An Original Game by",
+	"studio": "METRIKS STUDIO × NEZZY GARAGE",
+	"creator_label": "Created by",
+	"creator": "Abdul Muhis",
+	"sections": [
+		{"heading": "Development Team", "roles": [
+			["Game Development", "Abdul Muhis"],
+			["Web Development", "Ahmad Turmudi"],
+			["Design & Analysis", "Furqon Lanang"],
+			["Game Design", "Abdul Muhis"],
+			["Programming", "Abdul Muhis"],
+			["UI/UX Design", "Abdul Muhis"],
+			["Web Design", "Abdul Muhis"],
+			["Visual Design", "Abdul Muhis"],
+			["Audio Direction", "Abdul Muhis"],
+			["Sound Design", "Abdul Muhis"],
+			["Art Direction", "Abdul Muhis"]
+		]},
+		{"heading": "Character Design", "names": ["Abdul Muhis"]},
+		{"heading": "Environment Art", "names": ["Abdul Muhis"]},
+		{"heading": "Animation", "names": ["Abdul Muhis"]},
+		{"heading": "Visual Effects", "names": ["Abdul Muhis", "Sebagian efek: VfxSmith free library (MIT)"]},
+		{"heading": "Audio", "names": ["Abdul Muhis"]},
+		{"heading": "Programming", "names": ["Abdul Muhis"]},
+		{"heading": "Quality Assurance", "names": ["Abdul Muhis"]},
+		{"heading": "Special Thanks", "names": ["Semua orang yang mendukung perjalanan game ini.", "Yang mencoba, memberi masukan, dan menunggu."]},
+		{"heading": "Acknowledgements", "names": ["Godot Engine (MIT)", "Aseprite", "PixelLab", "VfxSmith"]}
+	],
+	"thanks": [
+		["THANK YOU FOR BEING PART OF OUR JOURNEY.", "big"],
+		["A game made with dedication, patience, and countless iterations.", "soft"],
+		["ARUNIKA — LANGIT YANG TERLUPAKAN", "title"],
+		["Metriks Studio × Nezzy Garage", "soft"],
+		["Created by Abdul Muhis.", "soft"],
+		["Terima kasih untuk semua yang sudah mendukung perjalanan ini.", "soft"]
+	]
+}

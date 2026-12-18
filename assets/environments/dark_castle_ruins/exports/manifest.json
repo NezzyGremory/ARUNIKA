@@ -1,0 +1,637 @@
+[
+ {
+  "category": "architecture",
+  "name": "arcade_ruin",
+  "w": 256,
+  "h": 192,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "architecture",
+  "name": "tower_spire",
+  "w": 88,
+  "h": 230,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "architecture",
+  "name": "bridge_collapsed",
+  "w": 256,
+  "h": 106,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "architecture",
+  "name": "keep_cathedral",
+  "w": 212,
+  "h": 236,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art",
+   "emission_windows"
+  ]
+ },
+ {
+  "category": "architecture",
+  "name": "wall_broken",
+  "w": 66,
+  "h": 75,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "architecture",
+  "name": "gate_portcullis",
+  "w": 99,
+  "h": 71,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "architecture",
+  "name": "stairs_rail",
+  "w": 88,
+  "h": 51,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "architecture",
+  "name": "stairs_low",
+  "w": 90,
+  "h": 82,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "architecture",
+  "name": "column_intact",
+  "w": 72,
+  "h": 135,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "architecture",
+  "name": "column_broken",
+  "w": 70,
+  "h": 111,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "architecture",
+  "name": "window_lancet_balcony",
+  "w": 63,
+  "h": 127,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "decorations",
+  "name": "banner_a",
+  "w": 45,
+  "h": 103,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "cloth",
+   "emblem"
+  ]
+ },
+ {
+  "category": "decorations",
+  "name": "banner_a_hung",
+  "w": 45,
+  "h": 77,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "decorations",
+  "name": "banner_b",
+  "w": 46,
+  "h": 103,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "cloth",
+   "emblem"
+  ]
+ },
+ {
+  "category": "decorations",
+  "name": "banner_b_hung",
+  "w": 45,
+  "h": 97,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "decorations",
+  "name": "banner_c",
+  "w": 46,
+  "h": 103,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "cloth",
+   "emblem"
+  ]
+ },
+ {
+  "category": "decorations",
+  "name": "banner_c_hung",
+  "w": 44,
+  "h": 87,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "decorations",
+  "name": "tree_dead_a",
+  "w": 118,
+  "h": 158,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "decorations",
+  "name": "tree_dead_b",
+  "w": 123,
+  "h": 158,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "courtyard",
+  "name": "rubble_pile",
+  "w": 59,
+  "h": 44,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "courtyard",
+  "name": "rubble_gravel",
+  "w": 64,
+  "h": 39,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "courtyard",
+  "name": "stone_blocks",
+  "w": 70,
+  "h": 52,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "courtyard",
+  "name": "grass_dead_a",
+  "w": 49,
+  "h": 32,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "courtyard",
+  "name": "grass_dead_b",
+  "w": 48,
+  "h": 34,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "courtyard",
+  "name": "soil_dark",
+  "w": 49,
+  "h": 34,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "courtyard",
+  "name": "ash_mound",
+  "w": 56,
+  "h": 34,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "fire_props",
+  "name": "brazier_pillar",
+  "w": 70,
+  "h": 95,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "fire_props",
+  "name": "torch_wall",
+  "w": 23,
+  "h": 36,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "fire_props",
+  "name": "firewood_a",
+  "w": 46,
+  "h": 41,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "fire_props",
+  "name": "fire_bowl",
+  "w": 72,
+  "h": 67,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "fire_props",
+  "name": "torch_stand",
+  "w": 36,
+  "h": 105,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "fire_props",
+  "name": "firewood_b",
+  "w": 41,
+  "h": 34,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "birdcage",
+  "name": "birdcage",
+  "w": 116,
+  "h": 149,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "back_bars",
+   "base",
+   "front_bars",
+   "door",
+   "dome"
+  ]
+ },
+ {
+  "category": "birdcage",
+  "name": "gantry_chains",
+  "w": 288,
+  "h": 210,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "birdcage",
+  "name": "plinth_steps",
+  "w": 208,
+  "h": 24,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "courtyard",
+  "name": "floor_tiles_16",
+  "w": 128,
+  "h": 32,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "background",
+  "name": "sky_blood_moon",
+  "w": 428,
+  "h": 240,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "background",
+  "name": "skyline_far",
+  "w": 512,
+  "h": 176,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "background",
+  "name": "walls_mid",
+  "w": 512,
+  "h": 160,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "background",
+  "name": "trees_far",
+  "w": 384,
+  "h": 144,
+  "frames": 1,
+  "ms": 100,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "vfx/smoke",
+  "name": "smoke_rising",
+  "w": 40,
+  "h": 80,
+  "frames": 16,
+  "ms": 110,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "vfx/smoke",
+  "name": "smoke_thick",
+  "w": 56,
+  "h": 80,
+  "frames": 16,
+  "ms": 120,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "vfx/smoke",
+  "name": "haze_ground_loop",
+  "w": 192,
+  "h": 40,
+  "frames": 48,
+  "ms": 160,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "vfx/embers",
+  "name": "embers_rising",
+  "w": 64,
+  "h": 96,
+  "frames": 24,
+  "ms": 90,
+  "layers": [
+   "emission"
+  ]
+ },
+ {
+  "category": "vfx/embers",
+  "name": "sparks_burst",
+  "w": 48,
+  "h": 48,
+  "frames": 12,
+  "ms": 60,
+  "layers": [
+   "emission"
+  ]
+ },
+ {
+  "category": "vfx/embers",
+  "name": "ash_falling",
+  "w": 128,
+  "h": 128,
+  "frames": 48,
+  "ms": 120,
+  "layers": [
+   "art"
+  ]
+ },
+ {
+  "category": "vfx/atmosphere",
+  "name": "motes_supernatural",
+  "w": 64,
+  "h": 64,
+  "frames": 32,
+  "ms": 130,
+  "layers": [
+   "emission"
+  ]
+ },
+ {
+  "category": "vfx/atmosphere",
+  "name": "glow_red_pulse",
+  "w": 96,
+  "h": 96,
+  "frames": 16,
+  "ms": 130,
+  "layers": [
+   "emission"
+  ]
+ },
+ {
+  "category": "vfx/atmosphere",
+  "name": "glow_fire_flicker",
+  "w": 112,
+  "h": 80,
+  "frames": 8,
+  "ms": 90,
+  "layers": [
+   "emission"
+  ]
+ },
+ {
+  "category": "vfx/atmosphere",
+  "name": "light_rays_red",
+  "w": 96,
+  "h": 128,
+  "frames": 16,
+  "ms": 140,
+  "layers": [
+   "emission"
+  ]
+ },
+ {
+  "category": "vfx/fire",
+  "name": "fire_torch",
+  "w": 72,
+  "h": 120,
+  "frames": 30,
+  "ms": 66,
+  "layers": [
+   "glow_smoke",
+   "body",
+   "emission"
+  ]
+ },
+ {
+  "category": "vfx/fire",
+  "name": "fire_flame_small",
+  "w": 72,
+  "h": 74,
+  "frames": 30,
+  "ms": 66,
+  "layers": [
+   "body",
+   "emission"
+  ]
+ },
+ {
+  "category": "vfx/fire",
+  "name": "fire_brazier",
+  "w": 112,
+  "h": 148,
+  "frames": 45,
+  "ms": 66,
+  "layers": [
+   "glow_smoke",
+   "body",
+   "emission"
+  ]
+ },
+ {
+  "category": "vfx/fire",
+  "name": "fire_flame_open",
+  "w": 112,
+  "h": 106,
+  "frames": 45,
+  "ms": 66,
+  "layers": [
+   "glow_smoke",
+   "body",
+   "emission"
+  ]
+ },
+ {
+  "category": "vfx/fire",
+  "name": "fire_campfire",
+  "w": 128,
+  "h": 128,
+  "frames": 45,
+  "ms": 66,
+  "layers": [
+   "glow_smoke",
+   "body",
+   "emission"
+  ]
+ },
+ {
+  "category": "vfx/fire",
+  "name": "fire_candle",
+  "w": 56,
+  "h": 76,
+  "frames": 60,
+  "ms": 66,
+  "layers": [
+   "glow_smoke",
+   "body",
+   "emission"
+  ]
+ }
+]

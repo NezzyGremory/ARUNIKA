@@ -37,6 +37,8 @@ func _run() -> void:
 		"test_any_area_can_have_sound",
 		"test_any_area_can_have_events",
 		"test_neutral_light_costs_nothing",
+		"test_raka_shows_what_he_feels",
+		"test_raka_moves_on_whole_pixels",
 	]:
 		var finished: bool = await call(test_name)
 		if not finished:
@@ -68,6 +70,14 @@ func _check(condition: bool, label: String) -> void:
 func _frames(count: int) -> void:
 	for i in count:
 		await physics_frame
+		await _loaded()
+
+
+## The next area is read from disk behind a black screen. That takes as long as the disk needs,
+## while frames without a window fly by, so they do not count as time that has passed.
+func _loaded() -> void:
+	while is_instance_valid(_game) and bool(_game.get("is_transitioning")) and (_game.get_node("Fade/Black") as ColorRect).color.a >= 1.0:
+		await process_frame
 
 
 func _tap(action: String) -> void:
@@ -130,6 +140,65 @@ func test_a_shop_refuses_an_empty_wallet() -> bool:
 	var said := (_node("InteractionUI/MessagePanel/Text") as Label).text
 	_check(bag.get("money") == 100 and bag.call("item_names") == before, "nothing changes hands")
 	_check("kurang" in said, "and the seller says why (%s)" % said)
+	return true
+
+
+## A pixel drawing shifted by half a pixel changes shape and seems to stutter, so the picture and
+## the camera always sit on whole pixels while his body keeps its exact position.
+func test_raka_moves_on_whole_pixels() -> bool:
+	var player := await _start()
+	await _move(120.0)
+	var sprite := player.get_node("AnimatedSprite2D") as AnimatedSprite2D
+	var camera := player.get_node("Camera2D") as Camera2D
+	var loose := 0
+	var travelled := player.position.x
+	Input.action_press("move_right")
+	for i in 90:
+		await physics_frame
+		var at := sprite.global_position
+		var eye := camera.get_screen_center_position()
+		if not (is_equal_approx(at.x, roundf(at.x)) and is_equal_approx(at.y, roundf(at.y))):
+			loose += 1
+	Input.action_release("move_right")
+	_check(player.position.x - travelled > 30.0, "he walked (%.0f px)" % (player.position.x - travelled))
+	_check(loose == 0, "and his picture was on a whole pixel every frame (%d frames off)" % loose)
+	# Walking on into a run carries the stride on instead of starting over.
+	Input.action_press("move_right")
+	await _frames(25)
+	var frame_before := sprite.frame
+	Input.action_press("run")
+	await _frames(2)
+	_check(sprite.animation == &"run", "he runs")
+	_check(sprite.frame != 0 or frame_before == 0, "and the run goes on from the stride he was in")
+	Input.action_release("move_right")
+	Input.action_release("run")
+	return true
+
+
+func test_raka_shows_what_he_feels() -> bool:
+	var player := await _start()
+	await _move(120.0)
+	_check(player.get_node_or_null("Emote") == null, "nothing shows over him at rest")
+	Input.action_press("run")
+	Input.action_press("move_right")
+	await _frames(60)
+	_check(player.get_node_or_null("Emote") == null, "nor while he has only run a moment")
+	await _frames(100)
+	Input.action_release("move_right")
+	await _frames(6)
+	_check(player.get_node_or_null("Emote") != null, "a long run leaves him out of breath")
+	Input.action_release("run")
+	await _frames(150)
+	_check(player.get_node_or_null("Emote") == null, "and it passes")
+	# A sign he has not read puzzles him once; people never do.
+	await _move((_node("Area/Interactables/InfoBoard") as Node2D).position.x)
+	await _frames(30)
+	await _tap("interact")
+	_check(player.get_node_or_null("Emote") != null, "he wonders at a sign he has not read")
+	await _tap("cancel")
+	await _frames(150)
+	await _tap("interact")
+	_check(player.get_node_or_null("Emote") == null, "but not again at the same one")
 	return true
 
 

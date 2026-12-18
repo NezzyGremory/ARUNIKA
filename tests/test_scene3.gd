@@ -24,7 +24,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	for test_name: String in ["test_escort", "test_lane_is_quiet_before", "test_lane_is_neglected", "test_fillya_scene", "test_raka_keeps_his_look",
-			"test_dialogue_keys", "test_encounter", "test_nobody_returns"]:
+			"test_dialogue_keys", "test_encounter", "test_she_waits", "test_nobody_returns", "test_he_keeps_his_clothes"]:
 		var finished: bool = await call(test_name)
 		if not finished:
 			_check(false, "%s did not finish" % test_name)
@@ -54,6 +54,14 @@ func _check(condition: bool, label: String) -> void:
 func _frames(count: int) -> void:
 	for i in count:
 		await physics_frame
+		await _loaded()
+
+
+## The next area is read from disk behind a black screen. That takes as long as the disk needs,
+## while frames without a window fly by, so they do not count as time that has passed.
+func _loaded() -> void:
+	while is_instance_valid(_game) and bool(_game.get("is_transitioning")) and (_game.get_node("Fade/Black") as ColorRect).color.a >= 1.0:
+		await process_frame
 
 
 func _start(area: String, hour: int, flags: Array[StringName] = []) -> Player:
@@ -91,6 +99,7 @@ func _until(condition: Callable, seconds: float) -> bool:
 		if condition.call():
 			return true
 		await physics_frame
+		await _loaded()
 	return false
 
 
@@ -341,7 +350,13 @@ func test_encounter() -> bool:
 	_check(gap[0] >= 30.0 and gap[1] <= 42.0, "he leads her by the hand, an arm's length apart (%.0f to %.0f px)" % gap)
 	physics_frame.disconnect(hands)
 	_check(did.has(&"kaget") and did.has(&"menoleh") and dog.call("is_eating"), "the dog jumped, looked round and went back to eating")
+	var phone := _node("Inventory/Phone") as Control
+	_check(await _read_until(func() -> bool: return phone.visible, 120.0), "she asks for his number and he takes his phone out")
+	await _read_her_message(phone)
+	_check(not _free(player), "putting it away does not end the scene")
 	_check(await _read_until(func() -> bool: return _flag(&"met_fillya"), 120.0), "and the reunion is played through")
+	_check(_node("Area").scene_file_path == LANE, "nobody goes to her campus yet")
+	_check((cast["Fillya"].get_node("Talk") as Interactable).enabled, "she can be spoken to while she has her tea")
 	physics_frame.disconnect(watch)
 	_check(worst[0] <= STEP, "nobody teleports (%.1f px, %s)" % worst)
 	_check(pan[0] <= 12.0, "the camera glides, never snaps (%.1f px a frame at most)" % pan[0])
@@ -357,7 +372,8 @@ func test_encounter() -> bool:
 	for line: Array in _heard:
 		said.append("%s: %s" % line)
 	var order := ["Makasih yaaa!", "kenapa-kenapa, kan?", "Eh... Raka?", "nggak kenal aku?", "pernah ketemu?", "HMPH!", "FILLYA?!",
-		"akhirnya ingat juga!", "jago banget matematika", "kuliah di mana?", "Universitas Arunika. UNIRU. Aku ambil Matematika", "paling suka matematika", "suka ngotot", "yakin?", "Aku ambil Sains Data", "berurusan sama angka"]
+		"akhirnya ingat juga!", "jago banget matematika", "kuliah di mana?", "Universitas Arunika. UNIRU. Aku ambil Matematika", "paling suka matematika", "suka ngotot", "yakin?", "Institut Teknologi Bramastya. Aku ambil Sains Data", "berurusan sama angka",
+		"Minta nomor WA kamu", "cek HP kamu", "ada kelas pagi", "main ke kampusku!", "bukan mahasiswa situ", "Gapapa!"]
 	var at := -1
 	var right := true
 	for part: String in order:
@@ -375,6 +391,56 @@ func test_encounter() -> bool:
 	for i in said.size():
 		repeated = repeated or said.find(said[i]) != i
 	_check(not repeated, "no line is repeated")
+	return true
+
+
+## Home screen, the list with her on top, the chat with the sticker, and back.
+func _read_her_message(phone: Control) -> void:
+	var words := func() -> String:
+		return " ".join(phone.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text))
+	_check("Fillya" in words.call() and "stiker" in words.call(), "with a message from her already there")
+	await _tap("interact")
+	var say := _node("Inventory/Say") as Control
+	_check(say.visible and not "cewe" in (say.get_node("Line") as Label).text, "he is surprised, and has nothing to grumble about")
+	await _tap("interact")
+	var list: String = words.call()
+	_check(list.find("Fillya") >= 0 and list.find("Fillya") < list.find("Ibu") and "[Stiker]" in list, "she is on top of the list")
+	await _tap("interact")
+	var sticker := phone.find_child("Stiker", true, false) as TextureRect
+	_check(sticker != null and sticker.texture.resource_path.ends_with("stiker_hi.png"), "her chat has the sticker in it")
+	for i in 3:
+		await _tap("cancel")
+	_check(not phone.visible, "Esc puts it away")
+	_check(not (_node("Inventory/Panel") as Control).visible, "and the bag stays shut")
+
+
+## The scene is played with the Raka the player dressed, not with a stand-in.
+func test_he_keeps_his_clothes() -> bool:
+	var outfits := {
+		"res://resources/characters/raka_frames.tres": "raka_adegan_sheet",
+		"res://resources/characters/raka_santai_frames.tres": "raka_adegan_santai_sheet",
+	}
+	for wearing: String in outfits:
+		var player := await _start(LANE, 8, [&"took_sister"])
+		var sprite := player.get_node("AnimatedSprite2D") as AnimatedSprite2D
+		sprite.sprite_frames = load(wearing) as SpriteFrames
+		player.position.x = float(_node("Area/Encounter").get("trigger_x")) + 4.0
+		_check(await _until(func() -> bool: return sprite.sprite_frames.has_animation(&"gugup"), 10.0), "the scene begins in %s" % wearing.get_file())
+		for animation: StringName in [&"gugup", &"gandeng", &"senggol", &"gapai"]:
+			var texture := sprite.sprite_frames.get_frame_texture(animation, 0) as AtlasTexture
+			_check(texture != null and texture.atlas.resource_path.contains(outfits[wearing]), "%s is drawn in the same clothes (%s)" % [animation, outfits[wearing]])
+		_check(sprite.sprite_frames.has_animation(&"idle") and sprite.sprite_frames.has_animation(&"run"), "and all he normally does is still there")
+		_game.queue_free()
+		await process_frame
+	return true
+
+
+func test_she_waits() -> bool:
+	await _start(LANE, 9, [&"took_sister", &"met_fillya", &"fillya_number"])
+	await _frames(5)
+	var fillya := _node("Area/NPCs/Fillya") as Node2D
+	_check(fillya.visible and (fillya.get_node("Talk") as Interactable).enabled, "she is still at the stall when he comes back")
+	_check(GANG.all(func(who: String) -> bool: return not (_node("Area/NPCs/" + who) as CanvasItem).visible), "and the five are not")
 	return true
 
 

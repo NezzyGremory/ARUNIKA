@@ -12,6 +12,8 @@ const NPC := "res://scripts/characters/npc.gd"
 const WALKER := "res://scripts/characters/walker.gd"
 const GROUND_FLOOR := "res://scenes/areas/raka_house/ground_floor.tscn"
 const SCHOOL := "res://scenes/areas/sekolah/sekolah.tscn"
+const MURKALA := "res://assets/environments/murkala/exports/"
+const ALUN_ALUN := "res://scenes/areas/alun_alun/aloen_aloen_arunika.tscn"
 const WIDTH := 1600
 ## Where people who leave turn round, past the ends of what the camera can show.
 const EAST := WIDTH + 44.0
@@ -21,18 +23,17 @@ const WEST := -44.0
 const HOUSES := [["gapura", 75, "gapura"], ["rumah_a", 225, "rumah_a"], ["pos_ronda", 384, "pos_ronda"],
 	["rumah_balqis", 556, "rumah_balqis"], ["tembok", 726, "tembok"], ["tembok", 886, "tembok2"],
 	["kelontong", 1031, "kelontong"], ["rumah_raka", 1207, "rumah_raka"], ["rumah_c", 1394, "rumah_c"],
-	["kebun", 1537, "kebun"]]
-const LAMPS := [138, 306, 466, 650, 866, 1102, 1312, 1470]
+	["kebun", 1537, "kebun"], ["samping", 1101, "samping"]]
+const LAMPS := [138, 306, 466, 650, 866, 1102, 1336, 1506]
 ## [art slice, centre x]
-const PROPS := [["motor", 176], ["bangku", 978], ["jemuran", 1300], ["sangkar", 252], ["kursi", 502],
+const PROPS := [["motor", 176], ["bangku", 978], ["jemuran", 1306], ["sangkar", 252], ["kursi", 502],
 	["ember", 1352], ["sangkar", 1420]]
 ## [art slice, centre x, height of the leaves' sway]
-const BANANAS := [["pisang_a", 182], ["pisang_b", 338], ["pisang_b", 492], ["pisang_a", 1144], ["pisang_b", 1280],
-	["pisang_a", 1578]]
+const BANANAS := [["pisang_a", 182], ["pisang_b", 322], ["pisang_b", 484], ["pisang_a", 1144], ["pisang_a", 1584]]
 ## [art slice, centre x, foot]. Most of it under the sign that forbids it.
 const LITTER := [["sampah_a", 150, 196], ["rumput", 300, 193], ["sampah_a", 498, 199], ["kardus", 660, 193],
-	["rumput", 690, 197], ["sampah_a", 1004, 198], ["rumput", 1150, 193], ["tong_penuh", 1338, 193],
-	["sampah_b", 1430, 195], ["papan_sampah", 1450, 192], ["tong_rebah", 1532, 197], ["kardus", 1562, 195],
+	["rumput", 690, 197], ["sampah_a", 1004, 198], ["rumput", 1150, 193], ["tong_penuh", 1344, 193],
+	["sampah_b", 1430, 195], ["papan_sampah", 1474, 192], ["tong_rebah", 1532, 197], ["kardus", 1562, 195],
 	["sampah_a", 1500, 200], ["rumput", 1438, 194], ["sampah_b", 1548, 201]]
 ## Standing water at the roadside.
 const PUDDLES := [Rect2(232, 196, 40, 6), Rect2(436, 197, 56, 7), Rect2(642, 198, 48, 7), Rect2(1138, 196, 44, 6),
@@ -55,10 +56,10 @@ const SWAY := {"mangga": [50.0, 120.0, 4.0], "rambutan": [45.0, 95.0, 4.0], "kel
 const GREENERY := [["rumput_b", 20], ["rumput_a", 52], ["rumput_c", 118], ["lidah_mertua", 162], ["rumput_b", 206],
 	["kembang", 292], ["rumput_a", 322], ["rumput_c", 446], ["rumput_b", 478], ["lidah_mertua", 620], ["rumput_a", 646],
 	["rumput_c", 760], ["rumput_b", 890], ["kembang", 994], ["rumput_a", 1096], ["rumput_b", 1124], ["kembang", 1134],
-	["rumput_c", 1172], ["lidah_mertua", 1252], ["rumput_a", 1288], ["kembang", 1372], ["rumput_b", 1418],
+	["rumput_c", 1172], ["lidah_mertua", 1280], ["rumput_a", 1262], ["kembang", 1372], ["rumput_b", 1418],
 	["rumput_b", 1520], ["rumput_a", 1556], ["rumput_b", 1588]]
 ## Left edge of each picture in the sheet of houses, and of each house in the far row.
-const HOUSE_EDGES := [0, 116, 268, 402, 576, 738, 858, 1050, 1196]
+const HOUSE_EDGES := [0, 116, 268, 402, 576, 738, 858, 1050, 1196, 1328]
 const FAR_EDGES := [0, 118, 214, 344, 432, 556, 660, 796, 894]
 const PANES: Array[Color] = [Color("3b4a66"), Color("5d6a80"), Color("4c576c"), Color("5f7394")]
 
@@ -79,7 +80,7 @@ const PEOPLE := [
 		["Ssst. Lagi mikir."]]],
 	["Catur2", "sitting", 1, 398, true, "chess", "", []],
 	["Kopi", "sitting", 2, 426, true, "coffee", "Loh, Raka! Muleh jam semene?", []],
-	["Ronda", "officer", 3, 452, true, "coffee", "", ["Penjaga Ronda", [
+	["Ronda", "officer", 3, 454, true, "coffee", "", ["Penjaga Ronda", [
 		"Pie kabare, Rak? Suwe ora ketok.",
 		"Raka: Alhamdulillah, sehat, Pak. Jenengan jaga malam ini?",
 		"Iyo, giliranku. Aman kok, paling kucing rebutan iwak.",
@@ -102,7 +103,7 @@ const PEOPLE := [
 	["Cilok", "vendor", 9, 924, false, "serve", "", []],
 	["BeliCilok", "standing", 12, 966, true, "", "Lama ora ketemu, Rak!", []],
 	["BuKelontong", "standing", 20, 1074, true, "fan", "Eh, Raka. Ibumu mau tuku endhog nang kene.", []],
-	["BuTeras", "sitting", 14, 1437, true, "phone", "Alhamdulillah, wis tekan omah yo, Rak.", []],
+	["BuTeras", "sitting", 14, 1434, true, "phone", "Alhamdulillah, wis tekan omah yo, Rak.", []],
 ]
 ## Seller -> [speaker, prompt, item, price, offer, thanks]
 const OFFERS := {
@@ -145,7 +146,7 @@ const EXAMINE := [
 	["Tembok", 780, "Baca tulisan", "'Jaga Bersih.' Pot di bawahnya ikut dijaga."],
 	["Kelontong", 1020, "Lihat warung", "Sachet-nya gantung dari dulu di situ. Nggak pernah pindah."],
 	["Jemuran", 1300, "Lihat jemuran", "Jam segini jemurannya belum diangkat. Bakal kena marah nih."],
-	["LaranganSampah", 1450, "Baca papan", "'Dilarang buang sampah di sini.' Persis di bawahnya, sampahnya paling banyak."],
+	["LaranganSampah", 1474, "Baca papan", "'Dilarang buang sampah di sini.' Persis di bawahnya, sampahnya paling banyak."],
 ]
 
 ## Small talk between neighbours.
@@ -230,8 +231,70 @@ func _village() -> Node:
 	chatter.set("together", 53.0)
 	_sound(root)
 	_late_night(root)
-	_spawns(root, {"Start": 112.0, "FromHouse": 1208.0, "FromSchool": 1556.0})
+	_blessed_water(root)
+	_spawns(root, {"Start": 112.0, "FromHouse": 1208.0, "FromSchool": 1556.0, "FromSquare": 70.0})
 	return root
+
+
+## The rainy morning of the burst main: hidden until spring_story.gd shows it.
+func _blessed_water(root: Node) -> void:
+	var was := exports
+	exports = MURKALA
+	_load_slices("murkala")
+	exports = was
+	var scene := _node(Node2D.new(), "MataAir", root) as Node2D
+	scene.visible = false
+	var back := _node(Node2D.new(), "Bukit", scene) as Node2D
+	back.z_index = -2
+	_slice(back, "bukit_pipa", 640.0, FLOOR - 19.0, "Pipa")
+	var spray := _node(AnimatedSprite2D.new(), "Semburan", back) as AnimatedSprite2D
+	spray.sprite_frames = _slice_frames("sembur", 9.0)
+	spray.autoplay = "default"
+	spray.centered = false
+	spray.position = Vector2(535, 91)
+	var water := _node(Node2D.new(), "Genangan", scene) as Node2D
+	water.z_index = 0
+	var n := 0
+	for spec: Array in [["genangan_besar", 500.0, 195.0], ["genangan_sedang", 190.0, 197.0], ["genangan_besar", 330.0, 207.0],
+			["genangan_kecil", 110.0, 204.0], ["genangan_sedang", 700.0, 206.0], ["genangan_besar", 860.0, 199.0],
+			["genangan_kecil", 420.0, 217.0], ["genangan_sedang", 560.0, 218.0], ["genangan_kecil", 990.0, 206.0]]:
+		n += 1
+		var pool := _node(AnimatedSprite2D.new(), "Genangan%d" % n, water) as AnimatedSprite2D
+		pool.sprite_frames = _slice_frames(spec[0], 4.0)
+		pool.autoplay = "default"
+		pool.position = Vector2(spec[1], spec[2])
+		pool.modulate = Color(1.35, 1.45, 1.6, 0.95)
+	var things := _node(Node2D.new(), "Wadah", scene) as Node2D
+	for spec: Array in [["ember", 530.0], ["jeriken", 551.0], ["ember", 574.0], ["jeriken", 596.0], ["ember", 508.0]]:
+		_slice(things, spec[0], spec[1], FLOOR + 1.0, "%s%d" % [spec[0], int(spec[1])])
+	var people := _node(Node2D.new(), "Warga", scene) as Node2D
+	var mother := _person(people, "Ibu", _person_frames(EXPORTS + "desa_warga.png", 5, 3.0), 462.0, "res://scripts/characters/actor.gd")
+	mother.position.y = 196.0
+	mother.set("face_left", true)
+	_steps(mother)
+	var rows := [0, 4, 2, 10, 14, 11, 16, 20, 12, 17, 3, 15, 18, 1]
+	for i in rows.size():
+		# Two staggered ranks round the hill, nobody inside anybody.
+		var x := 492.0 + float(i / 2) * 44.0 + float(i % 2) * 22.0
+		var person := _person(people, "Warga%d" % (i + 1), _person_frames(EXPORTS + "desa_warga.png", rows[i], ACT_SPEEDS[rows[i]]), x, "res://scripts/characters/actor.gd")
+		person.position.y = 193.0 + float(i % 2) * 9.0
+		person.set("face_left", x > 630.0)
+		_steps(person)
+	var storm := _node(Node2D.new(), "Badai", scene) as Node2D
+	storm.set_script(load("res://scripts/world/storm.gd"))
+	var talk := _node(Node.new(), "Dialogue", scene)
+	talk.set_script(load("res://scripts/dialogue/dialogue_player.gd"))
+	var story := _node(Node2D.new(), "Cerita", scene) as Node2D
+	story.set_script(load("res://scripts/cinematic/spring_story.gd"))
+
+
+## Four slices named <base>_0 to _3, played as one animation.
+func _slice_frames(base: String, speed: float) -> SpriteFrames:
+	var frames := SpriteFrames.new()
+	frames.set_animation_speed(&"default", speed)
+	for i in 4:
+		frames.add_frame(&"default", _texture("%s_%d" % [base, i]))
+	return frames
 
 
 func _background(root: Node) -> void:
@@ -291,7 +354,14 @@ func _scenery(root: Node) -> void:
 	greenery.z_index = -5
 	for i in GREENERY.size():
 		var plant := _slice(greenery, GREENERY[i][0], GREENERY[i][1], FLOOR + 1.0, "%s%d" % [GREENERY[i][0], i])
-		plant.material = _wind(plant, 2.0, 16.0, 2.0)
+		if GREENERY[i][0].begins_with("rumput"):
+			plant.material = _grass_interact(plant)
+		else:
+			plant.material = _wind(plant, 2.0, 16.0, 2.0)
+	var pusher := preload("res://scripts/world/grass_pusher.gd").new()
+	pusher.name = "GrassPusher"
+	root.add_child(pusher)
+	pusher.owner = root
 	for spec: Array in CARTS:
 		_slice(scenery, spec[0] + "_belakang", spec[1]).material = lamp_glow
 
@@ -454,6 +524,7 @@ func _smoke_and_fireflies(root: Node) -> void:
 	var off := Color(on, 0.05)
 	blink.colors = PackedColorArray([off, on, off, on, off, Color(on, 0.0)])
 	flies.color_ramp = blink
+	_dust(root.get_node("Effects"))
 
 
 func _interactables(root: Node) -> void:
@@ -464,12 +535,19 @@ func _interactables(root: Node) -> void:
 	# The dead end at night is the way to school by day.
 	_door(points, "Ujung", 1576.0, "Ke SDN 1 Arunika", SCHOOL, &"Start")
 	var end := points.get_node("Ujung")
+	# The way to the square, open from the morning Fillya calls him there.
+	_door(points, "KeAlunAlun", 40.0, "Ke Aloen Aloen Arunika", ALUN_ALUN, &"FromVillage")
+	var square := points.get_node("KeAlunAlun")
+	square.set_script(load("res://scripts/interaction/flag_door.gd"))
+	square.set("prompt_text", "Ke Aloen Aloen Arunika")
+	square.set("message", "Alun-alun masih jauh dan belum ada urusan ke sana.")
+	square.set("required_flag", &"morning_call_done")
 	end.set_script(load("res://scripts/interaction/day_door.gd"))
 	end.set("prompt_text", "Ke SDN 1 Arunika")
 	end.set("message", "Jalan ke sekolah gelap banget jam segini. Besok pagi aja.")
 	end.set("target_scene", SCHOOL)
 	end.set("target_spawn", &"Start")
-	_slice(root.get_node("Scenery"), "papan_sdn", 1530.0, FLOOR, "PapanSekolah")
+	_slice(root.get_node("Scenery"), "papan_sdn", 1567.0, FLOOR, "PapanSekolah")
 	_slice(root.get_node("Scenery"), "sepeda", 1250.0, FLOOR, "Sepeda")
 	var under := _slice(root.get_node("Scenery"), "ao_bulat", 1250.0, FLOOR + 5.0, "SepedaShade")
 	under.scale.x = 0.85
@@ -479,6 +557,14 @@ func _interactables(root: Node) -> void:
 	ride.set_script(load("res://scripts/cinematic/school_ride.gd"))
 	ride.set("to_x", WIDTH - 24.0)
 	ride.set("next", SCHOOL)
+	# Coming home from school: in from the east end and up to the door.
+	var home := _node(Node2D.new(), "RideHome", root) as Node2D
+	home.z_index = 1
+	home.set_script(load("res://scripts/cinematic/school_ride.gd"))
+	home.set("flag", &"riding_home")
+	home.set("from_x", WIDTH - 24.0)
+	home.set("to_x", 1236.0)
+	home.set("home_scene", GROUND_FLOOR)
 	var bike := _interactable(points, "Sepeda", "Antar Adik ke sekolah", "")
 	bike.set_script(load("res://scripts/interaction/bike_point.gd"))
 	bike.prompt_text = "Antar Adik ke sekolah"
@@ -493,7 +579,7 @@ func _lights(root: Node) -> void:
 	var lights := _node(Node2D.new(), "Lights", root)
 	for i in LAMPS.size():
 		_glow(halos, "Glow%d" % (i + 1), Vector2(LAMPS[i], FLOOR - 73.0), 22, Color(1.0, 0.82, 0.5, 0.2))
-		var lamp := _lamp(lights, "Lamp%d" % (i + 1), Vector2(LAMPS[i], FLOOR - 71.0), 84, 1.1)
+		var lamp := _lamp(lights, "Lamp%d" % (i + 1), Vector2(LAMPS[i], FLOOR - 71.0), 84, 1.1, 0.5)
 		# The last one in the street has been about to go for years.
 		lamp.set("flickers", i == LAMPS.size() - 1)
 	for spec: Array in LIGHTS:

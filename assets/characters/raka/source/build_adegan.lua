@@ -57,7 +57,7 @@ local function pose(o)
   local hx, hy = dx + (o.hx or 0), dy + (o.hy or 0)
   F.copy(g, still, function(_, y) return y >= HIP - 2 end)
   if o.arm then
-    F.sleeve(g, 30 + dx, 37 + dy, o.arm[1], o.arm[2], SLEEVE, INK, 1, 6.5, 7)
+    F.sleeve(g, 30 + dx, 37 + dy, o.arm[1], o.arm[2], SLEEVE, INK, 1, 6.5, 7, "reach")
   end
   -- With the arm out, the sleeve that hung there is gone.
   F.copy(g, still, function(x, y) return y >= NECK and y < HIP and not (o.arm and x > 32 and y > 35) end, dx, dy)
@@ -88,9 +88,8 @@ for i = 0, 11 do
     return not (y >= 41 and y < 50 and x < 20 and coat and c[3] > 100)
   end)
   local y = F.HOLD.y[i + 1]
-  F.sleeve(out, 21, 41, 24 - F.HOLD.reach, y, SLEEVE, INK, -1, 8, 8)
-  -- Fingers closed round hers.
-  F.set(out, 24 - F.HOLD.reach, y, SHADE); F.set(out, 24 - F.HOLD.reach, y + 1, SHADE)
+  -- His hand closes round hers: the fingers go a little past where they meet.
+  F.sleeve(out, 21, 41, 24 - F.HOLD.reach - 2, y, SLEEVE, INK, -1, 8, 8, "clasp")
   led[i + 1] = out
 end
 

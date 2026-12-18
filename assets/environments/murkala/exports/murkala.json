@@ -1,0 +1,47 @@
+{ "frames": [
+   {
+    "filename": "murkala.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 620, "h": 485 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 620, "h": 485 },
+    "sourceSize": { "w": 620, "h": 485 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.14-beta1-x64",
+  "image": "murkala.png",
+  "format": "RGBA8888",
+  "size": { "w": 620, "h": 485 },
+  "scale": "1",
+  "slices": [
+   { "name": "buku_terbuka", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 0, "w": 408, "h": 228 } }] },
+   { "name": "ilu_murkala", "keys": [{ "frame": 0, "bounds": {"x": 409, "y": 0, "w": 164, "h": 172 } }] },
+   { "name": "bukit_pipa", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 229, "w": 230, "h": 112 } }] },
+   { "name": "sembur_0", "keys": [{ "frame": 0, "bounds": {"x": 231, "y": 229, "w": 100, "h": 96 } }] },
+   { "name": "sembur_1", "keys": [{ "frame": 0, "bounds": {"x": 332, "y": 229, "w": 100, "h": 96 } }] },
+   { "name": "sembur_2", "keys": [{ "frame": 0, "bounds": {"x": 433, "y": 229, "w": 100, "h": 96 } }] },
+   { "name": "sembur_3", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 342, "w": 100, "h": 96 } }] },
+   { "name": "ilu_timbangan", "keys": [{ "frame": 0, "bounds": {"x": 101, "y": 342, "w": 164, "h": 96 } }] },
+   { "name": "ilu_desa", "keys": [{ "frame": 0, "bounds": {"x": 266, "y": 342, "w": 164, "h": 96 } }] },
+   { "name": "raka_duduk_0", "keys": [{ "frame": 0, "bounds": {"x": 431, "y": 342, "w": 48, "h": 64 } }] },
+   { "name": "raka_duduk_1", "keys": [{ "frame": 0, "bounds": {"x": 480, "y": 342, "w": 48, "h": 64 } }] },
+   { "name": "jeriken", "keys": [{ "frame": 0, "bounds": {"x": 529, "y": 342, "w": 16, "h": 22 } }] },
+   { "name": "ember", "keys": [{ "frame": 0, "bounds": {"x": 546, "y": 342, "w": 18, "h": 18 } }] },
+   { "name": "genangan_besar_0", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 439, "w": 180, "h": 16 } }] },
+   { "name": "genangan_besar_1", "keys": [{ "frame": 0, "bounds": {"x": 181, "y": 439, "w": 180, "h": 16 } }] },
+   { "name": "genangan_besar_2", "keys": [{ "frame": 0, "bounds": {"x": 362, "y": 439, "w": 180, "h": 16 } }] },
+   { "name": "genangan_besar_3", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 456, "w": 180, "h": 16 } }] },
+   { "name": "genangan_sedang_0", "keys": [{ "frame": 0, "bounds": {"x": 181, "y": 456, "w": 110, "h": 12 } }] },
+   { "name": "genangan_sedang_1", "keys": [{ "frame": 0, "bounds": {"x": 292, "y": 456, "w": 110, "h": 12 } }] },
+   { "name": "genangan_sedang_2", "keys": [{ "frame": 0, "bounds": {"x": 403, "y": 456, "w": 110, "h": 12 } }] },
+   { "name": "genangan_sedang_3", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 473, "w": 110, "h": 12 } }] },
+   { "name": "genangan_kecil_0", "keys": [{ "frame": 0, "bounds": {"x": 111, "y": 473, "w": 60, "h": 8 } }] },
+   { "name": "genangan_kecil_1", "keys": [{ "frame": 0, "bounds": {"x": 172, "y": 473, "w": 60, "h": 8 } }] },
+   { "name": "genangan_kecil_2", "keys": [{ "frame": 0, "bounds": {"x": 233, "y": 473, "w": 60, "h": 8 } }] },
+   { "name": "genangan_kecil_3", "keys": [{ "frame": 0, "bounds": {"x": 294, "y": 473, "w": 60, "h": 8 } }] }
+  ]
+ }
+}

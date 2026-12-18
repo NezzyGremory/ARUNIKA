@@ -167,11 +167,22 @@ terbuka, Esc menutup itu dulu.
 - Setelah truk pergi, bel masuk berbunyi (`school_bell.gd`) dan semua murid lari masuk gerbang. Di luar
   pukul 06.00 sampai 10.00, atau setelah bel, jalan sudah tanpa murid. Tidur mengulang pagi sekolah.
 - Sepeda (dipanggang di `build_bonceng.lua`) dan truk membawa bayangan kontak sendiri.
-- Ornamen: rambu, x-banner, zebra cross, genangan, rumput, retakan, got, bangku, tong sampah, mading,
+- Ornamen: rambu, banner Stop Bullying (`banner_bully.lua`), bendera berkibar 12 frame (`build_bendera.lua`), zebra cross, genangan, rumput, retakan, got, bangku, tong sampah, mading,
   lampu jalan, tiga kucing (`build_kucing.lua`), dan obrolan singkat warga.
+- Kafe dilukis di `assets/environments/desa_pendek/source/kafe.lua` (atas kanvas `kanvas.lua`) mengikuti gambar
+  konsep dari pemilik proyek.
 - "Janji Jawa" adalah merek dagang nyata, dipakai atas permintaan pemilik proyek. Sebelum game
   disebarkan, minta izin atau ganti namanya di `build_sekolah.lua` dan `tools/build_sekolah.gd`.
 
 | Berangkat | Sekolah | Truk |
 |---|---|---|
 | ![](screenshots/desa_pendek/naik.png) | ![](screenshots/desa_pendek/turun.png) | ![](screenshots/desa_pendek/jengat.png) |
+
+## Celah bangunan yang sudah ditambal
+
+- Atap rumah kayu (`rumah_c`): bayangan atap atas bersifat transparan dan jatuh di atas atap bawah sehingga langit
+  terlihat sebagai garis di tengah rumah. Genteng digambar ulang di atasnya (`build_desa.lua`, `rumah_c`).
+- Antara warung kelontong dan rumah Raka dulu ada lorong setinggi jalan yang menembus ke deretan rumah belakang.
+  Sayap warung `samping` (26 px, slice terakhir `desa_rumah`) menutupnya; `HOUSES` dan `HOUSE_EDGES` di
+  `tools/build_desa.gd` ikut ditambah.
+

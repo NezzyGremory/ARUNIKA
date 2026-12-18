@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://dtpim1wit0t41" path="res://scenes/world/game.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/dev/area_preview.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/areas/gunung/jalur_gunung.tscn" id="3"]
+
+[node name="GunungPreview" instance=ExtResource("1")]
+script = ExtResource("2")
+hour = 9
+first_area = ExtResource("3")
+play_intro = false
+flags = PackedStringArray("morning_call_done", "alun_done", "spring_done", "murkala_done", "antar_done")

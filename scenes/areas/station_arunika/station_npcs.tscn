@@ -2441,25 +2441,25 @@ animations = [{
 "speed": 6.0
 }]
 
-[node name="NPCs" type="Node2D" unique_id=1946433692]
+[node name="NPCs" type="Node2D" unique_id=814180831]
 z_index = -1
 
-[node name="PassengerA" type="Node2D" parent="." unique_id=524629939]
+[node name="PassengerA" type="Node2D" parent="." unique_id=189984020]
 position = Vector2(168, 192)
 script = ExtResource("1_6gk2q")
 activity = &"smoke"
 
-[node name="Shadow" type="Sprite2D" parent="PassengerA" unique_id=383197880]
+[node name="Shadow" type="Sprite2D" parent="PassengerA" unique_id=1877033291]
 show_behind_parent = true
 position = Vector2(0, -1)
 texture = ExtResource("2_8gxya")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="PassengerA" unique_id=84536520]
+[node name="Sprite" type="AnimatedSprite2D" parent="PassengerA" unique_id=1657134987]
 position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_x0ta5")
 animation = &"idle"
 
-[node name="Smoke" type="CPUParticles2D" parent="PassengerA" unique_id=1634957293]
+[node name="Smoke" type="CPUParticles2D" parent="PassengerA" unique_id=632696291]
 position = Vector2(10, -33)
 amount = 14
 lifetime = 2.4
@@ -2471,160 +2471,160 @@ initial_velocity_max = 8.0
 scale_amount_max = 2.0
 color_ramp = SubResource("Gradient_1knf3")
 
-[node name="PassengerB" type="Node2D" parent="." unique_id=1053697225]
+[node name="PassengerB" type="Node2D" parent="." unique_id=165506018]
 position = Vector2(256, 192)
 script = ExtResource("1_6gk2q")
 kind = "sitting"
 activity = &"phone"
 
-[node name="Shadow" type="Sprite2D" parent="PassengerB" unique_id=2116897136]
+[node name="Shadow" type="Sprite2D" parent="PassengerB" unique_id=2022648625]
 show_behind_parent = true
 position = Vector2(0, -1)
 texture = ExtResource("2_8gxya")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="PassengerB" unique_id=446959310]
+[node name="Sprite" type="AnimatedSprite2D" parent="PassengerB" unique_id=1376480242]
 position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_5tbxx")
 animation = &"idle"
 
-[node name="PassengerC" type="Node2D" parent="." unique_id=843493104]
+[node name="PassengerC" type="Node2D" parent="." unique_id=1181280514]
 position = Vector2(310, 192)
 script = ExtResource("1_6gk2q")
 
-[node name="Shadow" type="Sprite2D" parent="PassengerC" unique_id=1553309605]
+[node name="Shadow" type="Sprite2D" parent="PassengerC" unique_id=1639476754]
 show_behind_parent = true
 position = Vector2(0, -1)
 texture = ExtResource("2_8gxya")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="PassengerC" unique_id=1181908319]
+[node name="Sprite" type="AnimatedSprite2D" parent="PassengerC" unique_id=2096246368]
 position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_3a5q6")
 animation = &"idle"
 
-[node name="Leaving" type="Node2D" parent="." unique_id=814611095]
+[node name="Leaving" type="Node2D" parent="." unique_id=78354487]
 position = Vector2(336, 192)
 script = ExtResource("1_6gk2q")
 face_left = true
 
-[node name="Shadow" type="Sprite2D" parent="Leaving" unique_id=869173788]
+[node name="Shadow" type="Sprite2D" parent="Leaving" unique_id=1285698864]
 show_behind_parent = true
 position = Vector2(0, -1)
 texture = ExtResource("2_8gxya")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="Leaving" unique_id=1859759351]
+[node name="Sprite" type="AnimatedSprite2D" parent="Leaving" unique_id=1766986721]
 position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_s1gcp")
 animation = &"idle"
 
-[node name="Student" type="Node2D" parent="." unique_id=1253654912]
+[node name="Student" type="Node2D" parent="." unique_id=1136978194]
 position = Vector2(540, 192)
 script = ExtResource("1_6gk2q")
 
-[node name="Shadow" type="Sprite2D" parent="Student" unique_id=640318838]
+[node name="Shadow" type="Sprite2D" parent="Student" unique_id=875917185]
 show_behind_parent = true
 position = Vector2(0, -1)
 texture = ExtResource("2_8gxya")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="Student" unique_id=1692099999]
+[node name="Sprite" type="AnimatedSprite2D" parent="Student" unique_id=1577716496]
 position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_rwnqm")
 animation = &"idle"
 
-[node name="WaiterC" type="Node2D" parent="." unique_id=1840740283]
+[node name="WaiterC" type="Node2D" parent="." unique_id=1836278162]
 position = Vector2(566, 192)
 script = ExtResource("1_6gk2q")
 face_left = true
 
-[node name="Shadow" type="Sprite2D" parent="WaiterC" unique_id=1104338413]
+[node name="Shadow" type="Sprite2D" parent="WaiterC" unique_id=333241008]
 show_behind_parent = true
 position = Vector2(0, -1)
 texture = ExtResource("2_8gxya")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="WaiterC" unique_id=823844983]
+[node name="Sprite" type="AnimatedSprite2D" parent="WaiterC" unique_id=1997904515]
 position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_8n1fj")
 animation = &"idle"
 
-[node name="WaiterA" type="Node2D" parent="." unique_id=493516086]
+[node name="WaiterA" type="Node2D" parent="." unique_id=104303526]
 position = Vector2(604, 192)
 script = ExtResource("1_6gk2q")
 kind = "sitting"
 activity = &"read"
 
-[node name="Shadow" type="Sprite2D" parent="WaiterA" unique_id=214753364]
+[node name="Shadow" type="Sprite2D" parent="WaiterA" unique_id=1321976581]
 show_behind_parent = true
 position = Vector2(0, -1)
 texture = ExtResource("2_8gxya")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="WaiterA" unique_id=542690673]
+[node name="Sprite" type="AnimatedSprite2D" parent="WaiterA" unique_id=503336686]
 position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_eohbg")
 animation = &"idle"
 
-[node name="WaiterB" type="Node2D" parent="." unique_id=16278790]
+[node name="WaiterB" type="Node2D" parent="." unique_id=1323531903]
 position = Vector2(700, 192)
 script = ExtResource("1_6gk2q")
 kind = "sitting"
 activity = &"newspaper"
 
-[node name="Shadow" type="Sprite2D" parent="WaiterB" unique_id=417836586]
+[node name="Shadow" type="Sprite2D" parent="WaiterB" unique_id=357217945]
 show_behind_parent = true
 position = Vector2(0, -1)
 texture = ExtResource("2_8gxya")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="WaiterB" unique_id=1189626688]
+[node name="Sprite" type="AnimatedSprite2D" parent="WaiterB" unique_id=625638525]
 position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_jukyr")
 animation = &"idle"
 
-[node name="Sweeper" type="Node2D" parent="." unique_id=1423594678]
+[node name="Sweeper" type="Node2D" parent="." unique_id=560651183]
 position = Vector2(780, 192)
 script = ExtResource("1_6gk2q")
 activity = &"sweep"
 
-[node name="Shadow" type="Sprite2D" parent="Sweeper" unique_id=1791663374]
+[node name="Shadow" type="Sprite2D" parent="Sweeper" unique_id=18405760]
 show_behind_parent = true
 position = Vector2(0, -1)
 texture = ExtResource("2_8gxya")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="Sweeper" unique_id=1192505993]
+[node name="Sprite" type="AnimatedSprite2D" parent="Sweeper" unique_id=689618583]
 position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_fyd8m")
 animation = &"idle"
 
-[node name="Buyer" type="Node2D" parent="." unique_id=196701085]
+[node name="Buyer" type="Node2D" parent="." unique_id=902429296]
 position = Vector2(838, 192)
 script = ExtResource("1_6gk2q")
 activity = &"haggle"
 
-[node name="Shadow" type="Sprite2D" parent="Buyer" unique_id=789476618]
+[node name="Shadow" type="Sprite2D" parent="Buyer" unique_id=1311442219]
 show_behind_parent = true
 position = Vector2(0, -1)
 texture = ExtResource("2_8gxya")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="Buyer" unique_id=744216807]
+[node name="Sprite" type="AnimatedSprite2D" parent="Buyer" unique_id=1046119199]
 position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_4j3rq")
 animation = &"idle"
 
-[node name="Vendor" type="Node2D" parent="." unique_id=2138346329]
+[node name="Vendor" type="Node2D" parent="." unique_id=1947541227]
 position = Vector2(874, 192)
 script = ExtResource("1_6gk2q")
 kind = "vendor"
 face_left = true
 activity = &"fan"
 
-[node name="Shadow" type="Sprite2D" parent="Vendor" unique_id=1576323774]
+[node name="Shadow" type="Sprite2D" parent="Vendor" unique_id=543931843]
 show_behind_parent = true
 position = Vector2(0, -1)
 texture = ExtResource("2_8gxya")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="Vendor" unique_id=1132596238]
+[node name="Sprite" type="AnimatedSprite2D" parent="Vendor" unique_id=534731658]
 position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_p2tp7")
 animation = &"idle"
 
-[node name="Talk" type="Area2D" parent="Vendor" unique_id=2059015001 instance=ExtResource("4_85tow")]
+[node name="Talk" type="Area2D" parent="Vendor" unique_id=1788883246 instance=ExtResource("4_85tow")]
 collision_layer = 4
 collision_mask = 0
 monitoring = false
@@ -2634,68 +2634,69 @@ price = 5000
 prompt_text = "Beli roti"
 message = "Roti A anget, Mas! Baru mentas dari oven, limang ewu wae. Arep?"
 extra_lines = PackedStringArray("Siap, Mas. Iki rotine. Baru turun sepur, to? Ati-ati di jalan, ya.")
+again_lines = PackedStringArray()
 speaker_name = "Penjual Roti"
 
-[node name="DrinkVendor" type="Node2D" parent="." unique_id=407335552]
+[node name="DrinkVendor" type="Node2D" parent="." unique_id=1338789030]
 position = Vector2(1004, 192)
 script = ExtResource("1_6gk2q")
 kind = "vendor"
 
-[node name="Shadow" type="Sprite2D" parent="DrinkVendor" unique_id=1065816518]
+[node name="Shadow" type="Sprite2D" parent="DrinkVendor" unique_id=1184142568]
 show_behind_parent = true
 position = Vector2(0, -1)
 texture = ExtResource("2_8gxya")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="DrinkVendor" unique_id=191702867]
+[node name="Sprite" type="AnimatedSprite2D" parent="DrinkVendor" unique_id=468196708]
 position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_uqbdb")
 animation = &"idle"
 
-[node name="Traveller" type="Node2D" parent="." unique_id=587919585]
+[node name="Traveller" type="Node2D" parent="." unique_id=926977149]
 position = Vector2(1100, 192)
 script = ExtResource("1_6gk2q")
 
-[node name="Shadow" type="Sprite2D" parent="Traveller" unique_id=913488415]
+[node name="Shadow" type="Sprite2D" parent="Traveller" unique_id=695008074]
 show_behind_parent = true
 position = Vector2(0, -1)
 texture = ExtResource("2_8gxya")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="Traveller" unique_id=2018233449]
+[node name="Sprite" type="AnimatedSprite2D" parent="Traveller" unique_id=947054419]
 position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_x1gpc")
 animation = &"idle"
 
-[node name="Elder" type="Node2D" parent="." unique_id=273538065]
+[node name="Elder" type="Node2D" parent="." unique_id=1253777815]
 position = Vector2(1126, 192)
 script = ExtResource("1_6gk2q")
 face_left = true
 
-[node name="Shadow" type="Sprite2D" parent="Elder" unique_id=1694100201]
+[node name="Shadow" type="Sprite2D" parent="Elder" unique_id=498140959]
 show_behind_parent = true
 position = Vector2(0, -1)
 texture = ExtResource("2_8gxya")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="Elder" unique_id=1934537907]
+[node name="Sprite" type="AnimatedSprite2D" parent="Elder" unique_id=464895113]
 position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_ala23")
 animation = &"idle"
 
-[node name="Officer" type="Node2D" parent="." unique_id=218499301]
+[node name="Officer" type="Node2D" parent="." unique_id=1340623560]
 position = Vector2(1184, 192)
 script = ExtResource("1_6gk2q")
 kind = "officer"
 
-[node name="Shadow" type="Sprite2D" parent="Officer" unique_id=842915178]
+[node name="Shadow" type="Sprite2D" parent="Officer" unique_id=706280956]
 show_behind_parent = true
 position = Vector2(0, -1)
 texture = ExtResource("2_8gxya")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="Officer" unique_id=1101099693]
+[node name="Sprite" type="AnimatedSprite2D" parent="Officer" unique_id=2019583123]
 position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_du673")
 animation = &"idle"
 
-[node name="Talk" type="Area2D" parent="Officer" unique_id=1581630330 instance=ExtResource("4_85tow")]
+[node name="Talk" type="Area2D" parent="Officer" unique_id=980769169 instance=ExtResource("4_85tow")]
 collision_layer = 4
 collision_mask = 0
 monitoring = false
@@ -2703,56 +2704,57 @@ script = ExtResource("6_kmnn0")
 prompt_text = "Bicara"
 message = "Sore, Mas. Tiketnya udah dicek di kereta tadi, langsung aja."
 extra_lines = PackedStringArray("Pintu keluarnya di ujung timur. Ikutin papannya aja, ya.")
+again_lines = PackedStringArray()
 speaker_name = "Petugas"
 
-[node name="GateOfficer" type="Node2D" parent="." unique_id=940466477]
+[node name="GateOfficer" type="Node2D" parent="." unique_id=516481928]
 position = Vector2(1262, 192)
 script = ExtResource("1_6gk2q")
 kind = "officer"
 activity = &"watch"
 
-[node name="Shadow" type="Sprite2D" parent="GateOfficer" unique_id=2092182274]
+[node name="Shadow" type="Sprite2D" parent="GateOfficer" unique_id=1319075038]
 show_behind_parent = true
 position = Vector2(0, -1)
 texture = ExtResource("2_8gxya")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="GateOfficer" unique_id=1181779019]
+[node name="Sprite" type="AnimatedSprite2D" parent="GateOfficer" unique_id=765044533]
 position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_jpcnx")
 animation = &"idle"
 
-[node name="Greeter" type="Node2D" parent="." unique_id=702958407]
+[node name="Greeter" type="Node2D" parent="." unique_id=468643684]
 position = Vector2(1404, 192)
 script = ExtResource("1_6gk2q")
 face_left = true
 
-[node name="Shadow" type="Sprite2D" parent="Greeter" unique_id=2140665708]
+[node name="Shadow" type="Sprite2D" parent="Greeter" unique_id=607757328]
 show_behind_parent = true
 position = Vector2(0, -1)
 texture = ExtResource("2_8gxya")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="Greeter" unique_id=2004614362]
+[node name="Sprite" type="AnimatedSprite2D" parent="Greeter" unique_id=365073202]
 position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_i3nee")
 animation = &"idle"
 
-[node name="MegonoSeller" type="Node2D" parent="." unique_id=765690145]
+[node name="MegonoSeller" type="Node2D" parent="." unique_id=802546360]
 position = Vector2(1350, 192)
 script = ExtResource("1_6gk2q")
 kind = "vendor"
 activity = &"fan"
 
-[node name="Shadow" type="Sprite2D" parent="MegonoSeller" unique_id=157557368]
+[node name="Shadow" type="Sprite2D" parent="MegonoSeller" unique_id=139430667]
 show_behind_parent = true
 position = Vector2(0, -1)
 texture = ExtResource("2_8gxya")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="MegonoSeller" unique_id=709192437]
+[node name="Sprite" type="AnimatedSprite2D" parent="MegonoSeller" unique_id=677007729]
 position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_jqson")
 animation = &"idle"
 
-[node name="Talk" type="Area2D" parent="MegonoSeller" unique_id=895345697 instance=ExtResource("4_85tow")]
+[node name="Talk" type="Area2D" parent="MegonoSeller" unique_id=402284104 instance=ExtResource("4_85tow")]
 collision_layer = 4
 collision_mask = 0
 monitoring = false
@@ -2762,4 +2764,5 @@ price = 8000
 prompt_text = "Beli nasi megono"
 message = "Monggo, Mas. Sego megono anget, wolung ewu wae. Arep po ra?"
 extra_lines = PackedStringArray("Siji ya, Mas. Iki, matur nuwun.")
+again_lines = PackedStringArray()
 speaker_name = "Bu Warung"

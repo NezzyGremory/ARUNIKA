@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = PackedStringArray("fillya | normal | Ini gerbang utamanya. Tempat paling sering dipakai berfoto.", "fillya | happy | Lambangnya lengkung, matahari terbit, dan buku terbuka.", "fillya | normal | Artinya, belajar itu seperti pagi. Selalu bisa dimulai lagi.", "raka | | ...Bagus juga, ya.", "raka_batin | | Selalu bisa dimulai lagi, ya.")

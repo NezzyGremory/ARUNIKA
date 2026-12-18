@@ -15,6 +15,8 @@ const PLAY_ONCE: Array[String] = ["react", "glasses", "point",
 	"kaget", "sadar", "nekat", "senggol", "gapai", "raih"]
 ## Raka's acting, on top of everything he does in the game.
 const RAKA := "res://assets/characters/raka/exports/raka_adegan_sheet"
+## The same acting in his house clothes, on top of everything he does in them.
+const RAKA_HOME := "res://assets/characters/raka/exports/raka_adegan_santai_sheet"
 
 
 func _init() -> void:
@@ -24,6 +26,7 @@ func _init() -> void:
 	for child in CHILDREN:
 		ok = ok and _frames(PUPILS, child + "_", "anak_%s_frames" % child) == OK
 	ok = ok and _frames(RAKA, "", "raka_adegan_frames", load(PEOPLE + "raka_frames.tres")) == OK
+	ok = ok and _frames(RAKA_HOME, "", "raka_adegan_santai_frames", load(PEOPLE + "raka_santai_frames.tres")) == OK
 	scenes = "res://scenes/characters/npcs/fillya/"
 	ok = ok and _save(_fillya(), "fillya")
 	print("CAST=", "OK" if ok else "FAILED")
@@ -57,8 +60,8 @@ func _frames(path: String, prefix: String, out: String, base: SpriteFrames = nul
 func _fillya() -> Node:
 	var root := Node2D.new()
 	var fillya := _person(root, "Fillya", load(PEOPLE + "fillya_frames.tres"), 0.0, "res://scripts/characters/fillya.gd",
-			["Fillya", ["Kamu duluan aja, Raka. Aku masih mau duduk sebentar.", "Raka: Oke. Kabarin kalau butuh apa-apa, ya.", "Hehe, iya. Eh... senang ketemu kamu lagi."],
-			["Dah, Raka. Jangan lupa namaku lagi, ya!"]])
+			["Fillya", ["Bentar, es tehku belum habis.", "Raka: Katanya ada kelas pagi?", "Hehe. Masih keburu, kok. Tungguin, ya!"],
+			["Kampusku nggak jauh dari sini. Kamu pasti suka."]])
 	fillya.position = Vector2.ZERO
 	(fillya.get_node("Talk") as Interactable).enabled = false
 	_steps(fillya)

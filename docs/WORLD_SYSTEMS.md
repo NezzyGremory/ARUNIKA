@@ -69,3 +69,37 @@ Kejadian khas ditambah dengan mewarisi skrip ini dan menulis metode `_event_<nam
 Diukur di Intel HD 520, 1278 x 720: gambar dibatasi kartu grafis, semua skrip hanya sekitar 0,6 ms.
 Shader cahaya layar memakan sekitar 2,9 ms, hampir semuanya untuk menyalin layar. Area tanpa
 `profile` (atau `intensity` 0) melewatinya sama sekali.
+
+## Perpindahan area
+
+`change_area` memuat scene tujuan di latar selagi layar menggelap (0,35 detik), menukar area saat layar hitam
+penuh, menunggu 4 frame supaya kamera dan gambar pertama siap, lalu membuka layar. Hitamnya selalu menutup
+seluruh layar (`test_the_dark_covers_everything`). Tes tidak menghitung frame selama layar hitam, karena
+lamanya bergantung pada disk.
+
+Material dan resource dari file scene bisa dipakai lagi saat area dibuka kembali. Skrip yang mengubahnya
+harus mengembalikannya di `_exit_tree` (contoh: `late_night.gd`).
+
+## Ekspresi Raka dan HUD
+
+- `scripts/player/expressions.gd` (anak `Player`, dipasang `world_manager`) menampilkan tanda di atas kepala Raka di
+  semua area: napas panjang setelah berlari 2 detik atau mendarat dari ketinggian, dan tanda tanya sekali pada
+  benda yang baru ia lihat (orang tidak). Tanda memakai `emote.gd`; adegan terarah menambahkan miliknya.
+- HUD: tugas baru meluncur masuk, tampil penuh 8 detik lalu tinggal judulnya; plat tombol meredup (40%) bila
+  tidak ada tombol ditekan 6 detik dan terang lagi saat ditekan.
+
+## Cahaya rumah Raka
+
+`resources/areas/raka_house.tres` memakai satu atmosfer untuk tiap bagian hari: `home_morning`, `home_day`
+(siang, terang), `home_evening` (senja), `home_night` (gelap kebiruan, lampu menyala). Malam hari ruangan gelap dan
+kontras datang dari lampu (`local_light.gd`, hangat) dan cahaya TV (`tv_light.gd`, biru). Jendela menampilkan langit
+siang dari pukul 06.00 sampai 18.00 (`morning.gd`, `day_windows`). Tes: `test_house_follows_the_hour`.
+
+## Gerak Raka yang halus
+
+`player_visuals.gd` menaruh gambar Raka dan kamera di piksel bulat (`_snap_to_pixels`), sementara badannya
+(`Player`, pengendali gerak) tetap di posisi pecahan yang sama. Tanpa itu gambar bergeser setengah piksel dan
+tampak tersendat. Berpindah jalan ke lari (dan sebaliknya) melanjutkan langkah dari titik yang sama, tidak mulai
+dari awal. Tes: `test_raka_moves_on_whole_pixels`. Frame di antara pose (lebih banyak gambar per langkah)
+belum ada; itu butuh gambar baru di `raka.aseprite`.
+

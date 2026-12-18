@@ -37,51 +37,56 @@ shader_parameter/lit = null
 shader_parameter/houses = PackedFloat32Array(0, 148, 255, 352, 480, 575, 726, 855, 964, 0, 0, 0)
 shader_parameter/house_count = 9
 shader_parameter/at_home = null
+shader_parameter/depth_shade = null
+shader_parameter/ground = null
+shader_parameter/roof_strength = null
+shader_parameter/roof_shade = null
+shader_parameter/roof_sun = null
 
-[node name="Background" type="Node2D" unique_id=1117804670]
+[node name="Background" type="Node2D" unique_id=735305028]
 z_index = -10
 
-[node name="Sky" type="Parallax2D" parent="." unique_id=50951915]
+[node name="Sky" type="Parallax2D" parent="." unique_id=1970860353]
 scroll_scale = Vector2(0, 1)
 repeat_size = Vector2(512, 0)
 repeat_times = 5
 
-[node name="Art" type="Sprite2D" parent="Sky" unique_id=1619574304]
+[node name="Art" type="Sprite2D" parent="Sky" unique_id=1556263884]
 texture = ExtResource("1_le0bl")
 centered = false
 
-[node name="SkyLight" type="ColorRect" parent="Sky" unique_id=488219715 groups=["sky_light"]]
+[node name="SkyLight" type="ColorRect" parent="Sky" unique_id=813782219 groups=["sky_light"]]
 material = SubResource("ShaderMaterial_ci2cq")
 offset_right = 512.0
 offset_bottom = 240.0
 mouse_filter = 2
 
-[node name="Clouds" type="Parallax2D" parent="." unique_id=1547305189 groups=["clouds"]]
+[node name="Clouds" type="Parallax2D" parent="." unique_id=1630347281 groups=["clouds"]]
 scroll_scale = Vector2(0.08, 1)
 repeat_size = Vector2(512, 0)
 autoscroll = Vector2(-3, 0)
 repeat_times = 5
 
-[node name="Art" type="Sprite2D" parent="Clouds" unique_id=1342069130]
+[node name="Art" type="Sprite2D" parent="Clouds" unique_id=2145708128]
 texture = ExtResource("3_0ksve")
 centered = false
 
-[node name="Far" type="Parallax2D" parent="." unique_id=2118673671]
+[node name="Far" type="Parallax2D" parent="." unique_id=1481297395]
 scroll_scale = Vector2(0.2, 1)
 repeat_size = Vector2(1024, 0)
 repeat_times = 3
 
-[node name="Art" type="Sprite2D" parent="Far" unique_id=964716100]
+[node name="Art" type="Sprite2D" parent="Far" unique_id=1914276380]
 material = SubResource("ShaderMaterial_drd0p")
 texture = ExtResource("5_67tpf")
 centered = false
 
-[node name="Mid" type="Parallax2D" parent="." unique_id=102719621]
+[node name="Mid" type="Parallax2D" parent="." unique_id=1053995687]
 scroll_scale = Vector2(0.5, 1)
 repeat_size = Vector2(1024, 0)
 repeat_times = 3
 
-[node name="Art" type="Sprite2D" parent="Mid" unique_id=788315128]
+[node name="Art" type="Sprite2D" parent="Mid" unique_id=259237051]
 material = SubResource("ShaderMaterial_pc6c0")
 texture = ExtResource("7_5o7ka")
 centered = false

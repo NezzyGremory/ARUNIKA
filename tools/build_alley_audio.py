@@ -62,8 +62,19 @@ def warm():
     save("reuni", reverb(track, seconds=2.0, wet=0.3, seed=4), 0.55)
 
 
+def ping():
+    """A message has come in: two soft notes, up."""
+    track = np.zeros(int(0.7 * RATE))
+    for at, pitch in ((0.0, 14), (0.11, 19)):
+        length = np.arange(int(0.5 * RATE)) / RATE
+        tone = np.sin(2 * np.pi * note(pitch) * length) + 0.25 * np.sin(4 * np.pi * note(pitch) * length)
+        add(track, tone * np.exp(-length * 11.0) * np.minimum(length * 300.0, 1.0), at, 0.4)
+    save("wa", track, 0.5)
+
+
 if __name__ == "__main__":
     kit.OUT.mkdir(parents=True, exist_ok=True)
     clatter()
     tense()
     warm()
+    ping()

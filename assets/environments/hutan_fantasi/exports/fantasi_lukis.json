@@ -1,0 +1,32 @@
+{ "frames": [
+   {
+    "filename": "fantasi_lukis.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 684, "h": 176 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 684, "h": 176 },
+    "sourceSize": { "w": 684, "h": 176 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.14-beta1-x64",
+  "image": "fantasi_lukis.png",
+  "format": "RGBA8888",
+  "size": { "w": 684, "h": 176 },
+  "scale": "1",
+  "slices": [
+   { "name": "rumput_tinggi_a", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 0, "w": 56, "h": 100 } }] },
+   { "name": "rumput_tinggi_b", "keys": [{ "frame": 0, "bounds": {"x": 60, "y": 0, "w": 64, "h": 88 } }] },
+   { "name": "rumput_tinggi_c", "keys": [{ "frame": 0, "bounds": {"x": 128, "y": 0, "w": 48, "h": 108 } }] },
+   { "name": "rumput_sedang_a", "keys": [{ "frame": 0, "bounds": {"x": 180, "y": 0, "w": 52, "h": 56 } }] },
+   { "name": "rumput_pendek_a", "keys": [{ "frame": 0, "bounds": {"x": 236, "y": 0, "w": 56, "h": 28 } }] },
+   { "name": "rumput_bunga_a", "keys": [{ "frame": 0, "bounds": {"x": 296, "y": 0, "w": 56, "h": 68 } }] },
+   { "name": "pakis_hutan_a", "keys": [{ "frame": 0, "bounds": {"x": 356, "y": 0, "w": 96, "h": 56 } }] },
+   { "name": "pakis_hutan_b", "keys": [{ "frame": 0, "bounds": {"x": 456, "y": 0, "w": 116, "h": 68 } }] },
+   { "name": "semak_liar_a", "keys": [{ "frame": 0, "bounds": {"x": 576, "y": 0, "w": 96, "h": 64 } }] },
+   { "name": "daun_lebar_a", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 112, "w": 88, "h": 64 } }] }
+  ]
+ }
+}

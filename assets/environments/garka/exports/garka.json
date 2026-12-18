@@ -1,0 +1,30 @@
+{ "frames": [
+   {
+    "filename": "garka.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 320, "h": 451 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 451 },
+    "sourceSize": { "w": 320, "h": 451 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.14-beta1-x64",
+  "image": "garka.png",
+  "format": "RGBA8888",
+  "size": { "w": 320, "h": 451 },
+  "scale": "1",
+  "slices": [
+   { "name": "garka_dalam", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 0, "w": 304, "h": 156 } }] },
+   { "name": "garka_muka", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 157, "w": 304, "h": 156 } }] },
+   { "name": "papan_gantung", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 314, "w": 42, "h": 112 } }] },
+   { "name": "payung", "keys": [{ "frame": 0, "bounds": {"x": 43, "y": 314, "w": 84, "h": 88 } }] },
+   { "name": "garka_bar", "keys": [{ "frame": 0, "bounds": {"x": 128, "y": 314, "w": 100, "h": 56 } }] },
+   { "name": "papan_menu", "keys": [{ "frame": 0, "bounds": {"x": 229, "y": 314, "w": 42, "h": 52 } }] },
+   { "name": "kursi", "keys": [{ "frame": 0, "bounds": {"x": 272, "y": 314, "w": 16, "h": 28 } }] },
+   { "name": "garka_meja", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 427, "w": 34, "h": 24 } }] }
+  ]
+ }
+}

@@ -30,6 +30,7 @@ func _run() -> void:
 		"test_late_village_is_quiet",
 		"test_people_go_home_out_of_sight",
 		"test_morning_brings_them_back",
+		"test_windows_are_lit_again",
 		"test_dogs_roam",
 		"test_family_sleeps",
 		"test_mother_goes_in_front_of_him",
@@ -39,6 +40,7 @@ func _run() -> void:
 		"test_morning_stays_morning",
 		"test_buildings_have_depth",
 		"test_warm_house",
+		"test_house_follows_the_hour",
 		"test_rubbish_and_bananas",
 		"test_room_details",
 	]:
@@ -75,6 +77,14 @@ func _check(condition: bool, label: String) -> void:
 func _frames(count: int) -> void:
 	for i in count:
 		await physics_frame
+		await _loaded()
+
+
+## The next area is read from disk behind a black screen. That takes as long as the disk needs,
+## while frames without a window fly by, so they do not count as time that has passed.
+func _loaded() -> void:
+	while is_instance_valid(_game) and bool(_game.get("is_transitioning")) and (_game.get_node("Fade/Black") as ColorRect).color.a >= 1.0:
+		await process_frame
 
 
 ## A real key event, as the keyboard would send it.
@@ -281,6 +291,36 @@ func test_morning_brings_them_back() -> bool:
 	return true
 
 
+## The share of windows with somebody home, house by house.
+func _homes() -> Array[float]:
+	var homes: Array[float] = []
+	for spec: Array in _node("Area/LateNight").get("windows"):
+		var material := (_node("Area/" + spec[0]) as CanvasItem).material as ShaderMaterial
+		homes.append(float(material.get_shader_parameter(&"at_home")))
+	return homes
+
+
+func test_windows_are_lit_again() -> bool:
+	# Held on to, as the game does while another scene still uses it.
+	var village := load(VILLAGE) as PackedScene
+	await _start(VILLAGE, 20)
+	var evening := _homes()
+	_node("WorldTime").call("set_time", 23, 30)
+	await _frames(5)
+	_check(_homes() != evening, "late at night fewer windows are lit")
+	_node("WorldTime").call("set_time", 7, 0)
+	await _frames(5)
+	_check(_homes() == evening, "by morning it is as it was %s" % [_homes()])
+	_node("WorldTime").call("set_time", 23, 30)
+	await _frames(5)
+	await _game.call("change_area", GROUND, &"Start")
+	_node("WorldTime").call("set_time", 20, 0)
+	await _game.call("change_area", VILLAGE, &"Start")
+	await _frames(5)
+	_check(village != null and _homes() == evening, "and so it is for who left in the middle of the night %s" % [_homes()])
+	return true
+
+
 func test_dogs_roam() -> bool:
 	await _start(VILLAGE, 23)
 	var start := _dogs().map(func(d: Node2D) -> float: return d.position.x)
@@ -462,6 +502,29 @@ func test_buildings_have_depth() -> bool:
 	var figures := _node("Area/Shadows/Figures") as CanvasItem
 	_check(figures.modulate.a >= 0.35, "shadows are solid even at night (%.2f)" % figures.modulate.a)
 	_check(_node("Area/Shadows").call("shadow_of", _node("Area/Walkers/Pemuda")) != null, "walkers throw one too")
+	return true
+
+
+## The rooms take the light of the hour: dark with pools of lamplight at night, bright by day,
+## and the windows show what is outside.
+func test_house_follows_the_hour() -> bool:
+	await _start(GROUND, 21)
+	var director := _game.get_node("Environment") as CanvasModulate
+	var night := director.color
+	_check(night.get_luminance() < 0.4, "at night the house is dark (%.2f)" % night.get_luminance())
+	_check(night.b > night.r, "and the dark is cool, so the lamps are warm against it")
+	var lamps := get_nodes_in_group(&"night_light").filter(func(l: Node) -> bool: return (l as Light2D).enabled)
+	_check(lamps.size() >= 3 and lamps.all(func(l: Node) -> bool: return (l as Light2D).energy >= 0.6), "the lamps are on and strong (%d)" % lamps.size())
+	_check(not (_node("Area/DayWindows") as CanvasItem).visible, "and it is dark outside the windows")
+	_set_time(13)
+	await _frames(40)
+	var day := director.color
+	_check(day.get_luminance() > 0.85, "at midday the house is bright (%.2f)" % day.get_luminance())
+	_check(day.get_luminance() > night.get_luminance() + 0.5, "so there is a real difference between the two")
+	_check((_node("Area/DayWindows") as CanvasItem).visible, "it is light outside the windows in the afternoon too")
+	_set_time(18)
+	await _frames(40)
+	_check(not (_node("Area/DayWindows") as CanvasItem).visible, "and dark again by six")
 	return true
 
 

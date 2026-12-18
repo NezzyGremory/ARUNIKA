@@ -7,32 +7,32 @@
 [ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="5_dxjjg"]
 [ext_resource type="AudioStream" path="res://assets/audio/station/step2.wav" id="6_34h1x"]
 
-[node name="Fillya" type="Node2D" unique_id=253257791]
+[node name="Fillya" type="Node2D" unique_id=1724937684]
 script = ExtResource("1_hnupf")
 
-[node name="Shadow" type="Sprite2D" parent="." unique_id=993661736]
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1639387464]
 show_behind_parent = true
 position = Vector2(0, -1)
 texture = ExtResource("2_5f3xf")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1455961269]
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1122466798]
 position = Vector2(0, -32)
 sprite_frames = ExtResource("3_qde2x")
 animation = &"cemberut"
 
-[node name="Talk" type="Area2D" parent="." unique_id=594465275 instance=ExtResource("4_tmof6")]
+[node name="Talk" type="Area2D" parent="." unique_id=1909737067 instance=ExtResource("4_tmof6")]
 collision_layer = 4
 collision_mask = 0
 monitoring = false
 script = ExtResource("5_dxjjg")
 enabled = false
 prompt_text = "Bicara"
-message = "Kamu duluan aja, Raka. Aku masih mau duduk sebentar."
-extra_lines = PackedStringArray("Raka: Oke. Kabarin kalau butuh apa-apa, ya.", "Hehe, iya. Eh... senang ketemu kamu lagi.")
-again_lines = PackedStringArray("Dah, Raka. Jangan lupa namaku lagi, ya!")
+message = "Bentar, es tehku belum habis."
+extra_lines = PackedStringArray("Raka: Katanya ada kelas pagi?", "Hehe. Masih keburu, kok. Tungguin, ya!")
+again_lines = PackedStringArray("Kampusku nggak jauh dari sini. Kamu pasti suka.")
 speaker_name = "Fillya"
 
-[node name="Steps" type="AudioStreamPlayer2D" parent="." unique_id=460844011]
+[node name="Steps" type="AudioStreamPlayer2D" parent="." unique_id=1858503055]
 stream = ExtResource("6_34h1x")
 volume_db = -20.0
 max_distance = 420.0

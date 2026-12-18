@@ -1,0 +1,27 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/world/atmosphere.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+ambient = Color(0.9, 0.82, 0.92, 1)
+lamps = 0.55
+shade_tint = Color(0.82, 0.78, 1.14, 1)
+light_tint = Color(1.14, 0.96, 0.98, 1)
+saturation = 1.26
+bloom = 0.4
+bloom_threshold = 0.62
+light_clamp = 0.92
+dither = 0.35
+key_energy = 0.2
+key_height = 0.6
+contrast = 0.18
+filmic = 0.28
+vignette = 0.38
+sunlight = Color(1, 0.7, 0.62, 1)
+sun = Vector2(0.15, 0.4)
+rays = 0.0
+glow = 0.3
+shadow_slant = 0.9
+shadow_strength = 0.95
+horizon = Color(0.9, 0.46, 0.6, 0.55)

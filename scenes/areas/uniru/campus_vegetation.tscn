@@ -1,0 +1,722 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/environment/foliage_wind.gdshader" id="1_qn5aj"]
+[ext_resource type="Texture2D" path="res://assets/environments/shared/exports/pohon.png" id="2_6v88m"]
+[ext_resource type="Texture2D" path="res://assets/environments/shared/exports/tanaman.png" id="3_xfxb7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_osswf"]
+shader = ExtResource("1_qn5aj")
+shader_parameter/crown_from = 55.44
+shader_parameter/tree_height = 132.0
+shader_parameter/bend = 3.142857142857143
+shader_parameter/flutter = null
+shader_parameter/silhouette = null
+shader_parameter/wind = null
+shader_parameter/speed = null
+shader_parameter/phase = 0.0
+shader_parameter/base = null
+shader_parameter/wraps = null
+shader_parameter/columns = Vector2(0, 0.2109375)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lm8pl"]
+shader = ExtResource("1_qn5aj")
+shader_parameter/crown_from = 57.96
+shader_parameter/tree_height = 138.0
+shader_parameter/bend = 3.2857142857142856
+shader_parameter/flutter = null
+shader_parameter/silhouette = null
+shader_parameter/wind = null
+shader_parameter/speed = null
+shader_parameter/phase = 1.7
+shader_parameter/base = null
+shader_parameter/wraps = null
+shader_parameter/columns = Vector2(0.70703125, 0.89453125)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v0itx"]
+shader = ExtResource("1_qn5aj")
+shader_parameter/crown_from = 54.6
+shader_parameter/tree_height = 130.0
+shader_parameter/bend = 3.0952380952380953
+shader_parameter/flutter = null
+shader_parameter/silhouette = null
+shader_parameter/wind = null
+shader_parameter/speed = null
+shader_parameter/phase = 3.4
+shader_parameter/base = null
+shader_parameter/wraps = null
+shader_parameter/columns = Vector2(0.21289063, 0.41601563)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ykipi"]
+shader = ExtResource("1_qn5aj")
+shader_parameter/crown_from = 7.6000000000000005
+shader_parameter/tree_height = 76.0
+shader_parameter/bend = 2.0
+shader_parameter/flutter = null
+shader_parameter/silhouette = null
+shader_parameter/wind = null
+shader_parameter/speed = null
+shader_parameter/phase = 0.09999999999999964
+shader_parameter/base = null
+shader_parameter/wraps = null
+shader_parameter/columns = Vector2(0.41796875, 0.484375)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5qxx1"]
+shader = ExtResource("1_qn5aj")
+shader_parameter/crown_from = 7.6000000000000005
+shader_parameter/tree_height = 76.0
+shader_parameter/bend = 2.0
+shader_parameter/flutter = null
+shader_parameter/silhouette = null
+shader_parameter/wind = null
+shader_parameter/speed = null
+shader_parameter/phase = 1.7999999999999998
+shader_parameter/base = null
+shader_parameter/wraps = null
+shader_parameter/columns = Vector2(0.41796875, 0.484375)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8m23h"]
+shader = ExtResource("1_qn5aj")
+shader_parameter/crown_from = 57.96
+shader_parameter/tree_height = 138.0
+shader_parameter/bend = 3.2857142857142856
+shader_parameter/flutter = null
+shader_parameter/silhouette = null
+shader_parameter/wind = null
+shader_parameter/speed = null
+shader_parameter/phase = 3.5
+shader_parameter/base = null
+shader_parameter/wraps = null
+shader_parameter/columns = Vector2(0.70703125, 0.89453125)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qm1vk"]
+shader = ExtResource("1_qn5aj")
+shader_parameter/crown_from = 7.6000000000000005
+shader_parameter/tree_height = 76.0
+shader_parameter/bend = 2.0
+shader_parameter/flutter = null
+shader_parameter/silhouette = null
+shader_parameter/wind = null
+shader_parameter/speed = null
+shader_parameter/phase = 0.1999999999999993
+shader_parameter/base = null
+shader_parameter/wraps = null
+shader_parameter/columns = Vector2(0.41796875, 0.484375)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mfff7"]
+shader = ExtResource("1_qn5aj")
+shader_parameter/crown_from = 54.6
+shader_parameter/tree_height = 130.0
+shader_parameter/bend = 3.0952380952380953
+shader_parameter/flutter = null
+shader_parameter/silhouette = null
+shader_parameter/wind = null
+shader_parameter/speed = null
+shader_parameter/phase = 1.9000000000000004
+shader_parameter/base = null
+shader_parameter/wraps = null
+shader_parameter/columns = Vector2(0.21289063, 0.41601563)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mey2s"]
+shader = ExtResource("1_qn5aj")
+shader_parameter/crown_from = 79.8
+shader_parameter/tree_height = 190.0
+shader_parameter/bend = 4.523809523809524
+shader_parameter/flutter = null
+shader_parameter/silhouette = null
+shader_parameter/wind = null
+shader_parameter/speed = null
+shader_parameter/phase = 3.5999999999999996
+shader_parameter/base = null
+shader_parameter/wraps = null
+shader_parameter/columns = Vector2(0, 0.2421875)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4wkcd"]
+shader = ExtResource("1_qn5aj")
+shader_parameter/crown_from = 79.8
+shader_parameter/tree_height = 190.0
+shader_parameter/bend = 4.523809523809524
+shader_parameter/flutter = null
+shader_parameter/silhouette = null
+shader_parameter/wind = null
+shader_parameter/speed = null
+shader_parameter/phase = 0.29999999999999893
+shader_parameter/base = null
+shader_parameter/wraps = null
+shader_parameter/columns = Vector2(0, 0.2421875)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_knkyx"]
+shader = ExtResource("1_qn5aj")
+shader_parameter/crown_from = 78.96
+shader_parameter/tree_height = 188.0
+shader_parameter/bend = 4.476190476190476
+shader_parameter/flutter = null
+shader_parameter/silhouette = null
+shader_parameter/wind = null
+shader_parameter/speed = null
+shader_parameter/phase = 2.0
+shader_parameter/base = null
+shader_parameter/wraps = null
+shader_parameter/columns = Vector2(0.24414063, 0.7050781)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_55n6y"]
+shader = ExtResource("1_qn5aj")
+shader_parameter/crown_from = 57.96
+shader_parameter/tree_height = 138.0
+shader_parameter/bend = 3.2857142857142856
+shader_parameter/flutter = null
+shader_parameter/silhouette = null
+shader_parameter/wind = null
+shader_parameter/speed = null
+shader_parameter/phase = 3.6999999999999993
+shader_parameter/base = null
+shader_parameter/wraps = null
+shader_parameter/columns = Vector2(0.70703125, 0.89453125)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k8s4c"]
+shader = ExtResource("1_qn5aj")
+shader_parameter/crown_from = 54.6
+shader_parameter/tree_height = 130.0
+shader_parameter/bend = 3.0952380952380953
+shader_parameter/flutter = null
+shader_parameter/silhouette = null
+shader_parameter/wind = null
+shader_parameter/speed = null
+shader_parameter/phase = 0.3999999999999986
+shader_parameter/base = null
+shader_parameter/wraps = null
+shader_parameter/columns = Vector2(0.21289063, 0.41601563)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uyw4u"]
+shader = ExtResource("1_qn5aj")
+shader_parameter/crown_from = 78.96
+shader_parameter/tree_height = 188.0
+shader_parameter/bend = 4.476190476190476
+shader_parameter/flutter = null
+shader_parameter/silhouette = null
+shader_parameter/wind = null
+shader_parameter/speed = null
+shader_parameter/phase = 2.099999999999998
+shader_parameter/base = null
+shader_parameter/wraps = null
+shader_parameter/columns = Vector2(0.24414063, 0.7050781)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5sxxd"]
+shader = ExtResource("1_qn5aj")
+shader_parameter/crown_from = 7.6000000000000005
+shader_parameter/tree_height = 76.0
+shader_parameter/bend = 2.0
+shader_parameter/flutter = null
+shader_parameter/silhouette = null
+shader_parameter/wind = null
+shader_parameter/speed = null
+shader_parameter/phase = 3.8000000000000007
+shader_parameter/base = null
+shader_parameter/wraps = null
+shader_parameter/columns = Vector2(0.41796875, 0.484375)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j5ly0"]
+shader = ExtResource("1_qn5aj")
+shader_parameter/crown_from = 7.6000000000000005
+shader_parameter/tree_height = 76.0
+shader_parameter/bend = 2.0
+shader_parameter/flutter = null
+shader_parameter/silhouette = null
+shader_parameter/wind = null
+shader_parameter/speed = null
+shader_parameter/phase = 0.5
+shader_parameter/base = null
+shader_parameter/wraps = null
+shader_parameter/columns = Vector2(0.41796875, 0.484375)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kw4yd"]
+shader = ExtResource("1_qn5aj")
+shader_parameter/crown_from = 55.44
+shader_parameter/tree_height = 132.0
+shader_parameter/bend = 3.142857142857143
+shader_parameter/flutter = null
+shader_parameter/silhouette = null
+shader_parameter/wind = null
+shader_parameter/speed = null
+shader_parameter/phase = 2.1999999999999993
+shader_parameter/base = null
+shader_parameter/wraps = null
+shader_parameter/columns = Vector2(0, 0.2109375)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tfiwl"]
+shader = ExtResource("1_qn5aj")
+shader_parameter/crown_from = 4.0
+shader_parameter/tree_height = 30.0
+shader_parameter/bend = 1.6
+shader_parameter/flutter = null
+shader_parameter/silhouette = null
+shader_parameter/wind = null
+shader_parameter/speed = null
+shader_parameter/phase = null
+shader_parameter/base = null
+shader_parameter/wraps = null
+shader_parameter/columns = Vector2(0.3828125, 0.4765625)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e472u"]
+shader = ExtResource("1_qn5aj")
+shader_parameter/crown_from = 4.0
+shader_parameter/tree_height = 30.0
+shader_parameter/bend = 1.6
+shader_parameter/flutter = null
+shader_parameter/silhouette = null
+shader_parameter/wind = null
+shader_parameter/speed = null
+shader_parameter/phase = null
+shader_parameter/base = null
+shader_parameter/wraps = null
+shader_parameter/columns = Vector2(0.1953125, 0.3203125)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fr1w5"]
+shader = ExtResource("1_qn5aj")
+shader_parameter/crown_from = 4.0
+shader_parameter/tree_height = 30.0
+shader_parameter/bend = 1.6
+shader_parameter/flutter = null
+shader_parameter/silhouette = null
+shader_parameter/wind = null
+shader_parameter/speed = null
+shader_parameter/phase = null
+shader_parameter/base = null
+shader_parameter/wraps = null
+shader_parameter/columns = Vector2(0.1953125, 0.3203125)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s5p00"]
+shader = ExtResource("1_qn5aj")
+shader_parameter/crown_from = 4.0
+shader_parameter/tree_height = 30.0
+shader_parameter/bend = 1.6
+shader_parameter/flutter = null
+shader_parameter/silhouette = null
+shader_parameter/wind = null
+shader_parameter/speed = null
+shader_parameter/phase = null
+shader_parameter/base = null
+shader_parameter/wraps = null
+shader_parameter/columns = Vector2(0.3828125, 0.4765625)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tqcvo"]
+shader = ExtResource("1_qn5aj")
+shader_parameter/crown_from = 78.96
+shader_parameter/tree_height = 188.0
+shader_parameter/bend = 4.476190476190476
+shader_parameter/flutter = null
+shader_parameter/silhouette = null
+shader_parameter/wind = null
+shader_parameter/speed = null
+shader_parameter/phase = 4.0
+shader_parameter/base = null
+shader_parameter/wraps = null
+shader_parameter/columns = Vector2(0.24414063, 0.7050781)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l4f4v"]
+shader = ExtResource("1_qn5aj")
+shader_parameter/crown_from = 79.8
+shader_parameter/tree_height = 190.0
+shader_parameter/bend = 4.523809523809524
+shader_parameter/flutter = null
+shader_parameter/silhouette = null
+shader_parameter/wind = null
+shader_parameter/speed = null
+shader_parameter/phase = 0.6999999999999957
+shader_parameter/base = null
+shader_parameter/wraps = null
+shader_parameter/columns = Vector2(0, 0.2421875)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ybih0"]
+shader = ExtResource("1_qn5aj")
+shader_parameter/crown_from = 78.96
+shader_parameter/tree_height = 188.0
+shader_parameter/bend = 4.476190476190476
+shader_parameter/flutter = null
+shader_parameter/silhouette = null
+shader_parameter/wind = null
+shader_parameter/speed = null
+shader_parameter/phase = 2.3999999999999986
+shader_parameter/base = null
+shader_parameter/wraps = null
+shader_parameter/columns = Vector2(0.24414063, 0.7050781)
+
+[node name="CampusVegetation" type="Node2D" unique_id=269699405]
+
+[node name="Taman" type="Node2D" parent="." unique_id=1747417889]
+z_index = -3
+
+[node name="tanjung1" type="Sprite2D" parent="Taman" unique_id=1476405890]
+material = SubResource("ShaderMaterial_osswf")
+position = Vector2(30, -12)
+texture = ExtResource("2_6v88m")
+centered = false
+offset = Vector2(-54, -132)
+region_enabled = true
+region_rect = Rect2(0, 191, 108, 132)
+
+[node name="ketapang2" type="Sprite2D" parent="Taman" unique_id=204769270]
+material = SubResource("ShaderMaterial_lm8pl")
+position = Vector2(196, -14)
+texture = ExtResource("2_6v88m")
+centered = false
+offset = Vector2(-48, -138)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(362, 0, 96, 138)
+
+[node name="tabebuya3" type="Sprite2D" parent="Taman" unique_id=697883355]
+material = SubResource("ShaderMaterial_v0itx")
+position = Vector2(252, -10)
+texture = ExtResource("2_6v88m")
+centered = false
+offset = Vector2(-52, -130)
+region_enabled = true
+region_rect = Rect2(109, 191, 104, 130)
+
+[node name="pucuk_merah4" type="Sprite2D" parent="Taman" unique_id=661039527]
+material = SubResource("ShaderMaterial_ykipi")
+position = Vector2(416, -20)
+texture = ExtResource("2_6v88m")
+centered = false
+offset = Vector2(-17, -76)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(214, 191, 34, 76)
+
+[node name="pucuk_merah5" type="Sprite2D" parent="Taman" unique_id=1207764540]
+material = SubResource("ShaderMaterial_5qxx1")
+position = Vector2(560, -20)
+texture = ExtResource("2_6v88m")
+centered = false
+offset = Vector2(-17, -76)
+region_enabled = true
+region_rect = Rect2(214, 191, 34, 76)
+
+[node name="ketapang6" type="Sprite2D" parent="Taman" unique_id=797198936]
+material = SubResource("ShaderMaterial_8m23h")
+position = Vector2(792, -18)
+texture = ExtResource("2_6v88m")
+centered = false
+offset = Vector2(-48, -138)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(362, 0, 96, 138)
+
+[node name="pucuk_merah7" type="Sprite2D" parent="Taman" unique_id=118795943]
+material = SubResource("ShaderMaterial_qm1vk")
+position = Vector2(900, -14)
+texture = ExtResource("2_6v88m")
+centered = false
+offset = Vector2(-17, -76)
+region_enabled = true
+region_rect = Rect2(214, 191, 34, 76)
+
+[node name="tabebuya8" type="Sprite2D" parent="Taman" unique_id=1455166407]
+material = SubResource("ShaderMaterial_mfff7")
+position = Vector2(956, -12)
+texture = ExtResource("2_6v88m")
+centered = false
+offset = Vector2(-52, -130)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(109, 191, 104, 130)
+
+[node name="mahoni9" type="Sprite2D" parent="Taman" unique_id=998948672]
+material = SubResource("ShaderMaterial_mey2s")
+position = Vector2(1108, -8)
+texture = ExtResource("2_6v88m")
+centered = false
+offset = Vector2(-62, -190)
+region_enabled = true
+region_rect = Rect2(0, 0, 124, 190)
+
+[node name="mahoni10" type="Sprite2D" parent="Taman" unique_id=754153671]
+material = SubResource("ShaderMaterial_4wkcd")
+position = Vector2(1390, -6)
+texture = ExtResource("2_6v88m")
+centered = false
+offset = Vector2(-62, -190)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 124, 190)
+
+[node name="trembesi11" type="Sprite2D" parent="Taman" unique_id=2014647116]
+material = SubResource("ShaderMaterial_knkyx")
+position = Vector2(1520, -6)
+texture = ExtResource("2_6v88m")
+centered = false
+offset = Vector2(-118, -188)
+region_enabled = true
+region_rect = Rect2(125, 0, 236, 188)
+
+[node name="ketapang12" type="Sprite2D" parent="Taman" unique_id=1669117986]
+material = SubResource("ShaderMaterial_55n6y")
+position = Vector2(1664, -12)
+texture = ExtResource("2_6v88m")
+centered = false
+offset = Vector2(-48, -138)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(362, 0, 96, 138)
+
+[node name="tabebuya13" type="Sprite2D" parent="Taman" unique_id=1588619654]
+material = SubResource("ShaderMaterial_k8s4c")
+position = Vector2(1742, -12)
+texture = ExtResource("2_6v88m")
+centered = false
+offset = Vector2(-52, -130)
+region_enabled = true
+region_rect = Rect2(109, 191, 104, 130)
+
+[node name="trembesi14" type="Sprite2D" parent="Taman" unique_id=1698409981]
+material = SubResource("ShaderMaterial_uyw4u")
+position = Vector2(1852, -6)
+texture = ExtResource("2_6v88m")
+centered = false
+offset = Vector2(-118, -188)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(125, 0, 236, 188)
+
+[node name="pucuk_merah15" type="Sprite2D" parent="Taman" unique_id=2069873710]
+material = SubResource("ShaderMaterial_5sxxd")
+position = Vector2(1962, -16)
+texture = ExtResource("2_6v88m")
+centered = false
+offset = Vector2(-17, -76)
+region_enabled = true
+region_rect = Rect2(214, 191, 34, 76)
+
+[node name="pucuk_merah16" type="Sprite2D" parent="Taman" unique_id=1135349283]
+material = SubResource("ShaderMaterial_j5ly0")
+position = Vector2(2026, -16)
+texture = ExtResource("2_6v88m")
+centered = false
+offset = Vector2(-17, -76)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(214, 191, 34, 76)
+
+[node name="tanjung17" type="Sprite2D" parent="Taman" unique_id=95076392]
+material = SubResource("ShaderMaterial_kw4yd")
+position = Vector2(2078, -10)
+texture = ExtResource("2_6v88m")
+centered = false
+offset = Vector2(-54, -132)
+region_enabled = true
+region_rect = Rect2(0, 191, 108, 132)
+
+[node name="Petak" type="Node2D" parent="." unique_id=976421329]
+
+[node name="semak_b1" type="Sprite2D" parent="Petak" unique_id=1318553495]
+position = Vector2(330, 1)
+texture = ExtResource("3_xfxb7")
+centered = false
+offset = Vector2(-17, -24)
+region_enabled = true
+region_rect = Rect2(65, 269, 34, 24)
+
+[node name="pagar_bunga2" type="Sprite2D" parent="Petak" unique_id=316674510]
+position = Vector2(160, 1)
+texture = ExtResource("3_xfxb7")
+centered = false
+offset = Vector2(-32, -16)
+region_enabled = true
+region_rect = Rect2(165, 269, 64, 16)
+
+[node name="pagar_bunga3" type="Sprite2D" parent="Petak" unique_id=1655867522]
+position = Vector2(288, 1)
+texture = ExtResource("3_xfxb7")
+centered = false
+offset = Vector2(-32, -16)
+region_enabled = true
+region_rect = Rect2(165, 269, 64, 16)
+
+[node name="pakis4" type="Sprite2D" parent="Petak" unique_id=817879588]
+material = SubResource("ShaderMaterial_tfiwl")
+position = Vector2(908, 1)
+texture = ExtResource("3_xfxb7")
+centered = false
+offset = Vector2(-24, -36)
+region_enabled = true
+region_rect = Rect2(196, 208, 48, 36)
+
+[node name="hamparan_bunga5" type="Sprite2D" parent="Petak" unique_id=767791876]
+material = SubResource("ShaderMaterial_e472u")
+position = Vector2(950, 1)
+texture = ExtResource("3_xfxb7")
+centered = false
+offset = Vector2(-32, -20)
+region_enabled = true
+region_rect = Rect2(100, 269, 64, 20)
+
+[node name="pagar_bunga6" type="Sprite2D" parent="Petak" unique_id=2016841148]
+position = Vector2(1052, 1)
+texture = ExtResource("3_xfxb7")
+centered = false
+offset = Vector2(-32, -16)
+region_enabled = true
+region_rect = Rect2(165, 269, 64, 16)
+
+[node name="pagar_hidup7" type="Sprite2D" parent="Petak" unique_id=275692502]
+position = Vector2(1434, 1)
+texture = ExtResource("3_xfxb7")
+centered = false
+offset = Vector2(-32, -24)
+region_enabled = true
+region_rect = Rect2(0, 269, 64, 24)
+
+[node name="pagar_hidup8" type="Sprite2D" parent="Petak" unique_id=151566513]
+position = Vector2(1498, 1)
+texture = ExtResource("3_xfxb7")
+centered = false
+offset = Vector2(-32, -24)
+region_enabled = true
+region_rect = Rect2(0, 269, 64, 24)
+
+[node name="pagar_hidup9" type="Sprite2D" parent="Petak" unique_id=688374668]
+position = Vector2(1562, 1)
+texture = ExtResource("3_xfxb7")
+centered = false
+offset = Vector2(-32, -24)
+region_enabled = true
+region_rect = Rect2(0, 269, 64, 24)
+
+[node name="pagar_hidup10" type="Sprite2D" parent="Petak" unique_id=267421399]
+position = Vector2(1626, 1)
+texture = ExtResource("3_xfxb7")
+centered = false
+offset = Vector2(-32, -24)
+region_enabled = true
+region_rect = Rect2(0, 269, 64, 24)
+
+[node name="pagar_bunga11" type="Sprite2D" parent="Petak" unique_id=1997293534]
+position = Vector2(1710, 1)
+texture = ExtResource("3_xfxb7")
+centered = false
+offset = Vector2(-32, -16)
+region_enabled = true
+region_rect = Rect2(165, 269, 64, 16)
+
+[node name="hamparan_bunga12" type="Sprite2D" parent="Petak" unique_id=95168517]
+material = SubResource("ShaderMaterial_fr1w5")
+position = Vector2(1774, 1)
+texture = ExtResource("3_xfxb7")
+centered = false
+offset = Vector2(-32, -20)
+region_enabled = true
+region_rect = Rect2(100, 269, 64, 20)
+
+[node name="pagar_bunga13" type="Sprite2D" parent="Petak" unique_id=916735650]
+position = Vector2(1902, 1)
+texture = ExtResource("3_xfxb7")
+centered = false
+offset = Vector2(-32, -16)
+region_enabled = true
+region_rect = Rect2(165, 269, 64, 16)
+
+[node name="pakis14" type="Sprite2D" parent="Petak" unique_id=453678838]
+material = SubResource("ShaderMaterial_s5p00")
+position = Vector2(1926, 1)
+texture = ExtResource("3_xfxb7")
+centered = false
+offset = Vector2(-24, -36)
+region_enabled = true
+region_rect = Rect2(196, 208, 48, 36)
+
+[node name="Sulur1434" type="Sprite2D" parent="Petak" unique_id=438404666]
+z_index = -1
+position = Vector2(1434, -28)
+texture = ExtResource("3_xfxb7")
+centered = false
+offset = Vector2(-32, -34)
+region_enabled = true
+region_rect = Rect2(245, 208, 64, 34)
+
+[node name="Sulur1562" type="Sprite2D" parent="Petak" unique_id=98242462]
+z_index = -1
+position = Vector2(1562, -28)
+texture = ExtResource("3_xfxb7")
+centered = false
+offset = Vector2(-32, -34)
+region_enabled = true
+region_rect = Rect2(245, 208, 64, 34)
+
+[node name="Jalan" type="Node2D" parent="." unique_id=1472707880]
+z_index = 1
+
+[node name="Pohon1" type="Sprite2D" parent="Jalan" unique_id=399778926]
+material = SubResource("ShaderMaterial_tqcvo")
+position = Vector2(126, 0)
+texture = ExtResource("2_6v88m")
+centered = false
+offset = Vector2(-118, -188)
+region_enabled = true
+region_rect = Rect2(125, 0, 236, 188)
+
+[node name="Pohon2" type="Sprite2D" parent="Jalan" unique_id=1365254519]
+material = SubResource("ShaderMaterial_l4f4v")
+position = Vector2(306, 0)
+texture = ExtResource("2_6v88m")
+centered = false
+offset = Vector2(-62, -190)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 124, 190)
+
+[node name="Pohon3" type="Sprite2D" parent="Jalan" unique_id=180244849]
+material = SubResource("ShaderMaterial_ybih0")
+position = Vector2(1006, 0)
+texture = ExtResource("2_6v88m")
+centered = false
+offset = Vector2(-118, -188)
+region_enabled = true
+region_rect = Rect2(125, 0, 236, 188)
+
+[node name="Rumpun1_-14" type="Sprite2D" parent="Jalan" unique_id=1578802141]
+position = Vector2(112, 2)
+texture = ExtResource("3_xfxb7")
+centered = false
+offset = Vector2(-12, -10)
+region_enabled = true
+region_rect = Rect2(230, 269, 24, 10)
+
+[node name="Rumpun1_15" type="Sprite2D" parent="Jalan" unique_id=1103379938]
+position = Vector2(141, 2)
+texture = ExtResource("3_xfxb7")
+centered = false
+offset = Vector2(-12, -10)
+region_enabled = true
+region_rect = Rect2(230, 269, 24, 10)
+
+[node name="Rumpun2_-14" type="Sprite2D" parent="Jalan" unique_id=92971070]
+position = Vector2(292, 2)
+texture = ExtResource("3_xfxb7")
+centered = false
+offset = Vector2(-12, -10)
+region_enabled = true
+region_rect = Rect2(230, 269, 24, 10)
+
+[node name="Rumpun2_15" type="Sprite2D" parent="Jalan" unique_id=189490897]
+position = Vector2(321, 2)
+texture = ExtResource("3_xfxb7")
+centered = false
+offset = Vector2(-12, -10)
+region_enabled = true
+region_rect = Rect2(230, 269, 24, 10)
+
+[node name="Rumpun3_-14" type="Sprite2D" parent="Jalan" unique_id=746992913]
+position = Vector2(992, 2)
+texture = ExtResource("3_xfxb7")
+centered = false
+offset = Vector2(-12, -10)
+region_enabled = true
+region_rect = Rect2(230, 269, 24, 10)
+
+[node name="Rumpun3_15" type="Sprite2D" parent="Jalan" unique_id=452786864]
+position = Vector2(1021, 2)
+texture = ExtResource("3_xfxb7")
+centered = false
+offset = Vector2(-12, -10)
+region_enabled = true
+region_rect = Rect2(230, 269, 24, 10)

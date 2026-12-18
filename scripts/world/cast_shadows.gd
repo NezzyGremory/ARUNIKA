@@ -18,6 +18,11 @@ const DARK := 0.55
 
 ## Shadows never fade below this strength here, for streets lit by their own lamps.
 @export_range(0.0, 1.0) var minimum_strength: float = 0.0
+## More groups of the area whose children cast, beside the usual ones: the parts a place is
+## put together from.
+@export var parts: PackedStringArray = []
+## How far above the floor line a caster may stand and still cast: a lawn rises a little behind it.
+@export var stand_slack: float = 1.0
 
 ## Caster -> [the sprite it is drawn from, its shadow].
 var _cast := {}
@@ -40,12 +45,12 @@ func _ready() -> void:
 	_flat.set_shader_parameter("flutter", 0.0)
 	_flat.set_shader_parameter("silhouette", true)
 	var area := get_parent()
-	for path: String in ["Scenery", "Counters", "Effects/Trees", "NPCs", "Walkers", "Dogs", "Escort"]:
+	for path: String in ["Scenery", "Counters", "Effects/Trees", "NPCs", "Walkers", "Dogs", "Escort"] + Array(parts):
 		var group := area.get_node_or_null(path)
 		if group:
-			for caster: Node2D in group.get_children():
+			for caster in group.get_children():
 				# Signs, clocks and banners hang on something else.
-				if caster.position.y >= FLOOR - 1.0:
+				if caster is Node2D and (caster as Node2D).global_position.y >= FLOOR - stand_slack:
 					_add(caster)
 	var player := get_tree().get_first_node_in_group(&"player") as Node2D
 	if player:

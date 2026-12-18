@@ -173,12 +173,14 @@ func _ground(root: Node) -> void:
 		_slice(litter, spec[0], spec[1], FLOOR + spec[2], "%s_%d" % [spec[0], n]).flip_h = n % 2 == 0
 	_flies(root)
 	for i in 18:
-		_slice(decals, "rumput%d" % (1 + (i * 5) % 3), fmod(i * 139.0 + (i % 4) * 9.0, WIDTH), FLOOR + 3.0 + (i % 3), "rumput%d" % (i + 1)).flip_h = i % 2 == 0
+		var grass := _slice(decals, "rumput%d" % (1 + (i * 5) % 3), fmod(i * 139.0 + (i % 4) * 9.0, WIDTH), FLOOR + 3.0 + (i % 3), "rumput%d" % (i + 1))
+		grass.flip_h = i % 2 == 0
+		grass.material = _grass_interact(grass)
 	for i in 34:
 		_slice(decals, ["daun_a", "daun_b", "daun_c"][(i * 7) % 3], fmod(i * 131.0, WIDTH), FLOOR + 4.0 + float((i * 5) % 34), "jatuh%d" % i).flip_h = i % 2 == 0
 	for group: Node in [decals, litter]:
 		for piece: Sprite2D in group.get_children():
-			if not String(piece.name).begins_with("ao"):
+			if not String(piece.name).begins_with("ao") and not String(piece.name).begins_with("rumput"):
 				piece.material = _shaded[1]
 
 
@@ -262,10 +264,11 @@ func _encounter(root: Node) -> void:
 	scene.set_script(load("res://scripts/cinematic/alley_encounter.gd"))
 	scene.set("cans_x", CANS)
 	scene.set("gang", PackedStringArray(CAST.map(func(spec: Array) -> String: return spec[0])))
-	for spec: Array in [["incident", "kejadian"], ["doubt", "ragu"], ["noise", "berisik"], ["rescue", "sini"], ["search", "bingung"], ["shout", "warung"], ["reunion", "reuni"]]:
+	for spec: Array in [["incident", "kejadian"], ["doubt", "ragu"], ["noise", "berisik"], ["rescue", "sini"], ["search", "bingung"], ["shout", "warung"], ["reunion", "reuni"], ["invitation", "ajakan"]]:
 		scene.set(spec[0], load(TALKS + spec[1] + ".tres"))
 	scene.set("tense", load(SOUND + "tegang.wav"))
 	scene.set("warm", load(SOUND + "reuni.wav"))
+	scene.set("ping", load(SOUND + "wa.wav"))
 	_slice(scene, "kaleng_tumpuk", CANS, FLOOR, "Stack")
 	var loose := _node(Node2D.new(), "Loose", scene)
 	for spec: Array in [["kaleng_a", -15, -8], ["kaleng_b", 0, -8], ["kaleng_c", -8, -24], ["kaleng_a", 8, -24]]:
@@ -319,8 +322,7 @@ func _shade(root: Node) -> void:
 	air.z_index = -2
 	for gap: Array in GAPS:
 		var shaft := _node(Polygon2D.new(), "Cahaya%d" % (air.get_child_count() + 1), air) as Polygon2D
-		shaft.polygon = PackedVector2Array([Vector2(gap[0] - 34, -10), Vector2(gap[1] - 34, -10), Vector2(gap[1] + 31, FLOOR + 4), Vector2(gap[0] + 31, FLOOR + 4)])
-		shaft.vertex_colors = PackedColorArray([Color(1, 0.88, 0.6, 0.2), Color(1, 0.88, 0.6, 0.2), Color(1, 0.88, 0.6, 0.05), Color(1, 0.88, 0.6, 0.05)])
+		_soft_shaft(shaft, gap[0], gap[1])
 		shaft.material = _additive()
 		var dust := _node(CPUParticles2D.new(), "Debu%d" % air.get_child_count(), air) as CPUParticles2D
 		dust.position = Vector2((gap[0] + gap[1]) / 2.0 + 8.0, 120)
@@ -343,6 +345,27 @@ func _shade(root: Node) -> void:
 	shade.set("materials", _shaded)
 	shade.set("people", [NodePath("../NPCs"), NodePath("../Dogs")] as Array[NodePath])
 	shade.set("shafts", NodePath("../Effects/Shafts"))
+
+
+## Light that is only there where dust hangs in it: nothing against the sky, most at the
+## eaves, gone at the ground, and no hard sides.
+func _soft_shaft(shaft: Polygon2D, from: float, to: float) -> void:
+	var corners := PackedVector2Array()
+	var colours := PackedColorArray()
+	var faces: Array = []
+	var rows := [[34.0, 0.0], [92.0, 0.13], [150.0, 0.07], [FLOOR + 6.0, 0.0]]
+	for row in rows.size():
+		var y: float = rows[row][0]
+		var lean := (y - 90.0) * 0.3
+		for column in 4:
+			corners.append(Vector2([from - 4.0, from + 22.0, to - 22.0, to + 4.0][column] + lean, y))
+			colours.append(Color(1.0, 0.88, 0.6, rows[row][1] if column in [1, 2] else 0.0))
+			if row > 0 and column > 0:
+				var i := row * 4 + column
+				faces.append(PackedInt32Array([i - 5, i - 4, i, i - 1]))
+	shaft.polygon = corners
+	shaft.vertex_colors = colours
+	shaft.polygons = faces
 
 
 func _wind_and_light(root: Node) -> void:
@@ -380,7 +403,7 @@ func _wind_and_light(root: Node) -> void:
 	var lights := _node(Node2D.new(), "Lights", root)
 	for i in LANTERNS.size():
 		_glow(halos, "Glow%d" % (i + 1), Vector2(LANTERNS[i] + 2.0, FLOOR - 98.0), 18, Color(1.0, 0.82, 0.5, 0.2))
-		_lamp(lights, "Lamp%d" % (i + 1), Vector2(LANTERNS[i] + 2.0, FLOOR - 96.0), 80, 1.0)
+		_lamp(lights, "Lamp%d" % (i + 1), Vector2(LANTERNS[i] + 2.0, FLOOR - 96.0), 80, 1.3, 0.4)
 	_lamp(lights, "Stall", Vector2(240.0, FLOOR - 86.0), 84, 0.9)
 	# Leaves close to the eye pass faster than the lane does.
 	var near := _node(Parallax2D.new(), "Near", root) as Parallax2D
@@ -388,3 +411,8 @@ func _wind_and_light(root: Node) -> void:
 	near.z_index = 8
 	for i in 3:
 		_slice(near, "daun_dekat", [150.0, 800.0, 1330.0][i], 52.0, "daun%d" % (i + 1)).flip_h = i == 1
+	_dust(root.get_node("Effects"))
+	var pusher := preload("res://scripts/world/grass_pusher.gd").new()
+	pusher.name = "GrassPusher"
+	root.add_child(pusher)
+	pusher.owner = root

@@ -1,0 +1,45 @@
+{ "frames": [
+   {
+    "filename": "jalan.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 620, "h": 200 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 620, "h": 200 },
+    "sourceSize": { "w": 620, "h": 200 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.14-beta1-x64",
+  "image": "jalan.png",
+  "format": "RGBA8888",
+  "size": { "w": 620, "h": 200 },
+  "scale": "1",
+  "slices": [
+   { "name": "tiang_listrik", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 0, "w": 22, "h": 124 } }] },
+   { "name": "rumah_sawah", "keys": [{ "frame": 0, "bounds": {"x": 23, "y": 0, "w": 92, "h": 62 } }] },
+   { "name": "pakis", "keys": [{ "frame": 0, "bounds": {"x": 116, "y": 0, "w": 70, "h": 54 } }] },
+   { "name": "papan_pasar", "keys": [{ "frame": 0, "bounds": {"x": 187, "y": 0, "w": 62, "h": 54 } }] },
+   { "name": "padi_c", "keys": [{ "frame": 0, "bounds": {"x": 250, "y": 0, "w": 48, "h": 52 } }] },
+   { "name": "gubuk", "keys": [{ "frame": 0, "bounds": {"x": 299, "y": 0, "w": 60, "h": 52 } }] },
+   { "name": "padi_a", "keys": [{ "frame": 0, "bounds": {"x": 360, "y": 0, "w": 56, "h": 46 } }] },
+   { "name": "orang_sawah", "keys": [{ "frame": 0, "bounds": {"x": 417, "y": 0, "w": 26, "h": 44 } }] },
+   { "name": "papan_awas", "keys": [{ "frame": 0, "bounds": {"x": 444, "y": 0, "w": 36, "h": 44 } }] },
+   { "name": "tanggul", "keys": [{ "frame": 0, "bounds": {"x": 481, "y": 0, "w": 128, "h": 40 } }] },
+   { "name": "padi_b", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 125, "w": 60, "h": 40 } }] },
+   { "name": "sawah_dasar", "keys": [{ "frame": 0, "bounds": {"x": 61, "y": 125, "w": 256, "h": 36 } }] },
+   { "name": "aspal", "keys": [{ "frame": 0, "bounds": {"x": 318, "y": 125, "w": 256, "h": 34 } }] },
+   { "name": "bunga", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 166, "w": 46, "h": 34 } }] },
+   { "name": "batu_l", "keys": [{ "frame": 0, "bounds": {"x": 47, "y": 166, "w": 60, "h": 32 } }] },
+   { "name": "alang", "keys": [{ "frame": 0, "bounds": {"x": 108, "y": 166, "w": 28, "h": 30 } }] },
+   { "name": "jerami", "keys": [{ "frame": 0, "bounds": {"x": 137, "y": 166, "w": 36, "h": 30 } }] },
+   { "name": "batu_m", "keys": [{ "frame": 0, "bounds": {"x": 174, "y": 166, "w": 40, "h": 22 } }] },
+   { "name": "batu_s", "keys": [{ "frame": 0, "bounds": {"x": 215, "y": 166, "w": 26, "h": 14 } }] },
+   { "name": "lubang_c", "keys": [{ "frame": 0, "bounds": {"x": 242, "y": 166, "w": 40, "h": 12 } }] },
+   { "name": "lubang_a", "keys": [{ "frame": 0, "bounds": {"x": 283, "y": 166, "w": 26, "h": 9 } }] },
+   { "name": "tambalan", "keys": [{ "frame": 0, "bounds": {"x": 310, "y": 166, "w": 44, "h": 9 } }] },
+   { "name": "lubang_b", "keys": [{ "frame": 0, "bounds": {"x": 355, "y": 166, "w": 18, "h": 7 } }] }
+  ]
+ }
+}

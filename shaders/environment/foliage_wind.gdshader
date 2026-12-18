@@ -54,6 +54,8 @@ void fragment() {
 		uv.x = fract(uv.x);
 	}
 	vec4 colour = vec4(texture(TEXTURE, uv).rgb, texture(TEXTURE, uv).a * inside(uv));
+	// The normal map sways with the leaves.
+	NORMAL_MAP = texture(NORMAL_TEXTURE, uv).rgb;
 	if (silhouette) {
 		vec2 dx = vec2(TEXTURE_PIXEL_SIZE.x * 1.5, 0.0);
 		vec2 dy = vec2(0.0, TEXTURE_PIXEL_SIZE.y * 3.0);

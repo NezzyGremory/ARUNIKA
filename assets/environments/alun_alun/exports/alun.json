@@ -1,0 +1,49 @@
+{ "frames": [
+   {
+    "filename": "alun.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 600, "h": 432 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 600, "h": 432 },
+    "sourceSize": { "w": 600, "h": 432 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.14-beta1-x64",
+  "image": "alun.png",
+  "format": "RGBA8888",
+  "size": { "w": 600, "h": 432 },
+  "scale": "1",
+  "slices": [
+   { "name": "tugu_kitab", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 0, "w": 150, "h": 142 } }] },
+   { "name": "panggung", "keys": [{ "frame": 0, "bounds": {"x": 151, "y": 0, "w": 232, "h": 128 } }] },
+   { "name": "panggung_lampu", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 143, "w": 232, "h": 128 } }] },
+   { "name": "bianglala", "keys": [{ "frame": 0, "bounds": {"x": 233, "y": 143, "w": 120, "h": 124 } }] },
+   { "name": "tiang_bendera_alun", "keys": [{ "frame": 0, "bounds": {"x": 354, "y": 143, "w": 34, "h": 100 } }] },
+   { "name": "gazebo", "keys": [{ "frame": 0, "bounds": {"x": 389, "y": 143, "w": 130, "h": 96 } }] },
+   { "name": "tenda_festival", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 272, "w": 100, "h": 76 } }] },
+   { "name": "banner_gelap", "keys": [{ "frame": 0, "bounds": {"x": 101, "y": 272, "w": 26, "h": 76 } }] },
+   { "name": "kios_alun_a", "keys": [{ "frame": 0, "bounds": {"x": 128, "y": 272, "w": 90, "h": 70 } }] },
+   { "name": "kios_alun_b", "keys": [{ "frame": 0, "bounds": {"x": 219, "y": 272, "w": 90, "h": 70 } }] },
+   { "name": "tugu_hias", "keys": [{ "frame": 0, "bounds": {"x": 310, "y": 272, "w": 24, "h": 66 } }] },
+   { "name": "papan_dicor", "keys": [{ "frame": 0, "bounds": {"x": 335, "y": 272, "w": 80, "h": 62 } }] },
+   { "name": "speaker", "keys": [{ "frame": 0, "bounds": {"x": 416, "y": 272, "w": 30, "h": 56 } }] },
+   { "name": "papan_taman", "keys": [{ "frame": 0, "bounds": {"x": 447, "y": 272, "w": 54, "h": 52 } }] },
+   { "name": "tulisan_alun", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 349, "w": 240, "h": 48 } }] },
+   { "name": "mobil_dinas", "keys": [{ "frame": 0, "bounds": {"x": 241, "y": 349, "w": 108, "h": 48 } }] },
+   { "name": "rumput_lapangan", "keys": [{ "frame": 0, "bounds": {"x": 350, "y": 349, "w": 128, "h": 44 } }] },
+   { "name": "alat_perata", "keys": [{ "frame": 0, "bounds": {"x": 479, "y": 349, "w": 64, "h": 40 } }] },
+   { "name": "beton_basah", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 398, "w": 128, "h": 34 } }] },
+   { "name": "bekas_ban", "keys": [{ "frame": 0, "bounds": {"x": 129, "y": 398, "w": 150, "h": 34 } }] },
+   { "name": "barikade", "keys": [{ "frame": 0, "bounds": {"x": 280, "y": 398, "w": 62, "h": 30 } }] },
+   { "name": "lampu_sorot", "keys": [{ "frame": 0, "bounds": {"x": 343, "y": 398, "w": 20, "h": 28 } }] },
+   { "name": "gerobak_cor", "keys": [{ "frame": 0, "bounds": {"x": 364, "y": 398, "w": 46, "h": 28 } }] },
+   { "name": "tiang_pembatas", "keys": [{ "frame": 0, "bounds": {"x": 411, "y": 398, "w": 14, "h": 26 } }] },
+   { "name": "pagar_besi", "keys": [{ "frame": 0, "bounds": {"x": 426, "y": 398, "w": 64, "h": 20 } }] },
+   { "name": "sampah_plastik", "keys": [{ "frame": 0, "bounds": {"x": 491, "y": 398, "w": 16, "h": 10 } }] },
+   { "name": "sampah_botol", "keys": [{ "frame": 0, "bounds": {"x": 508, "y": 398, "w": 14, "h": 8 } }] }
+  ]
+ }
+}

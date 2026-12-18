@@ -1,0 +1,310 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/uniru/exports/gerbang.png" id="1_2pipx"]
+[ext_resource type="Script" path="res://scripts/characters/npc.gd" id="2_a1beu"]
+[ext_resource type="Texture2D" path="res://assets/environments/station_arunika/exports/station_npcs.png" id="3_twhwj"]
+[ext_resource type="Shader" path="res://shaders/lighting/window_glow.gdshader" id="4_31e1q"]
+[ext_resource type="PackedScene" path="res://scenes/objects/local_light.tscn" id="5_w7tyc"]
+[ext_resource type="Script" path="res://scripts/world/local_light.gd" id="6_c1rsp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3cxj"]
+atlas = ExtResource("3_twhwj")
+region = Rect2(576, 320, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gndjk"]
+atlas = ExtResource("3_twhwj")
+region = Rect2(624, 320, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y66gi"]
+atlas = ExtResource("3_twhwj")
+region = Rect2(672, 320, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v1ruw"]
+atlas = ExtResource("3_twhwj")
+region = Rect2(720, 320, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ri81q"]
+atlas = ExtResource("3_twhwj")
+region = Rect2(0, 320, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6bu42"]
+atlas = ExtResource("3_twhwj")
+region = Rect2(48, 320, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bak1f"]
+atlas = ExtResource("3_twhwj")
+region = Rect2(96, 320, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4iya"]
+atlas = ExtResource("3_twhwj")
+region = Rect2(144, 320, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p7raj"]
+atlas = ExtResource("3_twhwj")
+region = Rect2(384, 320, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3wv7j"]
+atlas = ExtResource("3_twhwj")
+region = Rect2(432, 320, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5f6k3"]
+atlas = ExtResource("3_twhwj")
+region = Rect2(480, 320, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6dms"]
+atlas = ExtResource("3_twhwj")
+region = Rect2(528, 320, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qptih"]
+atlas = ExtResource("3_twhwj")
+region = Rect2(192, 320, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xu00v"]
+atlas = ExtResource("3_twhwj")
+region = Rect2(240, 320, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qvf7u"]
+atlas = ExtResource("3_twhwj")
+region = Rect2(288, 320, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8xhoc"]
+atlas = ExtResource("3_twhwj")
+region = Rect2(336, 320, 48, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_46asy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s3cxj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gndjk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y66gi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v1ruw")
+}],
+"loop": 1,
+"name": &"act",
+"speed": 2.4
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ri81q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6bu42")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bak1f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d4iya")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.6
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p7raj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3wv7j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5f6k3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v6dms")
+}],
+"loop": 1,
+"name": &"sit",
+"speed": 1.6
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qptih")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xu00v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qvf7u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8xhoc")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 6.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ia1y3"]
+shader = ExtResource("4_31e1q")
+shader_parameter/level = null
+shader_parameter/ambient = null
+shader_parameter/lights = PackedColorArray(0.95686275, 0.83137256, 0.57254905, 1, 0.9490196, 0.8352941, 0.5411765, 1, 1, 0.9529412, 0.76862746, 1, 0.95686275, 0.9098039, 0.6901961, 1)
+shader_parameter/light_count = 4
+shader_parameter/panes = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+shader_parameter/pane_count = 0
+shader_parameter/lit = null
+shader_parameter/houses = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/house_count = 0
+shader_parameter/at_home = null
+shader_parameter/depth_shade = null
+shader_parameter/ground = null
+shader_parameter/roof_strength = null
+shader_parameter/roof_shade = null
+shader_parameter/roof_sun = null
+
+[sub_resource type="Gradient" id="steps"]
+offsets = PackedFloat32Array(0, 0.12, 0.25, 0.4, 0.55, 0.7, 0.85, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.774, 0.774, 0.774, 1, 0.562, 0.562, 0.562, 1, 0.36, 0.36, 0.36, 1, 0.202, 0.202, 0.202, 1, 0.09, 0.09, 0.09, 1, 0.023, 0.023, 0.023, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="disc"]
+gradient = SubResource("steps")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="CampusGate" type="Node2D" unique_id=1816333289]
+
+[node name="DaunKiri" type="Sprite2D" parent="." unique_id=970207405]
+z_index = -1
+position = Vector2(-134, -1)
+texture = ExtResource("1_2pipx")
+centered = false
+offset = Vector2(-20, -78)
+region_enabled = true
+region_rect = Rect2(0, 189, 40, 78)
+
+[node name="PosDalam" type="Sprite2D" parent="." unique_id=427563408]
+position = Vector2(-304, 0)
+texture = ExtResource("1_2pipx")
+centered = false
+offset = Vector2(-46, -98)
+region_enabled = true
+region_rect = Rect2(238, 0, 92, 98)
+
+[node name="Satpam" type="Node2D" parent="." unique_id=1056506416]
+position = Vector2(-288, -4)
+script = ExtResource("2_a1beu")
+kind = "officer"
+activity = &"act"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Satpam" unique_id=840343957]
+position = Vector2(0, -32)
+sprite_frames = SubResource("SpriteFrames_46asy")
+animation = &"idle"
+
+[node name="Pos" type="Sprite2D" parent="." unique_id=1959225701]
+material = SubResource("ShaderMaterial_ia1y3")
+position = Vector2(-304, 0)
+texture = ExtResource("1_2pipx")
+centered = false
+offset = Vector2(-46, -98)
+region_enabled = true
+region_rect = Rect2(331, 0, 92, 98)
+
+[node name="Gapura" type="Sprite2D" parent="." unique_id=738033633]
+material = SubResource("ShaderMaterial_ia1y3")
+texture = ExtResource("1_2pipx")
+centered = false
+offset = Vector2(-112, -188)
+region_enabled = true
+region_rect = Rect2(0, 0, 224, 188)
+
+[node name="PalangTiang" type="Sprite2D" parent="." unique_id=956151101]
+position = Vector2(-226, 0)
+texture = ExtResource("1_2pipx")
+centered = false
+offset = Vector2(-7, -36)
+region_enabled = true
+region_rect = Rect2(318, 189, 14, 36)
+
+[node name="PalangLengan" type="Sprite2D" parent="." unique_id=1638244565]
+position = Vector2(-222, -22)
+texture = ExtResource("1_2pipx")
+centered = false
+offset = Vector2(0, -4)
+region_enabled = true
+region_rect = Rect2(138, 268, 88, 8)
+
+[node name="Pilar-362" type="Sprite2D" parent="." unique_id=1970984908]
+position = Vector2(-362, 0)
+texture = ExtResource("1_2pipx")
+centered = false
+offset = Vector2(-12, -90)
+region_enabled = true
+region_rect = Rect2(424, 0, 24, 90)
+
+[node name="Lentera-362" type="Sprite2D" parent="." unique_id=950774518]
+material = SubResource("ShaderMaterial_ia1y3")
+position = Vector2(-362, -88)
+texture = ExtResource("1_2pipx")
+centered = false
+offset = Vector2(-6, -16)
+region_enabled = true
+region_rect = Rect2(125, 268, 12, 16)
+
+[node name="Pilar190" type="Sprite2D" parent="." unique_id=2003530826]
+position = Vector2(190, 0)
+texture = ExtResource("1_2pipx")
+centered = false
+offset = Vector2(-12, -90)
+region_enabled = true
+region_rect = Rect2(424, 0, 24, 90)
+
+[node name="Lentera190" type="Sprite2D" parent="." unique_id=867703452]
+material = SubResource("ShaderMaterial_ia1y3")
+position = Vector2(190, -88)
+texture = ExtResource("1_2pipx")
+centered = false
+offset = Vector2(-6, -16)
+region_enabled = true
+region_rect = Rect2(125, 268, 12, 16)
+
+[node name="Lights" type="Node2D" parent="." unique_id=944192003]
+
+[node name="PosLamp" type="PointLight2D" parent="Lights" unique_id=1336532631 instance=ExtResource("5_w7tyc")]
+position = Vector2(-304, -66)
+color = Color(1, 0.74, 0.4, 1)
+range_z_min = -6
+range_z_max = 4
+texture = SubResource("disc")
+texture_scale = 0.84375
+script = ExtResource("6_c1rsp")
+strength = 0.9
+
+[node name="NameLeft" type="PointLight2D" parent="Lights" unique_id=252732668 instance=ExtResource("5_w7tyc")]
+position = Vector2(-40, -40)
+color = Color(1, 0.74, 0.4, 1)
+range_z_min = -6
+range_z_max = 4
+texture = SubResource("disc")
+texture_scale = 0.9375
+script = ExtResource("6_c1rsp")
+
+[node name="NameRight" type="PointLight2D" parent="Lights" unique_id=444585116 instance=ExtResource("5_w7tyc")]
+position = Vector2(40, -40)
+color = Color(1, 0.74, 0.4, 1)
+range_z_min = -6
+range_z_max = 4
+texture = SubResource("disc")
+texture_scale = 0.9375
+script = ExtResource("6_c1rsp")
+
+[node name="Arch" type="PointLight2D" parent="Lights" unique_id=40638010 instance=ExtResource("5_w7tyc")]
+position = Vector2(0, -120)
+color = Color(1, 0.74, 0.4, 1)
+range_z_min = -6
+range_z_max = 4
+texture = SubResource("disc")
+texture_scale = 0.96875
+script = ExtResource("6_c1rsp")
+strength = 0.7

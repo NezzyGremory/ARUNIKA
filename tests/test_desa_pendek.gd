@@ -74,6 +74,14 @@ func _check(condition: bool, label: String) -> void:
 func _frames(count: int) -> void:
 	for i in count:
 		await physics_frame
+		await _loaded()
+
+
+## The next area is read from disk behind a black screen. That takes as long as the disk needs,
+## while frames without a window fly by, so they do not count as time that has passed.
+func _loaded() -> void:
+	while is_instance_valid(_game) and bool(_game.get("is_transitioning")) and (_game.get_node("Fade/Black") as ColorRect).color.a >= 1.0:
+		await process_frame
 
 
 func _tap(action: String) -> void:
@@ -527,7 +535,10 @@ func test_night_light() -> bool:
 	var outside := (_node("Environment") as CanvasModulate).color
 	_check(outside.get_luminance() < 0.6 and outside.b > outside.r, "the night outside is dark and blue")
 	var lamps := get_nodes_in_group(&"night_light").filter(func(n: Node) -> bool: return n is PointLight2D and (n as PointLight2D).enabled)
-	_check(lamps.size() >= 10, "street lamps and porches are lit (%d)" % lamps.size())
+	# Only lights near the screen burn (the director's budget); the village has plenty in all.
+	var all_lamps := get_nodes_in_group(&"night_light").filter(func(n: Node) -> bool: return n is PointLight2D)
+	_check(all_lamps.size() >= 10, "the village has street lamps and porch lights (%d)" % all_lamps.size())
+	_check(lamps.size() >= 2, "and the ones in view are lit (%d)" % lamps.size())
 	var flickering := lamps.filter(func(n: Node) -> bool: return bool(n.get("flickers")))
 	_check(flickering.size() <= 1, "at most one old bulb flickers")
 	var glowing := 0
@@ -540,7 +551,11 @@ func test_night_light() -> bool:
 	_check(is_equal_approx((raka.material as ShaderMaterial).get_shader_parameter("at_home"), 1.0), "somebody is always in at Raka's")
 	await _game.call("change_area", GROUND, &"Start")
 	var inside := (_node("Environment") as CanvasModulate).color
-	_check(inside.get_luminance() > outside.get_luminance() and inside.r >= inside.b * 0.85, "indoors it is warmer and brighter")
+	# The house follows the hour as well: at night it is as dark as the street, and what makes it
+	# a home is the warm light of its own lamps against that dark.
+	_check(inside.get_luminance() < 0.4 and inside.get_luminance() >= outside.get_luminance() * 0.5, "indoors the night is dark too (%.2f)" % inside.get_luminance())
+	var warm := get_nodes_in_group(&"night_light").filter(func(n: Node) -> bool: return n is PointLight2D and (n as PointLight2D).enabled and (n as PointLight2D).color.r > (n as PointLight2D).color.b)
+	_check(warm.size() >= 3, "and warm lamps are lit in it (%d)" % warm.size())
 	return true
 
 

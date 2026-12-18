@@ -11,25 +11,18 @@ config_version=5
 [application]
 
 config/name="LANGIT YANG TERLUPAKAN"
-run/main_scene="res://scenes/world/game.tscn"
+run/main_scene="res://scenes/menu/main_menu.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
-
-[autoload]
-
-_mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 
 [display]
 
 window/size/viewport_width=426
 window/size/viewport_height=240
+window/size/mode=4
 window/size/window_width_override=1278
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
-
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg")
 
 [gui]
 

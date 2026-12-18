@@ -18,6 +18,7 @@ foreach ($name in 'desa_rumah', 'desa_gerobak', 'desa_benda', 'desa_sampah', 'de
 foreach ($name in 'desa_jalan', 'desa_mid', 'asap', 'anjing', 'anjing_gang', 'tidur') { Export-Art $name @() }
 Export-Art 'desa_warga' '--sheet-type', 'rows', '--sheet-columns', '16'
 Export-Art 'bonceng' '--sheet-type', 'rows', '--sheet-columns', '8'
+Export-Art 'bendera_kibar' '--sheet-type', 'horizontal'
 Export-Art 'kucing_abu' '--sheet-type', 'horizontal'
 Export-Art 'kucing_putih' '--sheet-type', 'horizontal'
 Write-Output 'VILLAGE_ART=OK'

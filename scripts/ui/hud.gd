@@ -4,6 +4,11 @@ extends CanvasLayer
 
 const NOTICE_TIME := 4.5
 const SCREEN := Vector2(426, 240)
+## A new task is shown in full this long, then only by its title.
+const MISSION_FULL := 8.0
+## The key shortcuts are shown plainly this long after the last key, then fade back.
+const KEYS_AWAKE := 6.0
+const KEYS_DIM := 0.4
 ## Width of the boxes at the right edge.
 const SIDE_WIDTH := 108.0
 const NOTICE_TOP := 78.0
@@ -16,6 +21,9 @@ const SHORTCUTS := [
 ]
 
 var _notice_left: float = 0.0
+var _mission_left: float = 0.0
+var _keys: PanelContainer
+var _keys_awake: float = KEYS_AWAKE * 2.0
 
 var _card: NinePatchRect
 var _clock: Label
@@ -35,8 +43,20 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	var pressed := false
 	for action: StringName in _caps:
-		(_caps[action] as Control).self_modulate = PixelStyle.GOLD if Input.is_action_pressed(action) else Color.WHITE
+		var down := Input.is_action_pressed(action)
+		pressed = pressed or down
+		(_caps[action] as Control).self_modulate = PixelStyle.GOLD if down else Color.WHITE
+	_keys_awake = KEYS_AWAKE if pressed else maxf(0.0, _keys_awake - delta)
+	if _keys:
+		_keys.modulate.a = move_toward(_keys.modulate.a, 1.0 if _keys_awake > 0.0 else KEYS_DIM, delta * 1.5)
+	if _mission and _mission_left > 0.0:
+		_mission_left -= delta
+		if _mission_left <= 0.0:
+			# Only the title stays on the screen; the detail has been read.
+			(_mission.get_child(0).get_child(1) as Control).visible = false
+			_mission.reset_size()
 	if _notice_left > 0.0:
 		_notice_left -= delta
 		_notice.modulate.a = minf(1.0, _notice_left * 2.0)
@@ -62,8 +82,9 @@ func mission(title: String, detail: String) -> void:
 	_mission = PanelContainer.new()
 	_mission.name = "Mission"
 	_mission.add_theme_stylebox_override("panel", PixelStyle.box("panel", 5, Vector4(5, 1, 5, 2)))
-	_mission.position = Vector2(3, 29)
+	_mission.position = Vector2(-120, 29)
 	_mission.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_mission_left = MISSION_FULL
 	var lines := VBoxContainer.new()
 	lines.add_theme_constant_override("separation", -2)
 	_mission.add_child(lines)
@@ -72,6 +93,15 @@ func mission(title: String, detail: String) -> void:
 		label.text = spec[0]
 		lines.add_child(label)
 	add_child(_mission)
+	# Slides in from the edge in whole pixels, so a new task is noticed.
+	var slide := _mission.create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	slide.tween_method(func(x: float) -> void: _mission.position.x = roundf(x), -90.0, 3.0, 0.35)
+
+
+func clear_mission() -> void:
+	if _mission:
+		_mission.queue_free()
+		_mission = null
 
 
 ## What is in Raka's wallet, top right, with the key that opens his bag.
@@ -191,6 +221,7 @@ func _build_keys() -> void:
 		group.add_child(caption)
 	plate.add_child(bar)
 	add_child(plate)
+	_keys = plate
 	# Keep it tucked into the corner whatever the text measures.
 	var tuck := func() -> void: plate.position = (SCREEN - plate.size - Vector2(2, 2)).floor()
 	plate.resized.connect(tuck)

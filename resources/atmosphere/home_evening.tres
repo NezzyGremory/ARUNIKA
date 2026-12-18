@@ -9,5 +9,12 @@ shade_tint = Color(0.93, 0.91, 1.04, 1)
 light_tint = Color(1.14, 1.01, 0.82, 1)
 lamps = 1.0
 bloom = 0.22
+bloom_threshold = 0.62
+light_clamp = 0.92
+dither = 0.35
+key_energy = 0.08
+key_height = 0.6
+contrast = 0.18
+filmic = 0.28
 vignette = 0.32
 shadow_strength = 0.8

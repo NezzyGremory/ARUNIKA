@@ -33,6 +33,8 @@ func _run() -> void:
 		"test_a_plain_area_needs_nothing",
 		"test_shader_library",
 		"test_visual_debug_is_hidden",
+		"test_no_stale_pictures",
+		"test_the_dark_covers_everything",
 	]:
 		var finished: bool = await call(test_name)
 		if not finished:
@@ -64,6 +66,14 @@ func _check(condition: bool, label: String) -> void:
 func _frames(count: int) -> void:
 	for i in count:
 		await physics_frame
+		await _loaded()
+
+
+## The next area is read from disk behind a black screen. That takes as long as the disk needs,
+## while frames without a window fly by, so they do not count as time that has passed.
+func _loaded() -> void:
+	while is_instance_valid(_game) and bool(_game.get("is_transitioning")) and (_game.get_node("Fade/Black") as ColorRect).color.a >= 1.0:
+		await process_frame
 
 
 func _start() -> Player:
@@ -177,7 +187,14 @@ func test_lamps_at_night() -> bool:
 	_check(not (_node("Area/Background/Sky/SkyLight") as CanvasItem).visible, "nor a sky layer with nothing to show")
 	await _at(22)
 	await _frames(10)
-	_check(_lamps().all(func(l: PointLight2D) -> bool: return l.enabled and l.energy > 0.2), "all on at night")
+	# Lights the camera cannot see are switched off to save work (the director's budget), so
+	# "on" means: every one whose pool reaches the screen is on, and there are some.
+	var camera := (_node("Area") as Node).get_viewport().get_camera_2d()
+	var seen := _lamps().filter(func(l: PointLight2D) -> bool:
+			var offset := (l.global_position - camera.get_screen_center_position()).abs() - Vector2(213, 120)
+			return offset.x < float(l.get("radius")) * 0.8 and offset.y < float(l.get("radius")) * 0.8)
+	_check(seen.size() >= 1 and seen.all(func(l: PointLight2D) -> bool: return l.enabled and l.energy > 0.2), "every light in view is on at night (%d)" % seen.size())
+	_check(_lamps().any(func(l: PointLight2D) -> bool: return not l.enabled), "and the ones far off the screen are not working")
 	_check(glow.visible, "with their halos")
 	var town := _node("Area/Background/Mid/Art")
 	_check(float(_param(town, &"level")) > 0.9, "the town's windows are lit")
@@ -310,7 +327,7 @@ func test_a_plain_area_needs_nothing() -> bool:
 ## Compilation itself only happens with a window; tools/capture_visuals.gd covers that.
 func test_shader_library() -> bool:
 	var used := ""
-	for path: String in ["res://tools/build_station.gd", "res://tools/area_builder.gd", "res://tools/build_raka_house.gd", "res://scenes/world/game.tscn", "res://scenes/dev/water_preview.tscn"]:
+	for path: String in ["res://tools/build_station.gd", "res://tools/area_builder.gd", "res://tools/build_raka_house.gd", "res://tools/build_jalan.gd", "res://scenes/world/game.tscn", "res://scenes/dev/water_preview.tscn", "res://scripts/cinematic/morning_call.gd", "res://scripts/world/storm.gd", "res://tools/build_gunung.gd", "res://tools/build_fantasi.gd", "res://scripts/world/gunung_life.gd", "res://tools/build_rumah_mbah.gd", "res://tools/build_kabut.gd", "res://scripts/menu/menu_background.gd", "res://scripts/menu/menu_ambient.gd", "res://scripts/vfx/supernatural_aura.gd"]:
 		used += FileAccess.get_file_as_string(path)
 	for folder: String in ["environment", "lighting", "weather"]:
 		for file in DirAccess.get_files_at("res://shaders/" + folder):
@@ -340,4 +357,63 @@ func test_visual_debug_is_hidden() -> bool:
 	(panel.find_child("light_rain", true, false) as Button).pressed.emit()
 	_check(_weather.get("state") == &"light_rain", "and the weather")
 	_check(not FileAccess.get_file_as_string("res://project.godot").contains("debug_visuals"), "its key is not a game control")
+	return true
+
+
+## An area keeps where each picture lies on its sheet. Redrawing a sheet moves them, and an
+## area that is not rebuilt then shows pieces of something else.
+func test_no_stale_pictures() -> bool:
+	var sheets := {}
+	for path: String in _area_scenes("res://scenes/areas"):
+		var area := (load(path) as PackedScene).instantiate()
+		var wrong := PackedStringArray()
+		for sprite: Sprite2D in area.find_children("*", "Sprite2D", true, false):
+			if not sprite.region_enabled or sprite.texture == null:
+				continue
+			var listing := sprite.texture.resource_path.get_basename() + ".json"
+			if not sheets.has(listing):
+				sheets[listing] = _regions(listing)
+			if not (sheets[listing] as Array).is_empty() and not (sheets[listing] as Array).any(func(r: Rect2) -> bool: return r.encloses(sprite.region_rect)):
+				wrong.append(sprite.name)
+		_check(wrong.is_empty(), "%s shows whole pictures %s" % [path.get_file(), ", ".join(wrong)])
+		area.free()
+	return true
+
+
+func _area_scenes(folder: String) -> PackedStringArray:
+	var found := PackedStringArray()
+	for sub in DirAccess.get_directories_at(folder):
+		found.append_array(_area_scenes(folder.path_join(sub)))
+	for file in DirAccess.get_files_at(folder):
+		if file.ends_with(".tscn"):
+			found.append(folder.path_join(file))
+	return found
+
+
+func _regions(listing: String) -> Array:
+	if not FileAccess.file_exists(listing):
+		return []
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(listing))
+	return (data["meta"].get("slices", []) as Array).map(func(slice: Dictionary) -> Rect2:
+		var box: Dictionary = slice["keys"][0]["bounds"]
+		return Rect2(box["x"], box["y"], box["w"], box["h"]))
+
+
+func test_the_dark_covers_everything() -> bool:
+	await _start()
+	var black := _node("Fade/Black") as ColorRect
+	var screen := Rect2(Vector2.ZERO, root.get_visible_rect().size)
+	_check(black.get_global_rect().encloses(screen), "the dark between two areas covers the whole screen (%s)" % black.get_global_rect())
+	var darkest := [0.0]
+	var swapped_in_the_dark := [false]
+	var first := _node("Area").get_instance_id()
+	var watch := func() -> void:
+		darkest[0] = maxf(darkest[0], black.color.a)
+		if _node("Area") and _node("Area").get_instance_id() != first and black.color.a < 1.0 and darkest[0] < 1.0:
+			swapped_in_the_dark[0] = true
+	process_frame.connect(watch)
+	await _game.call("change_area", HOUSE, &"Start")
+	process_frame.disconnect(watch)
+	_check(darkest[0] == 1.0 and not swapped_in_the_dark[0], "areas change only behind it")
+	_check(is_zero_approx(black.color.a), "and then it is gone")
 	return true

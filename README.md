@@ -1,67 +1,48 @@
-# LANGIT YANG TERLUPAKAN
+# ARUNIKA — Langit Yang Terlupakan
 
-**The Forgotten Sky**: game petualangan naratif 2D side-scrolling dengan pixel art, bernuansa
-misteri, realisme magis dan psikologis. Dibuat dengan Godot 4.8 untuk Windows.
+**The Forgotten Sky** · petualangan naratif 2D side-scrolling dengan pixel art, bernuansa misteri,
+realisme magis dan psikologis. Dibuat dengan Godot 4.8 untuk Windows.
 
-Raka Aditya pulang kampung naik kereta. Ia tertidur, bermimpi aneh tentang langit dan sebuah
-rumah di atas bukit, lalu terbangun di **Stasiun Arunika**, sebuah stasiun di kota pesisir yang
-hangat, ramai, dan berbahasa campur Jawa-Indonesia.
+*Some stories are never truly forgotten.*
 
-> **Status:** prototipe. Yang sudah bisa dimainkan adalah adegan pembuka, Stasiun Arunika, Desa
-> Pendek di malam hari, dan rumah dua lantai keluarga Raka. Cerita selanjutnya belum ditulis.
+Oleh **Metriks Studio × Nezzy Garage**.
 
-![Stasiun Arunika](docs/screenshots/stasiun.png)
+![Persawahan pagi](docs/screenshots/readme/sawah.png)
+
+## Cerita
+
+Raka Aditya pulang kampung naik kereta. Ia tertidur, bermimpi aneh tentang langit dan sebuah rumah
+di atas bukit, lalu terbangun di Stasiun Arunika, kota pesisir yang hangat, ramai, dan berbahasa
+campur Jawa-Indonesia. Dari hari-hari biasa di kampung, jalannya membawa Raka ke gunung, ke hutan
+yang tidak seharusnya ada, dan ke bawah langit yang merah.
 
 ## Cuplikan
 
-| Adegan pembuka | Mimpi di kereta |
+| Desa Pendek | Jalur gunung |
 |---|---|
-| ![Raka tertidur di kereta](docs/screenshots/pembuka.png) | ![Mimpi tentang rumah di bukit](docs/screenshots/mimpi.png) |
+| ![Desa Pendek](docs/screenshots/readme/desa.png) | ![Jalur gunung](docs/screenshots/readme/gunung.png) |
 
-| Elus kucing stasiun | Beli Roti A |
+| Universitas Arunika | Pusat kota saat hujan |
 |---|---|
-| ![Raka mengelus kucing](docs/screenshots/kucing.png) | ![Warung Roti A](docs/screenshots/roti.png) |
+| ![Universitas Arunika](docs/screenshots/readme/kampus.png) | ![Kota hujan](docs/screenshots/readme/kota_hujan.png) |
 
-| Warung nasi megono | Isi tas |
+| Alun-alun senja | Hutan fantasi |
 |---|---|
-| ![Warung nasi megono](docs/screenshots/warung-megono.png) | ![Tas Raka](docs/screenshots/tas.png) |
+| ![Alun-alun senja](docs/screenshots/readme/senja.png) | ![Hutan fantasi](docs/screenshots/readme/hutan.png) |
 
-| HP Raka | Chat dari Ibu |
+| Reruntuhan kastil | Murkala |
 |---|---|
-| ![Layar HP](docs/screenshots/hp.png) | ![Chat](docs/screenshots/chat.png) |
+| ![Reruntuhan kastil](docs/screenshots/readme/kastil.png) | ![Murkala](docs/screenshots/readme/murkala.png) |
 
-| Siang | Malam |
-|---|---|
-| ![Stasiun di siang hari](docs/screenshots/lingkungan/siang.png) | ![Kios di malam hari](docs/screenshots/lingkungan/malam_kios.png) |
+![Jurus gerbang emas](docs/screenshots/readme/jurus.png)
 
-## Yang bisa dilakukan
+## Fitur
 
-- **Jalan-jalan di stasiun**: berjalan, berlari, melompat, dengan suara langkah kaki.
-- **Ngobrol dan memeriksa benda**: penjual, petugas, papan jadwal, etalase, dan lainnya.
-- **Jajan**: Roti A (Rp5.000) dan nasi megono (Rp8.000). Raka membawa Rp500.000.
-- **Buka tas**: laptop, HP, bekal, dompet, dan barang lain, masing-masing dengan komentar Raka.
-- **Main HP**: daftar chat keluarga, teman, kelompok, dan grup mata kuliah.
-- **Elus kucing**, atau lihat dia mengejar tikus.
-- **Pagi sampai malam**: cahaya, bayangan, lampu, dan jendela mengikuti jam di kartu Raka.
-- **Kota yang hidup**: warga mudik lewat, obrolan di peron, kereta berangkat, pengumuman,
-  burung, daun jatuh, pohon tertiup angin, dan bayangan yang mengikuti bentuk benda.
-
-## Desa Pendek
-
-Keluar dari stasiun, Raka tiba di kampungnya sekitar pukul delapan malam: pos ronda, penjual
-gorengan, sate, dan cilok, warga yang lewat, Ibu Balqis, lalu Ibu dan Adik di rumah.
-Setelah pukul 23.00 kampung sepi: warga pulang, anjing liar berkeliaran, dan Ibu serta Adik
-tidur. Raka bisa ganti baju santai, tidur sampai pukul enam, lalu sarapan bersama Ibu dan Adik
-yang bersiap sekolah. Rinciannya di [`DESA_PENDEK.md`](docs/DESA_PENDEK.md).
-
-![Desa Pendek](docs/screenshots/desa_pendek/desa6.png)
-
-## Gang Kenanga
-
-Pagi berikutnya Raka mengantar Adik sampai gerbang SDN 1 Arunika, lalu lewat Gang Kenanga dan
-bertemu lagi dengan Fillya, teman SMA-nya. Rinciannya di [`SCENE_3.md`](docs/SCENE_3.md).
-
-![Gang Kenanga](docs/screenshots/scene3/16_tendang.png)
+- **Jelajah Arunika**: stasiun, desa, sekolah, kampus, pasar, alun-alun, pusat kota, sawah, gunung.
+- **Cerita dan percakapan**: warga, keluarga, dan teman dengan dialognya sendiri.
+- **Waktu dan cuaca**: pagi sampai malam, mendung, gerimis, hujan deras, genangan yang tumbuh.
+- **Pertarungan real-time**: tebas, tangkis, guling, dan jurus, mengandalkan timing.
+- **Jelajah bebas**: setelah tamat, dunia tetap bisa dikelilingi tanpa misi, dengan peta.
 
 ## Kontrol
 
@@ -70,18 +51,24 @@ bertemu lagi dengan Fillya, teman SMA-nya. Rinciannya di [`SCENE_3.md`](docs/SCE
 | Jalan | `A` / `D` atau panah kiri / kanan |
 | Lari | tahan `Shift` |
 | Lompat | `Space` |
-| Bicara, periksa, beli, pakai barang | `E` |
-| Lanjutkan dialog pembuka | `Space`, `Enter`, `E` |
-| Buka / tutup tas | `I` atau `Tab` |
-| Pilih chat di HP | `W` / `S` atau panah atas / bawah |
-| Kembali, tutup, lewati pembuka | `Esc` |
-| Menu pengaturan (saat tidak ada yang terbuka) | `Esc` |
+| Bicara, periksa, pakai | `E` |
+| Lanjutkan dialog | `Space`, `Enter`, `E` |
+| Tas | `I` atau `Tab` |
+| Tebas (saat bertarung) | klik kanan atau `J` |
+| Tangkis | klik kiri (tahan) atau `K` |
+| Guling | `Alt` + arah |
+| Jurus | `Q` atau klik tengah, saat bar penuh |
+| Peta (jelajah bebas) | `M` |
+| Menu / kembali / lewati | `Esc` |
 
 ## Menjalankan
 
 1. Pasang [Godot 4.8](https://godotengine.org/).
 2. Buka folder proyek ini di Godot.
 3. Tekan **F5**.
+
+Build debug punya menu pengembang (`Esc` → **Dev mode**, atau `F9`) untuk pindah tempat serta
+mengatur misi, waktu, dan cuaca. Menu ini tidak ikut pada export rilis.
 
 ## Tes
 
@@ -97,26 +84,37 @@ Godot tidak ada di `C:\Godot_v4.8-stable_win64.exe\`.
 | Folder | Isi |
 |---|---|
 | `scenes/`, `scripts/` | Scene dan kode GDScript |
-| `resources/` | Data barang, chat, dan karakter (`.tres`) |
-| `assets/` | Gambar dan suara; sumber `.aseprite` disimpan di samping hasil ekspornya |
+| `resources/` | Data dialog, barang, dan karakter |
+| `assets/` | Gambar dan suara; sumber `.aseprite` di samping hasil ekspornya |
+| `shaders/` | Lingkungan, cahaya, dan cuaca |
 | `tools/` | Pembuat scene area dan suara sintetis |
 | `tests/` | Tes perilaku |
-| `docs/` | Catatan proyek dan tangkapan layar |
+| `trailer/` | Skrip untuk merekam dan menyusun trailer |
+| `docs/` | Catatan teknis dan tangkapan layar |
 
-Konvensi proyek ada di [`CLAUDE.md`](CLAUDE.md). Tata letak stasiun dijelaskan di
-[`STATION_ARUNIKA.md`](assets/environments/station_arunika/documentation/STATION_ARUNIKA.md).
-Sistem yang dipakai semua area ada di [`WORLD_SYSTEMS.md`](docs/WORLD_SYSTEMS.md).
+Catatan lebih lanjut: [sistem dunia](docs/WORLD_SYSTEMS.md) ·
+[rendering lingkungan](docs/ENVIRONMENT_RENDERING.md) ·
+[Stasiun Arunika](assets/environments/station_arunika/documentation/STATION_ARUNIKA.md) ·
+[Desa Pendek](docs/DESA_PENDEK.md) · [kastil dan pertarungan](docs/KASTIL.md).
 
-## Aset dan kredit
+## Tim
 
-Cerita, karakter, lokasi, gambar, dan musik "Sore di Arunika" dibuat khusus untuk proyek ini.
-Semua merek di dalam game fiktif. Pixel art dibuat dengan Aseprite.
+| Peran | Nama |
+|---|---|
+| Creator, Game Development, desain, art, audio | **Abdul Muhis** |
+| Web Development | Ahmad Turmudi |
+| Design & Analysis | Furqon Lanang |
 
-Dua rekaman kereta berasal dari Wikimedia Commons
-([rincian](assets/audio/station/README.md)):
+**Studio:** Metriks Studio × Nezzy Garage
 
+## Kredit dan lisensi aset
+
+Cerita, karakter, dan lokasi dibuat untuk proyek ini; semua merek di dalam game fiktif.
+
+- Godot Engine (MIT) · Aseprite · PixelLab · VfxSmith free library (MIT)
 - Suara kereta datang: [PascalHD](https://commons.wikimedia.org/wiki/File:GO_Train_arrives_at_Guildwood_GO_Station_(Freesound).ogg),
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0), dipotong dan disesuaikan.
-- Suara kereta berangkat: [Bert76](https://commons.wikimedia.org/wiki/File:Sound_of_SNCB_NMBS_Class_41_departing.ogg), CC0.
+- Suara kereta berangkat: [Bert76](https://commons.wikimedia.org/wiki/File:Sound_of_SNCB_NMBS_Class_41_departing.ogg), CC0
+  ([rincian](assets/audio/station/README.md)).
 
-Plugin `addons/godot_ai/` adalah milik pihak ketiga.
+© Metriks Studio × Nezzy Garage. Belum ada lisensi sumber terbuka untuk kode dan aset game ini.

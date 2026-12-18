@@ -7,6 +7,12 @@ extends Node2D
 ## The scene only directs: people move by actor.gd, words are in resources/dialogue/scene3.
 
 const DONE := &"met_fillya"
+## She has his number, and he has hers.
+const NUMBER := &"fillya_number"
+## She has shown him round her campus, or is about to.
+const TOURED := &"toured_uniru"
+const TOURING := &"touring_uniru"
+const CAMPUS := "res://scenes/areas/uniru/university_arunika.tscn"
 const FLOOR := 192.0
 const RAKA_WALK := 45.0
 const RAKA_RUN := 96.0
@@ -23,7 +29,11 @@ const PICK_UP := 170.0
 const SLOW_DOWN := 130.0
 ## From the middle of him to the tins he reaches for.
 const REACH := 40.0
-const ACTING := preload("res://resources/characters/raka_adegan_frames.tres")
+## His acting, in each of the two outfits he can be wearing, with the frames of his own beside it.
+const ACTING := {
+	"raka_frames": preload("res://resources/characters/raka_adegan_frames.tres"),
+	"raka_santai_frames": preload("res://resources/characters/raka_adegan_santai_frames.tres"),
+}
 const Emote := preload("res://scripts/characters/emote.gd")
 
 @export var trigger_x := 520.0
@@ -43,8 +53,10 @@ const Emote := preload("res://scripts/characters/emote.gd")
 @export var search: DialogueData
 @export var shout: DialogueData
 @export var reunion: DialogueData
+@export var invitation: DialogueData
 @export var tense: AudioStream
 @export var warm: AudioStream
+@export var ping: AudioStream
 
 ## For the tests and anyone curious how far it has got.
 var running := false
@@ -94,6 +106,12 @@ func _set_up(world: Node) -> void:
 	_roller.visible = false
 	for can: Node2D in _loose:
 		can.visible = false
+	if world.call("has_flag", NUMBER) and not world.call("has_flag", TOURED) and int(world.get_node("WorldTime").call("hour")) in range(5, DUSK):
+		# Still at the stall, with her tea, until the two of them set off.
+		_fillya.visible = true
+		_fillya.position.x = raka_safe + BEHIND
+		_fillya.call("face", raka_safe)
+		_offer_the_walk()
 	if not now:
 		return
 	_fillya.call("face", AWAY)
@@ -159,6 +177,8 @@ func _on_cue(what: String) -> void:
 			_raka_acts(StringName(what))
 			if what == "sadar":
 				Emote.pop(_raka(), &"seru", 0.8)
+		"ketik":
+			_fillya.call("act", &"ketik")
 		"anjing":
 			_raka().call("_update_facing", -1.0)
 			_raka_acts(&"ragu")
@@ -337,22 +357,68 @@ func _meet(world: Node) -> void:
 	_raka_acts(&"idle")
 	_music(warm, -14.0)
 	_dialogue.connect(&"line_shown", _on_reunion_line)
+	_dialogue.connect(&"cue", _on_cue)
 	await _dialogue.call("play", reunion)
+	await _swap_numbers(world)
+	await _dialogue.call("play", invitation)
 	_dialogue.disconnect(&"line_shown", _on_reunion_line)
+	_dialogue.disconnect(&"cue", _on_cue)
 	_fillya.set("mood", &"normal")
 	_fillya.call("act", &"idle")
 	_fillya.call("direct", false)
 	_act_out(false)
-	(_fillya.get_node("Talk") as Interactable).enabled = true
+	_offer_the_walk()
 	_music(null, 0.0)
 	_curtain(world, false)
 	world.call("set_flag", DONE)
-	world.call("mission", "Ketemu teman lama", "Jalan-jalan lagi, atau pulang.")
+	world.call("mission", "Diajak ke UNIRU", "Fillya masih menghabiskan es tehnya.")
 	# A frame or two later, so the key that closed the last line does not also act.
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	world.call("hold", false)
 	running = false
+
+
+## Talking to her at the stall is setting off for her campus. Walking away with Esc is not.
+func _offer_the_walk() -> void:
+	var talk := _fillya.get_node("Talk") as Interactable
+	talk.prompt_text = "Berangkat ke kampus"
+	talk.message = "Es tehku sudah habis. Berangkat sekarang, yuk!"
+	talk.extra_lines = PackedStringArray(["Raka: Ayo. Tunjukkan kampusmu."])
+	talk.again_lines = PackedStringArray()
+	talk.enabled = true
+	if not talk.closed.is_connected(_set_off):
+		talk.closed.connect(_set_off)
+
+
+func _set_off() -> void:
+	if Input.is_action_just_pressed("cancel") or not _fillya.visible:
+		return
+	var world := get_tree().get_first_node_in_group(&"world")
+	var interactor := get_tree().get_first_node_in_group(&"interactor") as Interactor
+	# Only once both lines have been heard.
+	if interactor.line_index() < 1:
+		return
+	(_fillya.get_node("Talk") as Interactable).enabled = false
+	world.call("set_flag", TOURING)
+	world.call("change_area", CAMPUS, &"Start")
+
+
+## Her message is there before he has his phone out; the player reads it and puts it away.
+func _swap_numbers(world: Node) -> void:
+	world.call("set_flag", NUMBER)
+	var chime := AudioStreamPlayer.new()
+	chime.stream = ping
+	chime.volume_db = -12.0
+	chime.bus = &"SFX" if AudioServer.get_bus_index(&"SFX") >= 0 else &"Master"
+	add_child(chime)
+	chime.finished.connect(chime.queue_free)
+	chime.play()
+	_raka_acts(&"fidget")
+	await _wait(1.2)
+	await world.get_node("Inventory").call("show_phone")
+	_raka_acts(&"idle")
+	await _wait(0.3)
 
 
 ## Small movements under the words. Her own come with her moods, in fillya.gd.
@@ -390,13 +456,14 @@ func _raka_sprite() -> AnimatedSprite2D:
 	return _raka().get_node("AnimatedSprite2D") as AnimatedSprite2D
 
 
-## Lends him the frames he acts with, which hold his ordinary ones as well, and takes them
-## back afterwards.
+## Lends him the frames he acts with in the clothes he wears, which hold his ordinary ones as
+## well, and takes them back afterwards.
 func _act_out(on: bool) -> void:
 	var sprite := _raka_sprite()
 	if on and _own_frames == null:
 		_own_frames = sprite.sprite_frames
-		sprite.sprite_frames = ACTING
+		# Whatever he has on goes into the scene with him; an unknown outfit keeps its own frames.
+		sprite.sprite_frames = ACTING.get(_own_frames.resource_path.get_file().get_basename(), _own_frames)
 	elif not on and _own_frames:
 		sprite.sprite_frames = _own_frames
 		_own_frames = null

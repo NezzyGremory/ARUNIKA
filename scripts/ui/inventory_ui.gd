@@ -1,6 +1,8 @@
 extends CanvasLayer
 ## Raka's bag and money. Opened with the "inventory" action; he stands still while it is open.
 
+signal phone_put_away
+
 const ITEMS := "res://resources/items/"
 const ICONS := "res://assets/ui/items/items.png"
 const STARTING: Array[String] = ["laptop", "hp", "roti", "air", "charger", "dompet", "baju"]
@@ -23,6 +25,8 @@ var _title: Label
 var _about: Label
 var _cash: Label
 var _phone: Control
+## Taken out by a scene, not from the bag: putting it away gives nothing back to the player.
+var _lent := false
 ## What Raka last said about an item; cleared on picking another.
 var _remark := ""
 
@@ -74,6 +78,12 @@ func _process(_delta: float) -> void:
 		if Input.is_action_just_pressed("inventory") and _player.is_physics_processing() and not _interactor.is_reading():
 			_set_open(true)
 		return
+	if _lent:
+		if Input.is_action_just_pressed("inventory") or not _phone.call("handle_input"):
+			_phone.call("close")
+			_lent = false
+			phone_put_away.emit()
+		return
 	if Input.is_action_just_pressed("inventory"):
 		_set_open(false)
 		return
@@ -93,6 +103,13 @@ func _process(_delta: float) -> void:
 		_picked = posmod(_picked + step, _owned.size())
 		_remark = ""
 		_refresh()
+
+
+## Raka looks at his phone in the middle of a scene. Over once the player has put it away.
+func show_phone() -> void:
+	_lent = true
+	_phone.call("open")
+	await phone_put_away
 
 
 func _use(id: String) -> void:
@@ -205,7 +222,7 @@ func _build_phone() -> void:
 	who.position = Vector2(34, 11)
 	say.add_child(who)
 	var line := PixelStyle.text(Label.new())
-	line.text = load("res://scripts/ui/phone_ui.gd").GRUMBLE
+	line.name = "Line"
 	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	line.custom_minimum_size.x = 114
 	line.position = Vector2(7, 32)

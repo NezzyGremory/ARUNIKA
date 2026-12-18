@@ -1,0 +1,38 @@
+{ "frames": [
+   {
+    "filename": "gerbang.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 460, "h": 292 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 460, "h": 292 },
+    "sourceSize": { "w": 460, "h": 292 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.14-beta1-x64",
+  "image": "gerbang.png",
+  "format": "RGBA8888",
+  "size": { "w": 460, "h": 292 },
+  "scale": "1",
+  "slices": [
+   { "name": "gapura", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 0, "w": 224, "h": 188 } }] },
+   { "name": "tiang_panji", "keys": [{ "frame": 0, "bounds": {"x": 225, "y": 0, "w": 12, "h": 150 } }] },
+   { "name": "pos_dalam", "keys": [{ "frame": 0, "bounds": {"x": 238, "y": 0, "w": 92, "h": 98 } }] },
+   { "name": "pos", "keys": [{ "frame": 0, "bounds": {"x": 331, "y": 0, "w": 92, "h": 98 } }] },
+   { "name": "pilar", "keys": [{ "frame": 0, "bounds": {"x": 424, "y": 0, "w": 24, "h": 90 } }] },
+   { "name": "daun_gerbang", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 189, "w": 40, "h": 78 } }] },
+   { "name": "papan_arah", "keys": [{ "frame": 0, "bounds": {"x": 41, "y": 189, "w": 60, "h": 76 } }] },
+   { "name": "papan_info", "keys": [{ "frame": 0, "bounds": {"x": 102, "y": 189, "w": 56, "h": 74 } }] },
+   { "name": "pagar_besi", "keys": [{ "frame": 0, "bounds": {"x": 159, "y": 189, "w": 64, "h": 64 } }] },
+   { "name": "tembok", "keys": [{ "frame": 0, "bounds": {"x": 224, "y": 189, "w": 64, "h": 64 } }] },
+   { "name": "umbul", "keys": [{ "frame": 0, "bounds": {"x": 289, "y": 189, "w": 28, "h": 56 } }] },
+   { "name": "palang_tiang", "keys": [{ "frame": 0, "bounds": {"x": 318, "y": 189, "w": 14, "h": 36 } }] },
+   { "name": "panji", "keys": [{ "frame": 0, "bounds": {"x": 333, "y": 189, "w": 46, "h": 30 } }] },
+   { "name": "spanduk", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 268, "w": 124, "h": 24 } }] },
+   { "name": "lentera", "keys": [{ "frame": 0, "bounds": {"x": 125, "y": 268, "w": 12, "h": 16 } }] },
+   { "name": "palang_lengan", "keys": [{ "frame": 0, "bounds": {"x": 138, "y": 268, "w": 88, "h": 8 } }] }
+  ]
+ }
+}

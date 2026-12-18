@@ -1,13 +1,16 @@
 extends CanvasLayer
 ## The menu behind Esc: carry on, volumes, full screen, quit. The game is paused while it is
-## open and the choices are kept in user://settings.cfg.
+## open and the choices are kept in the same file as the main menu's settings.
 
-const SAVE_PATH := "user://settings.cfg"
+const GAME_SETTINGS := preload("res://scripts/systems/game_settings.gd")
+## The overlays "Sembunyikan UI" takes away, and the visibility layer they are drawn on.
+const HIDEABLE: Array[String] = ["HUD", "TutorialUI"]
+const HUD_BIT := 1 << 9
 const BUSES: Array[StringName] = [&"Music", &"SFX"]
 const STEP := 0.1
 ## Row name, caption.
 const ROWS := [[&"resume", "Lanjut"], [&"music", "Musik"], [&"sfx", "Efek suara"],
-	[&"screen", "Layar penuh"], [&"quit", "Keluar game"]]
+	[&"screen", "Layar penuh"], [&"hide", "Sembunyikan UI"], [&"quit", "Keluar game"]]
 const BUS_OF := {&"music": &"Music", &"sfx": &"SFX"}
 
 var _world: Node
@@ -18,8 +21,11 @@ var _labels: Array[Label] = []
 var _values := {}
 var _volumes := {&"Music": 1.0, &"SFX": 1.0}
 var _fullscreen := false
+var _hide_ui := false
 var _picked: int = 0
 var _closing := false
+## The rows shown; debug builds also offer the developer panel.
+var _rows: Array = ROWS.duplicate()
 
 
 func setup(world: Node, interactor: Interactor, inventory: Node) -> void:
@@ -33,10 +39,40 @@ func setup(world: Node, interactor: Interactor, inventory: Node) -> void:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus)
 	_load()
+	if OS.is_debug_build():
+		_rows.insert(_rows.size() - 1, [&"dev", "Dev mode"])
 	# Every sound made from now on goes to the bus its name asks for.
 	get_tree().node_added.connect(_route)
 	_build()
 	_apply()
+	for overlay in HIDEABLE:
+		var hideable := world.get_node_or_null(overlay)
+		if hideable:
+			for child in hideable.get_children():
+				_mark_hideable(child)
+			hideable.child_entered_tree.connect(_mark_hideable)
+	_apply_hide()
+
+
+func set_hide_ui(value: bool) -> void:
+	_hide_ui = value
+	_apply_hide()
+	_refresh()
+	_save()
+
+
+func _mark_hideable(node: Node) -> void:
+	if node is CanvasItem:
+		(node as CanvasItem).visibility_layer = HUD_BIT
+
+
+## Culled rather than hidden: cutscenes show and hide these nodes themselves.
+func _apply_hide() -> void:
+	get_viewport().set_canvas_cull_mask_bit(9, not _hide_ui)
+
+
+func _exit_tree() -> void:
+	get_viewport().set_canvas_cull_mask_bit(9, true)
 
 
 func is_open() -> bool:
@@ -55,8 +91,8 @@ func set_volume(bus: StringName, value: float) -> void:
 
 ## Moves the cursor to a row by its name.
 func select(row: StringName) -> void:
-	for i in ROWS.size():
-		if ROWS[i][0] == row:
+	for i in _rows.size():
+		if _rows[i][0] == row:
 			_picked = i
 	_refresh()
 
@@ -77,10 +113,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("cancel"):
 		_close()
 	elif event.is_action_pressed("menu_up"):
-		_picked = posmod(_picked - 1, ROWS.size())
+		_picked = posmod(_picked - 1, _rows.size())
 		_refresh()
 	elif event.is_action_pressed("menu_down"):
-		_picked = posmod(_picked + 1, ROWS.size())
+		_picked = posmod(_picked + 1, _rows.size())
 		_refresh()
 	elif event.is_action_pressed("move_left"):
 		_adjust(-STEP)
@@ -115,21 +151,34 @@ func _close() -> void:
 
 
 func _adjust(amount: float) -> void:
-	var row: StringName = ROWS[_picked][0]
+	var row: StringName = _rows[_picked][0]
 	if BUS_OF.has(row):
 		set_volume(BUS_OF[row], _volumes[BUS_OF[row]] + amount)
 	elif row == &"screen":
 		_toggle_screen()
+	elif row == &"hide":
+		set_hide_ui(not _hide_ui)
 
 
 func _choose() -> void:
-	match ROWS[_picked][0]:
+	match _rows[_picked][0]:
+		&"dev":
+			_open_dev()
 		&"resume":
 			_close()
 		&"screen":
 			_toggle_screen()
+		&"hide":
+			set_hide_ui(not _hide_ui)
 		&"quit":
 			get_tree().quit()
+
+
+func _open_dev() -> void:
+	await _close()
+	var dev := _world.get_node_or_null("VisualDebug") as CanvasLayer
+	if dev:
+		dev.visible = true
 
 
 func _toggle_screen() -> void:
@@ -157,29 +206,35 @@ func _apply_screen() -> void:
 
 func _load() -> void:
 	var file := ConfigFile.new()
-	if file.load(SAVE_PATH) != OK:
+	if file.load(GAME_SETTINGS.path) != OK:
 		return
 	for bus in BUSES:
 		_volumes[bus] = clampf(file.get_value("audio", bus, 1.0), 0.0, 1.0)
 	_fullscreen = file.get_value("video", "fullscreen", false)
+	_hide_ui = file.get_value("ui", "hide", false)
 	if _fullscreen:
 		_apply_screen()
 
 
 func _save() -> void:
 	var file := ConfigFile.new()
+	# What the main menu keeps in the same file stays.
+	file.load(GAME_SETTINGS.path)
 	for bus in BUSES:
 		file.set_value("audio", bus, _volumes[bus])
 	file.set_value("video", "fullscreen", _fullscreen)
-	file.save(SAVE_PATH)
+	file.set_value("ui", "hide", _hide_ui)
+	file.save(GAME_SETTINGS.path)
+	# So the main menu shows the same choices when it opens again.
+	GAME_SETTINGS.values = {}
 
 
 func _build() -> void:
 	_panel = Panel.new()
 	_panel.name = "Panel"
 	_panel.add_theme_stylebox_override("panel", PixelStyle.box("panel", 5))
-	_panel.position = Vector2(123, 56)
-	_panel.size = Vector2(180, 118)
+	_panel.position = Vector2(113, 120 - (_rows.size() * 14 + 48) / 2)
+	_panel.size = Vector2(200, _rows.size() * 14 + 48)
 	_panel.visible = false
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_panel)
@@ -187,29 +242,31 @@ func _build() -> void:
 	heading.text = "PENGATURAN"
 	heading.position = Vector2(9, 5)
 	_panel.add_child(heading)
-	for i in ROWS.size():
+	for i in _rows.size():
 		var label := PixelStyle.text(Label.new())
 		label.position = Vector2(9, 22 + i * 14)
 		_panel.add_child(label)
 		_labels.append(label)
 		var value := PixelStyle.text(Label.new(), Color("a8e0e0"))
-		value.position = Vector2(104, 22 + i * 14)
+		value.position = Vector2(130, 22 + i * 14)
 		_panel.add_child(value)
-		_values[ROWS[i][0]] = value
+		_values[_rows[i][0]] = value
 	var hint := PixelStyle.text(Label.new(), Color("9a93a8"))
 	hint.text = "W/S pilih  A/D atur  E ok"
-	hint.position = Vector2(9, 100)
+	hint.position = Vector2(9, _rows.size() * 14 + 30)
 	_panel.add_child(hint)
 
 
 func _refresh() -> void:
 	if _panel == null:
 		return
-	for i in ROWS.size():
-		var row: StringName = ROWS[i][0]
-		_labels[i].text = ("> " if i == _picked else "  ") + ROWS[i][1]
+	for i in _rows.size():
+		var row: StringName = _rows[i][0]
+		_labels[i].text = ("> " if i == _picked else "  ") + _rows[i][1]
 		_labels[i].add_theme_color_override("font_color", PixelStyle.GOLD if i == _picked else PixelStyle.CREAM)
 		if BUS_OF.has(row):
 			(_values[row] as Label).text = "< %d%% >" % roundi(_volumes[BUS_OF[row]] * 100.0)
 		elif row == &"screen":
 			(_values[row] as Label).text = "< %s >" % ("Ya" if _fullscreen else "Tidak")
+		elif row == &"hide":
+			(_values[row] as Label).text = "< %s >" % ("Ya" if _hide_ui else "Tidak")

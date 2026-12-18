@@ -71,7 +71,7 @@ local function moving(i, count, way, o)
   local swing = math.cos(a)
   local far_x, far_y = 29 + slant(35), 36 + dy
   if o.hold then
-    F.sleeve(g, far_x, far_y, 24 + F.HOLD.reach, F.HOLD.y[i + 1], FAR_SLEEVE, INK, 1, 6.5, 7)
+    F.sleeve(g, far_x, far_y, 24 + F.HOLD.reach + 2, F.HOLD.y[i + 1], FAR_SLEEVE, INK, 1, 6.5, 7, "clasp")
   elseif running then
     F.sleeve(g, far_x, far_y, far_x + 3 + swing * 6, far_y + 6 - swing * 2, FAR_SLEEVE, INK, 1)
   else
@@ -107,7 +107,7 @@ end
 local function taking(x, y, lean)
   local g = F.blank()
   F.copy(g, base, function(_, yy) return yy >= HIP end)
-  F.sleeve(g, 29 + lean, 36, x, y, FAR_SLEEVE, INK, 1, 6.5, 7)
+  F.sleeve(g, 29 + lean, 36, x, y, FAR_SLEEVE, INK, 1, 6.5, 7, "reach")
   F.copy(g, base, function(_, yy) return yy >= NECK and yy < HIP + 2 end, lean)
   F.copy(g, base, function(_, yy) return yy < NECK end, lean)
   face(g, "wide", "open", lean, 0)
@@ -131,6 +131,17 @@ local function pose(o)
   return g
 end
 
+-- Head down over her phone, a thumb going.
+local function typing(o)
+  o.hy = 1
+  local g = pose(o)
+  F.limb(g, 25, 39, 30, 41, 1, C.J, INK)
+  for y = 36, 41 do for x = 31, 34 do F.set(g, x, y, (x == 31 or x == 34 or y == 36 or y == 41) and INK or R.hex("bfe6e0")) end end
+  F.set(g, 30, 41, SKIN); F.set(g, 31, 41, SKIN); F.set(g, 32, 41, SKIN); F.set(g, 31, 42, INK); F.set(g, 32, 42, INK)
+  F.set(g, 32, o.thumb and 40 or 39, SKIN)
+  return g
+end
+
 local walk, run, led = {}, {}, {}
 for i = 0, 11 do
   walk[i + 1] = moving(i, 12, F.WALK, {})
@@ -149,6 +160,7 @@ F.save(OUT, "fillya", {
   { "glasses", 0.3, { pose({ hand = "high" }), pose({ hand = "high", eyes = "shut", hy = 1 }) } },
   { "raih", 0.11, { taking(34, 43, 0), taking(39, 42, 1), taking(42, 41, 1) } },
   { "gandeng", F.RUN_STRIDE / 96 / 12, led },
+  { "ketik", 0.14, { typing({}), typing({ thumb = true }), typing({}), typing({ thumb = true }), typing({}), typing({ eyes = "shut" }) } },
   -- Getting her breath back, hand on her chest.
   { "lega", 0.24, { pose({ hand = true, mouth = "open" }), pose({ dy = 1, hand = true, eyes = "shut", mouth = "open" }), pose({ dy = 2, hand = true, eyes = "shut" }), pose({ dy = 1, hand = true, mouth = "talk" }) } },
   -- Looking twice at him.

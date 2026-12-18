@@ -1,0 +1,68 @@
+{
+ "portal_merah": {
+  "cell": [
+   152,
+   116
+  ],
+  "columns": 10,
+  "frames": 36,
+  "fps": 15,
+  "loop": true,
+  "source": "vfxsmith.com free library (MIT): portal"
+ },
+ "api_arwah": {
+  "cell": [
+   80,
+   124
+  ],
+  "columns": 10,
+  "frames": 45,
+  "fps": 15,
+  "loop": true,
+  "source": "vfxsmith.com free library (MIT): spirit-flame"
+ },
+ "ledakan_merah": {
+  "cell": [
+   208,
+   150
+  ],
+  "columns": 10,
+  "frames": 28,
+  "fps": 15,
+  "loop": false,
+  "source": "vfxsmith.com free library (MIT): mana-burst"
+ },
+ "sinar_surya": {
+  "cell": [
+   128,
+   128
+  ],
+  "columns": 10,
+  "frames": 60,
+  "fps": 15,
+  "loop": true,
+  "source": "vfxsmith.com free library (MIT): sunburst"
+ },
+ "pilar_emas": {
+  "cell": [
+   192,
+   232
+  ],
+  "columns": 10,
+  "frames": 53,
+  "fps": 15,
+  "loop": false,
+  "source": "vfxsmith.com free library (MIT): holy-pillar"
+ },
+ "cahaya_putih": {
+  "cell": [
+   128,
+   128
+  ],
+  "columns": 10,
+  "frames": 60,
+  "fps": 15,
+  "loop": true,
+  "source": "vfxsmith.com free library (MIT): sunburst"
+ }
+}

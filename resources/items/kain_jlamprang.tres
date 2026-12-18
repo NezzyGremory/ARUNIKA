@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Kain Jlamprang"
+description = "Kain batik motif jlamprang, bintang dan lingkaran merah, kuning, putih di atas biru tua. Dari kios batik pesisir di Pasar Arunika."
+icon = 11
+use_line = "Disimpan dulu. Bagus buat hadiah."

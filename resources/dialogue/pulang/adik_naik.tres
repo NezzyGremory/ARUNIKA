@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = PackedStringArray("adik | | Mas Raka! Mas! Ayo antar aku ke pasar!", "raka | | Pasar? Sekarang? Sudah sore, lho.", "adik | | Justru itu! Nanti keburu tutup. Aku mau beli baju batik buat hari Senin.", "raka | | Baju batik? Bukannya punyamu masih ada?", "adik | | Sudah sempit! Hari Senin semua murid pakai batik. Aku mau yang bagus. Batik Arunika!", "raka | | Ya ampun. Kenapa baru bilang sekarang?", "adik | happy | Lupa! Ayo, Mas. Ibu sudah izinkan. Kita jalan kaki saja, ya?", "raka | | Jalan kaki? Pasar itu lumayan jauh. Lewat kampus, terus jalan sawah.", "adik | | Aku mau lihat sawah sama sungai! Naik sepeda terus, kakiku jadi manja.", "raka | | Ya sudah. Pamit sama Ibu dulu, terus kita berangkat.", "adik | happy | Horeee!")

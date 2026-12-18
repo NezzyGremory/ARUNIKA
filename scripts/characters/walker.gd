@@ -35,7 +35,9 @@ func _physics_process(delta: float) -> void:
 	# The route goes on out of sight; only the drawing rests.
 	var seen := camera == null \
 			or absf(global_position.x - camera.get_screen_center_position().x) < ACTIVE_DISTANCE
-	_sprite.speed_scale = 1.0 if seen else 0.0
+	# Their feet keep time with how fast they go.
+	var stride := clampf(pace / 24.0, 0.7, 1.5) if is_walking() and not rides else 1.0
+	_sprite.speed_scale = stride if seen else 0.0
 	if _talking:
 		return
 	if seen:
@@ -47,11 +49,18 @@ func _physics_process(delta: float) -> void:
 			_carry_on()
 		return
 	var goal: float = stops[_next][0]
-	position.x = move_toward(position.x, goal, pace * delta)
 	if rides and seen:
 		_mind_raka(delta, goal)
 	if position.x == goal:
 		_arrive(camera)
+
+
+## The walking itself is done per drawn frame, which is what keeps it even; there is no
+## physics in it. Whoever stops their physics stops this too.
+func _process(delta: float) -> void:
+	if stops.is_empty() or _talking or _left > 0.0 or not is_physics_processing():
+		return
+	position.x = move_toward(position.x, float(stops[_next][0]), pace * delta)
 
 
 func _arrive(camera: Camera2D) -> void:

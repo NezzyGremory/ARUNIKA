@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = PackedStringArray("ibu | | Raka, kuliahmu piye? Wis tekan skripsi durung?", "raka | | Belum, Bu. Masih semester ini. Tapi lagi nyiapin data buat tugas akhir.", "ibu | | Data opo meneh, Le? Ojo kakehan mikir. Mangan sik.", "raka | | Iya, Bu. Cuma ngolah angka, kok. Nanti hasilnya jadi grafik.", "adik | | Mas, aku mau ikut lihat grafiknya! Yang warna-warni itu?", "raka | | Boleh, tapi jangan dipencet-pencet. Terakhir kamu menutup programnya.", "adik | happy | Hehe. Nggak sengaja.", "ibu | | Bapak tadi telepon. Titip salam buat kamu.", "raka | | Salam balik, Bu. Nanti malam tak telepon.", "adik | | Bu, tempenya enak. Tambah satu lagi boleh?", "ibu | | Boleh. Tapi nasinya dihabiskan dulu. Jangan disisakan satu butir pun, nanti nasinya nangis.", "adik | | Nasi kok nangis. Mas, bener nggak sih?", "raka | | Kata Ibu begitu, ya begitu. Pokoknya habiskan.", "pause | 0.5", "ibu | | Raka, tambah sayurnya. Kamu itu kurus, kayak habis ujian terus.", "raka | | Iya, Bu. Enak banget sayur asemnya. Asemnya pas.", "adik | happy | Ibu paling jago masak! Mas Raka juga bilang begitu!", "ibu | happy | Sing penting kalian mangan sing akeh. Ibu wis seneng.")

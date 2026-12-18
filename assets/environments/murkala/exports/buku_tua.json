@@ -1,0 +1,29 @@
+{ "frames": [
+   {
+    "filename": "buku_tua.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 420, "h": 729 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 420, "h": 729 },
+    "sourceSize": { "w": 420, "h": 729 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.14-beta1-x64",
+  "image": "buku_tua.png",
+  "format": "RGBA8888",
+  "size": { "w": 420, "h": 729 },
+  "scale": "1",
+  "slices": [
+   { "name": "buku_buluk", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 0, "w": 408, "h": 228 } }] },
+   { "name": "kertas_kiri", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 229, "w": 191, "h": 204 } }] },
+   { "name": "kertas_kanan", "keys": [{ "frame": 0, "bounds": {"x": 192, "y": 229, "w": 191, "h": 204 } }] },
+   { "name": "plat_murkala", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 434, "w": 156, "h": 186 } }] },
+   { "name": "foto_mbah", "keys": [{ "frame": 0, "bounds": {"x": 157, "y": 434, "w": 92, "h": 116 } }] },
+   { "name": "plat_timbangan", "keys": [{ "frame": 0, "bounds": {"x": 250, "y": 434, "w": 156, "h": 108 } }] },
+   { "name": "plat_desa", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 621, "w": 156, "h": 108 } }] }
+  ]
+ }
+}

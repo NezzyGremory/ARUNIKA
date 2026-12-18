@@ -1,0 +1,49 @@
+{ "frames": [
+   {
+    "filename": "peluk 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 72, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 72, "h": 64 },
+    "sourceSize": { "w": 72, "h": 64 },
+    "duration": 550
+   },
+   {
+    "filename": "peluk 1.aseprite",
+    "frame": { "x": 72, "y": 0, "w": 72, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 72, "h": 64 },
+    "sourceSize": { "w": 72, "h": 64 },
+    "duration": 350
+   },
+   {
+    "filename": "peluk 2.aseprite",
+    "frame": { "x": 144, "y": 0, "w": 72, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 72, "h": 64 },
+    "sourceSize": { "w": 72, "h": 64 },
+    "duration": 500
+   },
+   {
+    "filename": "peluk 3.aseprite",
+    "frame": { "x": 216, "y": 0, "w": 72, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 72, "h": 64 },
+    "sourceSize": { "w": 72, "h": 64 },
+    "duration": 700
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.14-beta1-x64",
+  "image": "peluk.png",
+  "format": "RGBA8888",
+  "size": { "w": 288, "h": 64 },
+  "scale": "1",
+  "slices": [
+  ]
+ }
+}

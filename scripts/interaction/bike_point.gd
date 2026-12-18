@@ -23,7 +23,7 @@ func _process(_delta: float) -> void:
 	var hour := int(world.get_node("WorldTime").call("hour"))
 	enabled = hour >= FROM and hour < UNTIL and not world.call("has_flag", &"took_sister") \
 			and not world.call("has_flag", &"riding")
-	(get_node(bicycle) as CanvasItem).visible = not world.call("has_flag", &"riding") and not world.call("has_flag", &"bike_at_school")
+	(get_node(bicycle) as CanvasItem).visible = not world.call("has_flag", &"riding") and not world.call("has_flag", &"riding_home") and not world.call("has_flag", &"bike_at_school")
 
 
 func _leave(_visitor: Node2D) -> void:

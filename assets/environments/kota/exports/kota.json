@@ -1,0 +1,54 @@
+{ "frames": [
+   {
+    "filename": "kota.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 1100, "h": 1493 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 1100, "h": 1493 },
+    "sourceSize": { "w": 1100, "h": 1493 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.14-beta1-x64",
+  "image": "kota.png",
+  "format": "RGBA8888",
+  "size": { "w": 1100, "h": 1493 },
+  "scale": "1",
+  "slices": [
+   { "name": "langit", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 0, "w": 512, "h": 240 } }] },
+   { "name": "jauh", "keys": [{ "frame": 0, "bounds": {"x": 513, "y": 0, "w": 512, "h": 240 } }] },
+   { "name": "jauh_nyala", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 241, "w": 512, "h": 240 } }] },
+   { "name": "tengah", "keys": [{ "frame": 0, "bounds": {"x": 513, "y": 241, "w": 512, "h": 240 } }] },
+   { "name": "tengah_nyala", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 482, "w": 512, "h": 240 } }] },
+   { "name": "lorong_muka", "keys": [{ "frame": 0, "bounds": {"x": 513, "y": 482, "w": 176, "h": 190 } }] },
+   { "name": "lorong_muka_nyala", "keys": [{ "frame": 0, "bounds": {"x": 690, "y": 482, "w": 176, "h": 190 } }] },
+   { "name": "lorong_tengah", "keys": [{ "frame": 0, "bounds": {"x": 867, "y": 482, "w": 150, "h": 190 } }] },
+   { "name": "lorong_tengah_nyala", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 723, "w": 150, "h": 190 } }] },
+   { "name": "lorong_dalam", "keys": [{ "frame": 0, "bounds": {"x": 151, "y": 723, "w": 130, "h": 190 } }] },
+   { "name": "lorong_dalam_nyala", "keys": [{ "frame": 0, "bounds": {"x": 282, "y": 723, "w": 130, "h": 190 } }] },
+   { "name": "tiang_listrik", "keys": [{ "frame": 0, "bounds": {"x": 413, "y": 723, "w": 64, "h": 190 } }] },
+   { "name": "ruko_a", "keys": [{ "frame": 0, "bounds": {"x": 478, "y": 723, "w": 232, "h": 184 } }] },
+   { "name": "ruko_a_nyala", "keys": [{ "frame": 0, "bounds": {"x": 711, "y": 723, "w": 232, "h": 184 } }] },
+   { "name": "ruko_b", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 914, "w": 232, "h": 184 } }] },
+   { "name": "ruko_b_nyala", "keys": [{ "frame": 0, "bounds": {"x": 233, "y": 914, "w": 232, "h": 184 } }] },
+   { "name": "kafe_senja", "keys": [{ "frame": 0, "bounds": {"x": 466, "y": 914, "w": 216, "h": 184 } }] },
+   { "name": "kafe_senja_nyala", "keys": [{ "frame": 0, "bounds": {"x": 683, "y": 914, "w": 216, "h": 184 } }] },
+   { "name": "grafiti", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 1099, "w": 248, "h": 184 } }] },
+   { "name": "grafiti_nyala", "keys": [{ "frame": 0, "bounds": {"x": 249, "y": 1099, "w": 248, "h": 184 } }] },
+   { "name": "minimarket", "keys": [{ "frame": 0, "bounds": {"x": 498, "y": 1099, "w": 284, "h": 172 } }] },
+   { "name": "minimarket_nyala", "keys": [{ "frame": 0, "bounds": {"x": 783, "y": 1099, "w": 284, "h": 172 } }] },
+   { "name": "kafe_nyala", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 1284, "w": 264, "h": 168 } }] },
+   { "name": "lampu_jalan", "keys": [{ "frame": 0, "bounds": {"x": 265, "y": 1284, "w": 40, "h": 156 } }] },
+   { "name": "lampu_jalan_nyala", "keys": [{ "frame": 0, "bounds": {"x": 306, "y": 1284, "w": 40, "h": 156 } }] },
+   { "name": "tangga", "keys": [{ "frame": 0, "bounds": {"x": 347, "y": 1284, "w": 34, "h": 98 } }] },
+   { "name": "jalan", "keys": [{ "frame": 0, "bounds": {"x": 382, "y": 1284, "w": 512, "h": 48 } }] },
+   { "name": "untai", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 1453, "w": 256, "h": 40 } }] },
+   { "name": "untai_nyala", "keys": [{ "frame": 0, "bounds": {"x": 257, "y": 1453, "w": 256, "h": 40 } }] },
+   { "name": "tong", "keys": [{ "frame": 0, "bounds": {"x": 514, "y": 1453, "w": 46, "h": 36 } }] },
+   { "name": "bangku", "keys": [{ "frame": 0, "bounds": {"x": 561, "y": 1453, "w": 58, "h": 32 } }] },
+   { "name": "mangkuk", "keys": [{ "frame": 0, "bounds": {"x": 620, "y": 1453, "w": 16, "h": 8 } }] }
+  ]
+ }
+}

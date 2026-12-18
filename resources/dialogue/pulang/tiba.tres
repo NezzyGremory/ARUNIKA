@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = PackedStringArray("ibu | | Wis tekan? Pas tenan. Ibu lagi nata mangan awan. Cuci tangan dulu, ya.", "adik | happy | Wah, sayur asem! Ada tempe goreng juga, Bu!", "ibu | | Iya. Sambalnya sedikit saja buat Adik. Kemarin sampai merah mukanya.", "adik | | Ora, Bu! Aku wis kuat pedes!", "raka | | Kuat pedas dari mana. Kemarin minum air sampai tiga gelas.", "adik | | Ih, Mas Raka!", "ibu | happy | Wis, wis. Ayo, kabeh lungguh. Ibu ambilkan nasinya.")

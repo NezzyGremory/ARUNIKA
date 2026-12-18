@@ -13,6 +13,8 @@ uniform float wave : hint_range(0.0, 6.0) = 1.5;
 uniform float speed = 1.0;
 // Share of the surface covered by glints.
 uniform float glints : hint_range(0.0, 1.0) = 0.25;
+// 0 leaves the glints drifting both ways, 1 sends every row the same way, as a current does.
+uniform float flow : hint_range(0.0, 1.0) = 0.0;
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453);
@@ -28,7 +30,7 @@ void fragment() {
 	// Glints: dashes that get longer and sparser towards the viewer.
 	float row = floor(pixel.y / 2.0);
 	float dash = 5.0 + row * 0.6;
-	float drift = pixel.x + time * (3.0 + hash(vec2(row, 1.0)) * 5.0) * (mod(row, 2.0) * 2.0 - 1.0);
+	float drift = pixel.x + time * (3.0 + hash(vec2(row, 1.0)) * 5.0) * mix(mod(row, 2.0) * 2.0 - 1.0, -1.0, flow);
 	float chance = hash(vec2(floor(drift / dash), row));
 	float blink = step(0.2, sin(time * (0.7 + chance) + chance * 40.0));
 	float lit = step(chance, glints * (1.0 - depth * 0.7)) * blink * step(mod(pixel.y, 2.0), 0.5);

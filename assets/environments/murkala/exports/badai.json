@@ -1,0 +1,32 @@
+{ "frames": [
+   {
+    "filename": "badai.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 1030, "h": 411 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 1030, "h": 411 },
+    "sourceSize": { "w": 1030, "h": 411 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.14-beta1-x64",
+  "image": "badai.png",
+  "format": "RGBA8888",
+  "size": { "w": 1030, "h": 411 },
+  "scale": "1",
+  "slices": [
+   { "name": "langit", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 0, "w": 512, "h": 240 } }] },
+   { "name": "awan", "keys": [{ "frame": 0, "bounds": {"x": 513, "y": 0, "w": 512, "h": 240 } }] },
+   { "name": "petir_0", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 241, "w": 96, "h": 170 } }] },
+   { "name": "petir_1", "keys": [{ "frame": 0, "bounds": {"x": 97, "y": 241, "w": 96, "h": 170 } }] },
+   { "name": "petir_2", "keys": [{ "frame": 0, "bounds": {"x": 194, "y": 241, "w": 96, "h": 170 } }] },
+   { "name": "cipratan_0", "keys": [{ "frame": 0, "bounds": {"x": 291, "y": 241, "w": 22, "h": 14 } }] },
+   { "name": "cipratan_1", "keys": [{ "frame": 0, "bounds": {"x": 314, "y": 241, "w": 22, "h": 14 } }] },
+   { "name": "cipratan_2", "keys": [{ "frame": 0, "bounds": {"x": 337, "y": 241, "w": 22, "h": 14 } }] },
+   { "name": "cipratan_3", "keys": [{ "frame": 0, "bounds": {"x": 360, "y": 241, "w": 22, "h": 14 } }] },
+   { "name": "cipratan_4", "keys": [{ "frame": 0, "bounds": {"x": 383, "y": 241, "w": 22, "h": 14 } }] }
+  ]
+ }
+}

@@ -158,18 +158,57 @@ function F.stride_leg(g, way, phase, hx, hy, style, far)
   F.tubes(g, { { hx, hy, kx, ky, t, t - 0.3, c }, { kx, ky, fx, fy - 1, t - 0.3, t - 0.4, c } }, style.ink)
 end
 
--- A sleeved arm, shoulder to fingers. style: {light, mid, dark}, cuff, skin {light, mid, dark}
-function F.sleeve(g, sx, sy, hx, hy, style, ink, bend, upper, lower)
+-- Hands, seen from the side with the tip at the right: W glint, L light, M mid, D dark, k ink, rows from the
+-- thumb down. "reach" is held out, open, thumb up; "clasp" closes round another's hand.
+local HANDS = {
+  reach = { rows = { "..LL.", ".LLLL", "LLLLk", "MMMM.", ".DDD." }, top = 2 },
+  clasp = { rows = { ".LLL", "LLLL", "MMkM", ".DDD" }, top = 1 },
+}
+
+-- Draws a hand whose fingertips are at hx, hy, on the end of an arm pointing along ux, uy.
+-- Only where nothing is drawn yet does the outline go, so the sleeve keeps its own.
+function F.hand(g, hx, hy, ux, uy, skin, ink, kind)
+  local hand = HANDS[kind]
+  local width, sgn = #hand.rows[1], ux < 0 and -1 or 1
+  local slope = math.abs(ux) > 0.2 and uy / math.abs(ux) or 0
+  local cells = {}
+  for j, row in ipairs(hand.rows) do
+    for i = 1, width do
+      local k = row:sub(i, i)
+      if k ~= "." then
+        local back = width - i
+        local x = hx - sgn * back
+        local y = hy + (j - 1 - hand.top) - math.floor(slope * back * sgn + 0.5)
+        cells[#cells + 1] = { x, y, k == "k" and ink or (k == "W" and skin[1] or (k == "L" and skin[1] or (k == "M" and skin[2] or skin[3]))) }
+      end
+    end
+  end
+  local filled = {}
+  for _, c in ipairs(cells) do filled[c[2] * F.W + c[1]] = true end
+  for _, c in ipairs(cells) do
+    for dy = -1, 1 do for dx = -1, 1 do
+      local x, y = c[1] + dx, c[2] + dy
+      if not filled[y * F.W + x] and not F.get(g, x, y) then F.set(g, x, y, ink) end
+    end end
+  end
+  for _, c in ipairs(cells) do F.set(g, c[1], c[2], c[3]) end
+end
+
+-- A sleeved arm, shoulder to fingers. style: {light, mid, dark}, cuff, skin {light, mid, dark}.
+-- grip: nil for the small closed hand of a swinging arm, or a HANDS kind for a drawn one.
+function F.sleeve(g, sx, sy, hx, hy, style, ink, bend, upper, lower, grip)
   local ex, ey = F.joint(sx, sy, hx, hy, upper or 6, lower or 6.5, bend or 1)
   local d = math.max(1, math.sqrt((hx - ex) ^ 2 + (hy - ey) ^ 2))
   local ux, uy = (hx - ex) / d, (hy - ey) / d
   local wx, wy = hx - ux * 2.6, hy - uy * 2.6
+  if grip then wx, wy = hx - ux * 3.4, hy - uy * 3.4 end
   F.tubes(g, {
     { wx, wy, hx, hy, 1.0, 1.1, style.skin },
     { sx, sy, ex, ey, 1.9, 1.6, style }, { ex, ey, wx - ux * 0.6, wy - uy * 0.6, 1.6, 1.4, style },
   }, ink)
   if style.cuff then F.tubes(g, { { wx - ux, wy - uy, wx - ux * 0.5, wy - uy * 0.5, 1.2, 1.2, { style.cuff, style.cuff, style.cuff } } }, ink) end
-  F.tubes(g, { { hx - ux * 0.6, hy - uy * 0.6, hx, hy, 1.0, 1.1, style.skin } }, style.skin[2])
+  if grip then F.hand(g, round(hx), round(hy), ux, uy, style.skin, ink, grip)
+  else F.tubes(g, { { hx - ux * 0.6, hy - uy * 0.6, hx, hy, 1.0, 1.1, style.skin } }, style.skin[2]) end
 end
 
 -- Two people running hand in hand share these twelve frames: how high the clasped hands

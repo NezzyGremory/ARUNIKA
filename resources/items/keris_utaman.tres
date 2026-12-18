@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Keris Urtaman Ketip"
+description = "Keris pusaka legenda dari Pekalongan, titipan Mbah Surya. Satu-satunya yang bisa mengakhiri Murkala."
+icon = 12
+use_line = "Belum waktunya dicabut. Ini buat Murkala."

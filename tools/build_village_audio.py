@@ -240,7 +240,33 @@ def school_music():
     save("music_sekolah", reverb(track, seconds=1.6, wet=0.28, seed=8), 0.6)
 
 
+def syahdu():
+    """"Fajar": an original, very calm piece for the morning call: sparse felt piano over slow strings."""
+    from build_audio import piano
+    beat = 60 / 48
+    # Am - F - C - G, one chord a bar, four beats a bar; two rounds.
+    bars = [(-24, (0, 3, 7)), (-28, (0, 4, 7)), (-33, (0, 4, 7)), (-26, (0, 4, 7))] * 2
+    # Absolute pitches, A minor pentatonic (A C D E G), so they sit over every bar.
+    melody = [(0, 12, 3), (3, 10, 1), (4, 7, 3), (8, 10, 2), (10, 12, 2), (12, 7, 4), (16, 5, 3), (19, 7, 1),
+              (20, 10, 3), (24, 12, 2), (26, 15, 2), (28, 12, 4)]
+    length = int(len(bars) * 4 * beat * RATE)
+    track = np.zeros(length)
+    for bar, (root, chord) in enumerate(bars):
+        for third in chord:
+            add(track, pad(note(root + third), 4.4 * beat), bar * 4 * beat, 0.05)
+        for i, third in enumerate(chord + (12,)):
+            add(track, piano(note(root + third + 12), 3.0, 0.55), (bar * 4 + i) * beat, 0.11)
+    for when, semitone, beats in melody:
+        add(track, piano(note(semitone), 3.6 + beats * 0.4), when * beat, 0.2)
+    save("music_syahdu", reverb(track, seconds=3.2, wet=0.5, seed=11), 0.55)
+
+
 if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["syahdu"]:
+        kit.OUT.mkdir(parents=True, exist_ok=True)
+        syahdu()
+        raise SystemExit
     kit.OUT.mkdir(parents=True, exist_ok=True)
     night()
     frying()

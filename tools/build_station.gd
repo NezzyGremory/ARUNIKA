@@ -555,15 +555,10 @@ func _wet_ground(root: Node) -> void:
 		puddle.visible = false
 
 
-## Lamp pools, bulbs on a wire, lit windows, steam and pigeons.
+## Bulbs on a wire, lit windows, steam and pigeons. The pools of light under the lamps are
+## the lamps' own light now (local_light.gd), not painted discs.
 func _details(root: Node) -> void:
-	var pools := _node(Node2D.new(), "LightPools", root) as Node2D
 	var number := 0
-	for spec: Array in SCENERY:
-		if spec[0] == "lamp":
-			number += 1
-			var pool := _glow(pools, "Pool%d" % number, Vector2(spec[1], FLOOR + 3.0), 36, Color(1.0, 0.8, 0.45, 0.08))
-			pool.scale = Vector2(1.0, 0.2)
 
 	var strings := _node(Node2D.new(), "StringLights", root) as Node2D
 	strings.z_index = -4
@@ -598,6 +593,11 @@ func _details(root: Node) -> void:
 		light.texture_scale = spec[2] / 64.0
 		light.set("strength", spec[3])
 		light.set("flickers", spec[0] == OLD_LAMP)
+		if String(spec[0]).begins_with("Lamp"):
+			light.set("shaft", 0.5)
+			light.set("glow", 0.3)
+			light.set("shaft_length", FLOOR + 2.0 - float(spec[1].y))
+			light.set("shaft_width", float(spec[2]) * 0.8)
 
 	_smoke(root, "Steam", Vector2(944, 162))
 	_smoke(root, "Steam2", Vector2(866, 150))
@@ -612,6 +612,7 @@ func _details(root: Node) -> void:
 		pigeon.sprite_frames = frames
 		pigeon.position = Vector2(x, FLOOR - 4)
 		pigeon.set_script(load("res://scripts/world/pigeon.gd"))
+	_dust(root)
 
 
 func _look(row: int) -> SpriteFrames:

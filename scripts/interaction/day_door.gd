@@ -16,5 +16,8 @@ func _day() -> bool:
 	var world := get_tree().get_first_node_in_group(&"world")
 	if world == null:
 		return false
+	# With nothing left to do, no way is shut for the night.
+	if world.call("has_flag", &"jelajah"):
+		return true
 	var hour := int(world.get_node("WorldTime").call("hour"))
 	return hour >= 6 and hour < 18

@@ -9,6 +9,8 @@ extends Room
 @export var arrive_at: float = -1.0
 ## Title and detail of the mission card shown on the first visit. Empty to leave it as it is.
 @export var mission: PackedStringArray = []
+## How close the camera stands here. Above 1 for small rooms.
+@export var camera_zoom: float = 1.0
 
 
 ## The position of the named marker under SpawnPoints, or of the first one.

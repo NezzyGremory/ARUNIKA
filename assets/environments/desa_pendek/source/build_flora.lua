@@ -35,38 +35,41 @@ KIT = function(k)
     end
   end
 
-  local function trunk(x, base, top, wide)
-    local bark, dark, light = hex("7a5236"), hex("4c3224"), hex("a8784c")
-    for y = top, base do
-      local half = wide // 2 + (y > base - 6 and (y - base + 6) // 2 or 0)
-      rect(x - half, y, half * 2 + 1, 1, bark); px(x - half, y, INK); px(x + half, y, INK); px(x - half + 1, y, light); px(x + half - 1, y, dark)
-      if (y * 5) % 13 == 0 then line(x - 1, y, x + 1, y + 2, dark) end
-    end
-    line(x, top + 8, x - 12, top - 8, dark); line(x + 1, top + 8, x - 11, top - 8, bark)
-    line(x, top + 4, x + 13, top - 10, dark); line(x - 1, top + 4, x + 12, top - 10, bark)
-  end
-
-  local function fruit_tree(cx, s, list, fruit)
-    for _, c in ipairs(list) do clump(cx + c[1], c[2], c[3], s) end
-    if fruit then
-      for i = 1, 26 do
-        local c = list[rnd(#list) + 1]
-        fruit(cx + c[1] - c[3] + 3 + rnd(c[3] * 2 - 6), c[2] - 2 + rnd(c[3] - 2))
-      end
-    end
-  end
+  -- The fruit trees grow from the same leaf brushes as every other tree in the game.
+  local daun = dofile(app.fs.joinPath(DIR, "../../shared/source/daun.lua"))
+  local function flat(x) return math.floor(x + 0.5) end
+  local function brushes() return daun({ px = function(x, y, c) px(flat(x), flat(y), hex(c)) end }, rnd) end
+  local DAUN_MANGGA = { "16282c", "1f3a30", "2f5a34", "43753c", "5f9848", "8cbc58", "c0d878" }
+  local DAUN_RAMBUTAN = { "15262e", "203830", "2c5040", "3c6c48", "568c50", "7cac5c", "b0cc78" }
 
   local function mango()
-    trunk(56, 191, 132, 11)
-    fruit_tree(56, shades(MANGO), { { -30, 126, 17 }, { 30, 124, 18 }, { -16, 104, 20 }, { 18, 100, 21 }, { 0, 82, 19 }, { -34, 104, 13 }, { 36, 102, 13 }, { 0, 120, 20 } },
-      function(x, y) line(x, y - 2, x, y, hex("4c3224")); rect(x - 1, y, 3, 4, hex("c8c850")); px(x - 1, y, hex("e8e070")); px(x + 1, y + 3, hex("8a9a3a")) end)
+    local D = brushes()
+    D.tajuk({ { 30, 112, 24, 20, -0.5 }, { 84, 110, 24, 21, -0.6 }, { 57, 92, 32, 26, -0.4 } }, DAUN_MANGGA, -0.35)
+    D.dahan(57, 191, 55, 124, 7, 5, -2); D.akar(57, 190, 7)
+    D.dahan(55, 142, 28, 108, 4, 1.4, 2); D.dahan(56, 138, 88, 106, 4, 1.4, -2); D.dahan(55, 128, 60, 84, 3.6, 1.2, 2)
+    for _, k in ipairs({ { 52, 166 }, { 60, 152 }, { 55, 178 } }) do rect(k[1], k[2], 3, 2, hex("3a2a2c")); px(k[1], k[2] + 2, hex("a8784c")) end
+    local lobes = { { 23, 114, 19, 14 }, { 91, 112, 20, 15 }, { 32, 94, 21, 16 }, { 82, 92, 22, 16 }, { 56, 112, 22, 13, -0.1 }, { 57, 78, 25, 16, 0.3 }, { 57, 128, 14, 7, -0.4 } }
+    D.tajuk(lobes, DAUN_MANGGA)
+    -- Mangoes on their long stalks, mostly under the skirts of the crown.
+    for _, f in ipairs({ { 14, 124 }, { 21, 121 }, { 29, 126 }, { 40, 120 }, { 47, 127 }, { 64, 124 }, { 71, 119 }, { 84, 125 }, { 92, 122 }, { 101, 124 }, { 34, 106 }, { 76, 104 }, { 55, 108 }, { 94, 104 }, { 18, 108 } }) do
+      local x, y = f[1], f[2]
+      line(x, y - 4, x, y, hex("4c3224")); rect(x - 1, y, 4, 5, hex("2f5a34")); rect(x - 1, y, 3, 4, hex("d0b848")); px(x - 1, y, hex("f0e080")); px(x - 1, y + 1, hex("e8d060")); px(x + 1, y + 3, hex("c87c40")); px(x + 1, y, hex("a8a840"))
+    end
   end
 
   local function rambutan()
-    trunk(42, 191, 142, 9)
-    fruit_tree(42, shades(RAMBUTAN), { { -20, 138, 14 }, { 20, 136, 14 }, { -10, 118, 17 }, { 13, 114, 16 }, { 0, 100, 14 }, { 0, 134, 16 } },
-      function(x, y) for q = 0, 2 do local fx, fy = x + q * 2 - 2, y + (q % 2) * 2
-        rect(fx, fy, 2, 2, hex("c8383c")); px(fx, fy, hex("f07058")); px(fx - 1, fy + 1, hex("8a2430")); px(fx + 2, fy, hex("e8905c")) end end)
+    local D = brushes()
+    D.tajuk({ { 24, 126, 18, 16, -0.5 }, { 62, 124, 18, 17, -0.6 }, { 43, 108, 25, 21, -0.4 } }, DAUN_RAMBUTAN, -0.35)
+    D.dahan(43, 191, 41, 134, 5, 3.6, 2); D.akar(43, 190, 5)
+    D.dahan(41, 150, 22, 124, 2.8, 1, 2); D.dahan(42, 146, 64, 122, 2.8, 1, -2); D.dahan(42, 138, 44, 100, 2.6, 1, 0)
+    D.tajuk({ { 19, 128, 15, 11 }, { 66, 126, 16, 12 }, { 27, 110, 17, 13 }, { 60, 108, 17, 13 }, { 42, 126, 17, 10, -0.1 }, { 43, 94, 19, 13, 0.3 }, { 42, 139, 11, 5, -0.4 } }, DAUN_RAMBUTAN)
+    -- Bunches: a dark heart, red fruit, hair at the edges.
+    for _, f in ipairs({ { 12, 134 }, { 24, 131 }, { 36, 135 }, { 51, 132 }, { 63, 135 }, { 73, 131 }, { 22, 116 }, { 60, 115 }, { 42, 112 }, { 34, 100 }, { 53, 99 } }) do
+      for q = 0, 4 do
+        local x, y = f[1] + (q % 3) * 3 - 3, f[2] + (q // 3) * 3 + q % 2
+        rect(x, y, 3, 3, hex("8a2430")); rect(x, y, 2, 2, hex("d03c3c")); px(x, y, hex("f88868")); px(x - 1, y + 1, hex("e8905c")); px(x + 1, y + 3, hex("c85048"))
+      end
+    end
   end
 
   local function coconut()

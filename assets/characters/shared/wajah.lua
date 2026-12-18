@@ -2,7 +2,7 @@
 -- By the number each face has had from the start: what is particular to it.
 local GREY, DARK = "d8d4cc", "3a3444"
 local WAJAH = {
-  { jenggot = "6a5048" }, { lashes = true }, { mouth = "tawa" }, { lashes = true }, { lashes = true, eyes = "senang", mouth = "tawa" },
+  { jenggot = "6a5048" }, { lashes = true }, { mouth = "tawa" }, { lashes = true, kacamata = "7a4a3c" }, { lashes = true, eyes = "senang", mouth = "tawa" },
   { }, { kacamata = "5a5560", kumis = GREY, alis = GREY, keriput = true }, {}, { kumis = DARK, keriput = true }, { mouth = "buka" },
   { lashes = true, mouth = "tawa" }, { eyes = "kedip", keriput = true }, { mouth = "tawa" }, { kacamata = "3a3444" }, { jenggot = "5a4440" },
   { lashes = true, eyes = "senang", mouth = "tawa" }, { kumis = DARK, jenggot = "5a4440" }, {}, { kumis = GREY, alis = GREY, jenggot = GREY, keriput = true },

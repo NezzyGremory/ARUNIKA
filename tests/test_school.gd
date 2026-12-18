@@ -61,6 +61,14 @@ func _check(condition: bool, label: String) -> void:
 func _frames(count: int) -> void:
 	for i in count:
 		await physics_frame
+		await _loaded()
+
+
+## The next area is read from disk behind a black screen. That takes as long as the disk needs,
+## while frames without a window fly by, so they do not count as time that has passed.
+func _loaded() -> void:
+	while is_instance_valid(_game) and bool(_game.get("is_transitioning")) and (_game.get_node("Fade/Black") as ColorRect).color.a >= 1.0:
+		await process_frame
 
 
 func _start(area: String, hour: int) -> Node2D:
@@ -92,6 +100,7 @@ func _until(condition: Callable, seconds: float) -> bool:
 		if condition.call():
 			return true
 		await physics_frame
+		await _loaded()
 	return false
 
 
@@ -383,6 +392,16 @@ func test_street_details() -> bool:
 	await _start(SCHOOL, 7)
 	for thing: String in ["Scenery/rambu_hati", "Scenery/banner_bully", "Scenery/bangku", "Scenery/tong_sampah", "Decals/zebra", "Decals/genangan1", "Decals/rumput1"]:
 		_check(_node("Area/" + thing) != null, "there is a %s" % thing.get_file())
+	var flag := _node("Area/Scenery/Bendera") as AnimatedSprite2D
+	_check(flag != null and flag.is_playing() and flag.sprite_frames.get_frame_count(&"default") == 12, "the flag waves")
+	var shapes := {}
+	var sheet := (flag.sprite_frames.get_frame_texture(&"default", 0) as AtlasTexture).atlas.get_image()
+	for i in 12:
+		shapes[sheet.get_region(Rect2i(i * 54, 0, 54, 42)).get_data()] = true
+	_check(shapes.size() == 12, "and no two of its frames are the same")
+	var cafe := _node("Area/Scenery/kafe") as Sprite2D
+	for who: String in ["Barista", "Ngopi1", "Ngopi2"]:
+		_check(absf((_node("Area/NPCs/" + who) as Node2D).position.x - cafe.global_position.x) < 130.0, "%s is at the coffee house" % who)
 	_check(_node("Area/Cats") != null and _node("Area/Cats").get_child_count() >= 3, "cats about")
 	_check(_node("Area/Interactables/PetCat") != null, "one can be stroked")
 	var chatter := _node("Area/Chatter")

@@ -519,7 +519,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
     "sourceSize": { "w": 48, "h": 64 },
-    "duration": 240
+    "duration": 140
    },
    {
     "filename": "fillya 58.aseprite",
@@ -528,7 +528,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
     "sourceSize": { "w": 48, "h": 64 },
-    "duration": 240
+    "duration": 140
    },
    {
     "filename": "fillya 59.aseprite",
@@ -537,7 +537,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
     "sourceSize": { "w": 48, "h": 64 },
-    "duration": 240
+    "duration": 140
    },
    {
     "filename": "fillya 60.aseprite",
@@ -546,7 +546,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
     "sourceSize": { "w": 48, "h": 64 },
-    "duration": 240
+    "duration": 140
    },
    {
     "filename": "fillya 61.aseprite",
@@ -555,7 +555,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
     "sourceSize": { "w": 48, "h": 64 },
-    "duration": 340
+    "duration": 140
    },
    {
     "filename": "fillya 62.aseprite",
@@ -564,7 +564,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
     "sourceSize": { "w": 48, "h": 64 },
-    "duration": 340
+    "duration": 140
    },
    {
     "filename": "fillya 63.aseprite",
@@ -573,7 +573,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
     "sourceSize": { "w": 48, "h": 64 },
-    "duration": 340
+    "duration": 240
    },
    {
     "filename": "fillya 64.aseprite",
@@ -582,7 +582,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
     "sourceSize": { "w": 48, "h": 64 },
-    "duration": 340
+    "duration": 240
    },
    {
     "filename": "fillya 65.aseprite",
@@ -591,7 +591,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
     "sourceSize": { "w": 48, "h": 64 },
-    "duration": 300
+    "duration": 240
    },
    {
     "filename": "fillya 66.aseprite",
@@ -600,7 +600,7 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
     "sourceSize": { "w": 48, "h": 64 },
-    "duration": 300
+    "duration": 240
    },
    {
     "filename": "fillya 67.aseprite",
@@ -609,11 +609,65 @@
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
     "sourceSize": { "w": 48, "h": 64 },
-    "duration": 300
+    "duration": 340
    },
    {
     "filename": "fillya 68.aseprite",
     "frame": { "x": 3264, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 340
+   },
+   {
+    "filename": "fillya 69.aseprite",
+    "frame": { "x": 3312, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 340
+   },
+   {
+    "filename": "fillya 70.aseprite",
+    "frame": { "x": 3360, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 340
+   },
+   {
+    "filename": "fillya 71.aseprite",
+    "frame": { "x": 3408, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 300
+   },
+   {
+    "filename": "fillya 72.aseprite",
+    "frame": { "x": 3456, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 300
+   },
+   {
+    "filename": "fillya 73.aseprite",
+    "frame": { "x": 3504, "y": 0, "w": 48, "h": 64 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
+    "sourceSize": { "w": 48, "h": 64 },
+    "duration": 300
+   },
+   {
+    "filename": "fillya 74.aseprite",
+    "frame": { "x": 3552, "y": 0, "w": 48, "h": 64 },
     "rotated": false,
     "trimmed": false,
     "spriteSourceSize": { "x": 0, "y": 0, "w": 48, "h": 64 },
@@ -626,7 +680,7 @@
   "version": "1.3.14-beta1-x64",
   "image": "fillya.png",
   "format": "RGBA8888",
-  "size": { "w": 3312, "h": 64 },
+  "size": { "w": 3600, "h": 64 },
   "scale": "1",
   "frameTags": [
    { "name": "idle", "from": 0, "to": 5, "direction": "forward", "color": "#000000ff" },
@@ -638,9 +692,10 @@
    { "name": "glasses", "from": 40, "to": 41, "direction": "forward", "color": "#000000ff" },
    { "name": "raih", "from": 42, "to": 44, "direction": "forward", "color": "#000000ff" },
    { "name": "gandeng", "from": 45, "to": 56, "direction": "forward", "color": "#000000ff" },
-   { "name": "lega", "from": 57, "to": 60, "direction": "forward", "color": "#000000ff" },
-   { "name": "heran", "from": 61, "to": 64, "direction": "forward", "color": "#000000ff" },
-   { "name": "cemberut", "from": 65, "to": 68, "direction": "forward", "color": "#000000ff" }
+   { "name": "ketik", "from": 57, "to": 62, "direction": "forward", "color": "#000000ff" },
+   { "name": "lega", "from": 63, "to": 66, "direction": "forward", "color": "#000000ff" },
+   { "name": "heran", "from": 67, "to": 70, "direction": "forward", "color": "#000000ff" },
+   { "name": "cemberut", "from": 71, "to": 74, "direction": "forward", "color": "#000000ff" }
   ]
  }
 }

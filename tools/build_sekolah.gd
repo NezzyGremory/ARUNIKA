@@ -17,21 +17,21 @@ const BIKE := 412.0
 const GATE := 760.0
 
 ## [art slice, centre x, node name]
-const BUILDINGS := [["toko_tulis", 96, "toko_tulis"], ["kafe", 290, "kafe"], ["sdn", 760, "sdn"],
+const BUILDINGS := [["toko_tulis", 96, "toko_tulis"], ["kafe", 292, "kafe"], ["sdn", 760, "sdn"],
 	["toko_roti", 1108, "toko_roti"], ["toko_tulis", 1238, "toko_tulis2"]]
 ## The wall of the school yard, either side of the gate.
 const FENCES := [460, 524, 588, 680, 840, 904, 968, 1018]
 const CARTS := [["gerobak_mainan", 530], ["gerobak_teci", 648]]
 ## Big shade trees: centre x. Each drops its own leaves.
-const TREES := [34, 500, 1000, 1214]
+const TREES := [34, 482, 1000, 1214]
 ## Grown-ups: [node name, sheet row, x, faces left, activity, what they call out]
 const PEOPLE := [
 	["PedagangMainan", 28, 528, false, "act", "Mainane, Le! Balon limang ewu!"],
 	["IbuNgobrol1", 3, 1122, false, "", "Pie kabare, Ka? Suwi ora ketemu!"], ["IbuNgobrol2", 5, 1150, true, "", ""],
-	["BapakAntar", 1, 196, false, "", ""], ["BapakNgobrol", 7, 224, true, "", "Lho, Raka! Nyong kira wis ora neng kene."],
+	["BapakAntar", 1, 108, false, "", ""], ["BapakNgobrol", 7, 136, true, "", "Lho, Raka! Nyong kira wis ora neng kene."],
 	["PenjualTeci", 9, 684, true, "act", "Teci, cilok, anget-anget!"],
 	["BuGuru", 37, 812, true, "act", "Ayo, masuk yang rapi, ya. Salim dulu!"],
-	["Barista", 20, 250, false, "act", ""], ["Ngopi1", 11, 330, true, "act", ""], ["Ngopi2", 10, 386, true, "", "Es kopi susune enak, lho."],
+	["Barista", 20, 330, false, "act", ""], ["Ngopi1", 11, 256, false, "act", ""], ["Ngopi2", 10, 286, true, "", "Es kopi susune enak, lho."],
 ]
 ## What the children do, in words pupil.gd understands.
 const IDLE := 0
@@ -50,7 +50,7 @@ const CHILDREN := [
 	["Murid2", "laras", 862, 193, "", [[SOCIAL, 2.2, "idle", true], [SOCIAL, 2.5, "talk", true], [SOCIAL, 2.0, "idle", false], [SOCIAL, 1.7, "laugh", true]]],
 	["Murid3", "udin", 886, 192, "", [[SOCIAL, 3.2, "idle", true], [SOCIAL, 1.8, "laugh", true], [SOCIAL, 2.7, "talk", true]]],
 	["MuridTunggu", "sari", 720, 193, "Suwe temen, to...", [[WAITING, 3.5, "idle", true], [WAITING, 1.6, "bag", true], [WAITING, 2.8, "idle", false], [WAITING, 2.2, "idle", true]]],
-	["MuridPamit", "dika", 172, 192, "", [[SOCIAL, 2.6, "talk", false], [SOCIAL, 3.0, "idle", false], [GREETING, 1.4, "greet", false], [SOCIAL, 3.6, "idle", false]]],
+	["MuridPamit", "dika", 84, 192, "", [[SOCIAL, 2.6, "talk", false], [SOCIAL, 3.0, "idle", false], [GREETING, 1.4, "greet", false], [SOCIAL, 3.6, "idle", false]]],
 	["MuridDuduk1", "wulan", 1036, 190, "", [[SOCIAL, 4.1, "sit", false]]], ["MuridDuduk2", "dika", 1060, 190, "", [[SOCIAL, 3.3, "sit", true]]],
 	["MuridKelereng1", "udin", 944, 193, "", []], ["MuridKelereng2", "joko", 966, 190, "Ayo, giliranmu!", []], ["MuridKelereng3", "bima", 1004, 193, "", []],
 ]
@@ -74,7 +74,7 @@ const CROSSING := [["sari", 4.0], ["dika", 19.0], ["mega", 34.0]]
 const CYCLISTS := [["Pesepeda", 21, 62.0, 5.0, [[-70.0, 1350.0, 226.0], [1350.0, -70.0, 234.0]]],
 	["PakSepeda", 22, 48.0, 22.0, [[1350.0, -70.0, 234.0], [-70.0, 1350.0, 226.0]]]]
 const EXAMINE := [
-	["Kafe", 294, "Lihat kafe", "Janji Jawa. Wangi kopinya sampai ke jalan. Nanti mampir, ah."],
+	["Kafe", 366, "Lihat kafe", "Janji Jawa. Kopi bukan sekadar minum, katanya. Nanti mampir, ah."],
 	["Gerbang", 760, "Lihat sekolah", "SDN 1 Arunika. Dulu aku juga lari-larian di halaman ini."],
 	["Mainan", 566, "Lihat mainan", "Balon, gasing, peluit. Dagangannya nggak berubah dari zaman aku SD."],
 	["TokoRoti", 1100, "Lihat toko roti", "Roti baru keluar oven. Antreannya ibu-ibu semua."],
@@ -163,6 +163,7 @@ func _street() -> Node:
 	ride.set("to_x", BIKE - 12.0)
 	ride.set("parked", [NodePath("../Scenery/Sepeda"), NodePath("../Scenery/SepedaShade")] as Array[NodePath])
 	_escort(root, points)
+	_pickup(root)
 	var chatter := _node(Node2D.new(), "Chatter", root) as Node2D
 	chatter.set_script(load("res://scripts/world/chatter.gd"))
 	chatter.z_index = 6
@@ -173,6 +174,27 @@ func _street() -> Node:
 	_sound(root)
 	_spawns(root, {"Start": 56.0, "FromGang": 1226.0})
 	return root
+
+
+## After the campus tour: his sister waiting with a lollipop, then the ride home.
+func _pickup(root: Node) -> void:
+	var home := _node(Node2D.new(), "RideHome", root) as Node2D
+	home.z_index = 3
+	home.set_script(load("res://scripts/cinematic/school_ride.gd"))
+	home.set("flag", &"riding_home")
+	home.set("to_x", 8.0)
+	home.set("next", VILLAGE)
+	home.set("next_spawn", &"FromSchool")
+	var pickup := _node(Node2D.new(), "Pickup", root) as Node2D
+	pickup.set_script(load("res://scripts/cinematic/school_pickup.gd"))
+	pickup.set("spot", 466.0)
+	pickup.set("bike_x", BIKE)
+	pickup.set("parked", [NodePath("../Scenery/Sepeda"), NodePath("../Scenery/SepedaShade")] as Array[NodePath])
+	pickup.set("ride", NodePath("../RideHome"))
+	pickup.set("doors", [NodePath("../Interactables/KeDesa"), NodePath("../Interactables/KeGang")] as Array[NodePath])
+	var sister := _person(pickup, "Adik", load("res://resources/characters/anak_adik_frames.tres"), 466.0, "res://scripts/characters/actor.gd")
+	sister.z_index = 2
+	_steps(sister)
 
 
 func _escort(root: Node, points: Node) -> void:
@@ -225,9 +247,15 @@ func _scenery(root: Node) -> void:
 	for i in FENCES.size():
 		_slice(scenery, "pagar", FENCES[i], FLOOR, "pagar%d" % (i + 1))
 	_slice(scenery, "gerbang", GATE, FLOOR)
-	_slice(scenery, "bendera", 872, FLOOR)
+	_slice(scenery, "bendera", 872, FLOOR).z_index = 2
+	var flag := _node(AnimatedSprite2D.new(), "Bendera", scenery) as AnimatedSprite2D
+	flag.sprite_frames = _strip(EXPORTS + "bendera_kibar.png", Vector2i(54, 42), 1000.0 / 85.0)
+	flag.autoplay = "default"
+	flag.centered = false
+	flag.position = Vector2(866, FLOOR - 166.0)
+	flag.z_index = 2
 	_slice(scenery, "papan_sdn", 150, FLOOR)
-	var spots := [20.0, 190.0, 420.0, 612.0, 884.0, 1046.0, 1180.0]
+	var spots := [20.0, 150.0, 420.0, 612.0, 884.0, 1046.0, 1180.0]
 	for i in spots.size():
 		_slice(scenery, ["rumput_b", "kembang", "rumput_a"][i % 3], spots[i], FLOOR + 1.0, "tanaman%d" % (i + 1))
 	# Leaves already on the ground.
@@ -239,13 +267,13 @@ func _scenery(root: Node) -> void:
 		leaves.append(bit)
 	# In front of the tree beside it, so it can be read.
 	_slice(scenery, "rambu_hati", 436, FLOOR).z_index = 2
-	_slice(scenery, "banner_bully", 904, FLOOR)
+	_slice(scenery, "banner_bully", 920, FLOOR).z_index = 2
 	_slice(scenery, "mading", 588, FLOOR - 16.0)
 	_slice(scenery, "bangku", 1048, FLOOR)
-	_slice(scenery, "tong_sampah", 170, FLOOR)
+	_slice(scenery, "tong_sampah", 60, FLOOR)
 	_slice(scenery, "tong_sampah", 1166, FLOOR, "tong_sampah2")
 	for i in 2:
-		_slice(scenery, "lampu_jalan", [380, 1020][i], FLOOR, "lampu%d" % (i + 1))
+		_slice(scenery, "lampu_jalan", [708, 1020][i], FLOOR, "lampu%d" % (i + 1))
 	_slice(scenery, "lonceng", GATE + 36.0, FLOOR - 62.0)
 	_slice(scenery, "plang", 1252, FLOOR).z_index = 2
 	_slice(scenery, "ao_bulat", BIKE, FLOOR + 5.0, "SepedaShade").visible = false
@@ -280,8 +308,8 @@ func _decals(root: Node) -> void:
 		var shade := _slice(decals, "ao_rata", spec[1], FLOOR + 8.0, "ao_gedung%d" % n)
 		shade.scale.x = (wide - 6.0) / 64.0
 	# [x, how wide] under carts, trees and the things by the road.
-	for spec: Array in [[530, 84], [648, 84], [34, 60], [500, 60], [1000, 60], [1214, 60], [1048, 66], [170, 46], [1166, 46],
-			[904, 44], [436, 24], [380, 26], [1020, 26], [872, 30], [150, 18]]:
+	for spec: Array in [[530, 84], [648, 84], [34, 60], [482, 60], [1000, 60], [1214, 60], [1048, 66], [60, 46], [1166, 46],
+			[920, 96], [436, 24], [708, 26], [1020, 26], [872, 30], [150, 18]]:
 		n += 1
 		var pool := _slice(decals, "ao_bulat", spec[0], FLOOR + 5.0, "ao%d" % n)
 		pool.scale.x = spec[1] / 64.0

@@ -69,6 +69,12 @@ func _process(delta: float) -> void:
 			stray.visible = _late
 
 
+# The materials belong to the scene file and outlive this visit, so they go back as they were.
+func _exit_tree() -> void:
+	for material: ShaderMaterial in _lit:
+		material.set_shader_parameter(&"at_home", _lit[material])
+
+
 ## Things nobody would see change: smoke, sound, windows and whoever was chatting.
 func _switch(late: bool) -> void:
 	for path in smoke:
@@ -84,9 +90,10 @@ func _switch(late: bool) -> void:
 			sound.play()
 	for window: Array in windows:
 		var material := (_area.get_node(window[0]) as CanvasItem).material as ShaderMaterial
-		if not _lit.has(window[0]):
-			_lit[window[0]] = material.get_shader_parameter(&"at_home")
-		material.set_shader_parameter(&"at_home", window[1] if late else _lit[window[0]])
+		# Several houses may share one material.
+		if not _lit.has(material):
+			_lit[material] = material.get_shader_parameter(&"at_home")
+		material.set_shader_parameter(&"at_home", window[1] if late else _lit[material])
 	var chatter := _area.get_node_or_null("Chatter")
 	if chatter:
 		chatter.call("hush")
